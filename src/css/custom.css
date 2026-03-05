@@ -1,0 +1,67 @@
+/* =============================================
+   ADVANTA PROPERTIES — CUSTOM CSS
+   Only what Tailwind cannot express inline.
+   ============================================= */
+
+/* --- Scrolled Navbar --- */
+#navbar.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#navbar.scrolled .nav-link {
+    color: #374151 !important;
+}
+
+#navbar.scrolled .nav-link:hover {
+    color: #1a6b4a !important;
+}
+
+#navbar.scrolled .hamburger-bar {
+    background: #12192b !important;
+}
+
+/* --- Mobile Nav ---
+   Visibility is controlled by Tailwind's 'hidden' class toggled via JS.
+   No display:flex !important here — that would override md:hidden. */
+
+/* --- Property Card Image Hover Scale --- */
+.prop-image-wrap img {
+    transition: transform 0.4s ease;
+}
+
+.prop-card:hover .prop-image-wrap img {
+    transform: scale(1.05);
+}
+
+/* --- Tab button active state --- */
+.tab-btn.active {
+    background: #1a6b4a;
+    border-color: #1a6b4a;
+    color: #ffffff;
+}
+
+/* --- Skeleton shimmer --- */
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: -400px 0;
+    }
+
+    100% {
+        background-position: 400px 0;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 37%, #f0f0f0 63%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.4s ease infinite;
+    border-radius: 6px;
+}
+
+/* --- Favourite button active --- */
+.prop-fav.active {
+    background: #fee2e2;
+}

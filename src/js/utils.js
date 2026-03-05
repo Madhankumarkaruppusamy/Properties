@@ -1,0 +1,90 @@
+/**
+ * Advanta Properties — Utility Functions
+ */
+
+/**
+ * Sanitize a string for safe HTML injection — prevents XSS.
+ * Use this on ANY external / user-supplied data before setting innerHTML.
+ * @param {*} val
+ * @returns {string} HTML-entity-escaped string
+ */
+function sanitize(val) {
+    const d = document.createElement('div');
+    d.textContent = String(val ?? '');
+    return d.innerHTML;
+}
+
+/**
+ * Format a number as Kenyan Shillings
+ * @param {number} amount
+ * @returns {string}
+ */
+function formatPrice(amount) {
+    if (amount >= 1_000_000) {
+        return `KES ${(amount / 1_000_000).toFixed(1)}M`;
+    }
+    return `KES ${amount.toLocaleString()}`;
+}
+
+/**
+ * Format price with rent suffix
+ * @param {number} amount
+ * @param {string} type - 'buy' | 'rent'
+ * @returns {{main: string, suffix: string}}
+ */
+function formatPropertyPrice(amount, type) {
+    return {
+        main: formatPrice(amount),
+        suffix: type === 'rent' ? '/mo' : ''
+    };
+}
+
+/**
+ * Animated counter from 0 to target
+ * @param {HTMLElement} el
+ * @param {number} target
+ * @param {number} duration ms
+ */
+function animateCounter(el, target, duration = 2000) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+        } else {
+            el.textContent = Math.floor(start);
+        }
+    }, 16);
+}
+
+/**
+ * Debounce a function
+ * @param {Function} fn
+ * @param {number} delay
+ */
+function debounce(fn, delay = 300) {
+    let timer;
+    return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+    };
+}
+
+/**
+ * Get URL query param
+ * @param {string} key
+ */
+function getParam(key) {
+    return new URLSearchParams(window.location.search).get(key) || '';
+}
+
+/**
+ * Truncate string
+ * @param {string} str
+ * @param {number} maxLen
+ */
+function truncate(str, maxLen = 80) {
+    return str.length > maxLen ? str.slice(0, maxLen).trimEnd() + '…' : str;
+}

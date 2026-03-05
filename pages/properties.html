@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self';" />
+    <meta name="description"
+        content="Browse all property listings — houses, apartments, land and commercial spaces for sale and rent at Advanta Properties." />
+    <title>Properties | Advanta Properties</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../src/js/tailwind.config.js"></script>
+    <link rel="stylesheet" href="../src/css/custom.css" />
+</head>
+
+<body class="font-sans text-gray-700 bg-white antialiased">
+
+    <!-- NAVBAR -->
+    <header id="navbar" class="scrolled fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 flex items-center gap-6">
+            <a href="../index.html" class="mr-auto">
+                <img src="../public/images/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto"
+                    loading="lazy" />
+            </a>
+            <nav class="hidden md:flex items-center gap-6" id="nav-menu">
+                <a href="../index.html"
+                    class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">Home</a>
+                <a href="properties.html" class="nav-link text-sm font-medium text-primary font-semibold">Properties</a>
+                <a href="about.html"
+                    class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">About</a>
+                <a href="contact.html"
+                    class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">Contact</a>
+            </nav>
+            <a href="contact.html"
+                class="hidden md:inline-flex items-center px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full border-2 border-primary hover:bg-primary-dark hover:border-primary-dark transition-all duration-200">
+                Get In Touch
+            </a>
+            <button id="hamburger" aria-label="Toggle menu" aria-expanded="false"
+                class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent">
+                <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
+                <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
+                <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
+            </button>
+        </div>
+        <div id="mobile-nav"
+            class="hidden fixed top-[70px] left-0 right-0 bg-white shadow-md px-6 py-5 flex-col gap-4 z-40">
+            <a href="../index.html" class="text-dark font-medium text-base">Home</a>
+            <a href="properties.html" class="text-primary font-semibold text-base">Properties</a>
+            <a href="about.html" class="text-dark font-medium text-base">About</a>
+            <a href="contact.html" class="text-dark font-medium text-base">Contact</a>
+            <a href="contact.html"
+                class="mt-1 inline-flex justify-center px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-full">Get
+                In Touch</a>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <div class="pt-28 pb-16 text-center text-white" style="background:linear-gradient(135deg,#12192b,#134f37)">
+        <div class="max-w-7xl mx-auto px-6">
+            <h1 class="font-display text-3xl md:text-5xl font-bold mb-2">All Properties</h1>
+            <p style="color:rgba(255,255,255,0.75)">Find your perfect property from our verified listings.</p>
+        </div>
+    </div>
+
+    <!-- FILTERS BAR -->
+    <div class="bg-white border-b border-gray-100 sticky top-[70px] z-30 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap gap-3 items-center">
+            <select id="filter-type"
+                class="flex-1 min-w-[130px] px-3 py-2 border border-gray-200 rounded-xl text-sm text-gray-700 bg-gray-50 outline-none focus:border-primary">
+                <option value="">All Types</option>
+                <option value="buy">For Sale</option>
+                <option value="rent">For Rent</option>
+            </select>
+            <select id="filter-category"
+                class="flex-1 min-w-[130px] px-3 py-2 border border-gray-200 rounded-xl text-sm text-gray-700 bg-gray-50 outline-none focus:border-primary">
+                <option value="">All Categories</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="land">Land</option>
+                <option value="commercial">Commercial</option>
+            </select>
+            <select id="filter-location"
+                class="flex-1 min-w-[130px] px-3 py-2 border border-gray-200 rounded-xl text-sm text-gray-700 bg-gray-50 outline-none focus:border-primary">
+                <option value="">All Locations</option>
+                <option value="nairobi">Nairobi</option>
+                <option value="mombasa">Mombasa</option>
+                <option value="kisumu">Kisumu</option>
+                <option value="nakuru">Nakuru</option>
+            </select>
+            <select id="filter-sort"
+                class="flex-1 min-w-[130px] px-3 py-2 border border-gray-200 rounded-xl text-sm text-gray-700 bg-gray-50 outline-none focus:border-primary">
+                <option value="">Sort By</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+            </select>
+            <button id="apply-filters"
+                class="px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full hover:bg-primary-dark transition-all duration-200">Apply</button>
+            <button id="clear-filters"
+                class="px-5 py-2 border-2 border-primary text-primary text-sm font-semibold rounded-full hover:bg-primary hover:text-white transition-all duration-200">Clear</button>
+        </div>
+    </div>
+
+    <!-- LISTINGS -->
+    <section class="py-10 pb-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <p id="results-count" class="text-sm text-gray-400 mb-6"></p>
+            <div id="all-listings-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-2 pt-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-16">
+            <div>
+                <a href="../index.html" class="block mb-3">
+                    <img src="../public/images/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto"
+                        loading="lazy" />
+                </a>
+                <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.65)">Your trusted partner for buying,
+                    selling and renting property.</p>
+            </div>
+            <div>
+                <h4 class="text-white text-sm font-semibold mb-4">Quick Links</h4>
+                <a href="../index.html" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Home</a>
+                <a href="properties.html" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Properties</a>
+                <a href="about.html" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">About</a>
+                <a href="contact.html" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Contact</a>
+            </div>
+            <div>
+                <h4 class="text-white text-sm font-semibold mb-4">Property Types</h4>
+                <a href="properties.html?type=house" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Houses</a>
+                <a href="properties.html?type=apartment" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Apartments</a>
+                <a href="properties.html?type=land" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Land</a>
+                <a href="properties.html?type=commercial" class="block text-sm mb-2 hover:text-accent transition-colors"
+                    style="color:rgba(255,255,255,0.65)">Commercial</a>
+            </div>
+            <div>
+                <h4 class="text-white text-sm font-semibold mb-4">Contact</h4>
+                <p class="text-sm mb-2" style="color:rgba(255,255,255,0.65)">📍 Nairobi, Kenya</p>
+                <p class="text-sm mb-2" style="color:rgba(255,255,255,0.65)">📞 +254 700 000 000</p>
+                <p class="text-sm mb-2" style="color:rgba(255,255,255,0.65)">✉️ info@advantaproperties.co.ke</p>
+            </div>
+        </div>
+        <div class="border-t py-5 text-center text-xs"
+            style="border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5)">
+            <p>&copy; 2026 Advanta Properties. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts: data → utilities → nav → page logic -->
+    <script src="../src/data/properties.js"></script>
+    <script src="../src/js/utils.js"></script>
+    <script src="../src/js/nav.js"></script>
+    <script src="../src/js/properties.js"></script>
+</body>
+
+</html>
