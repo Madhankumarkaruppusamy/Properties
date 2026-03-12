@@ -5,22 +5,19 @@
 
 /* --- Scrolled Navbar --- */
 #navbar.scrolled {
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 #navbar.scrolled .nav-link {
-    color: #374151 !important;
+    color: rgba(15, 15, 15, 0.8) !important;
 }
 
 #navbar.scrolled .nav-link:hover {
-    color: #1a6b4a !important;
-}
-
-#navbar.scrolled .hamburger-bar {
-    background: #12192b !important;
+    color: #C9A96A !important;
 }
 
 /* --- Mobile Nav ---
@@ -28,22 +25,26 @@
    No display:flex !important here — that would override md:hidden. */
 
 /* --- Property Card Image Hover Scale --- */
+.prop-image-wrap {
+    overflow: hidden;
+}
+
 .prop-image-wrap img {
-    transition: transform 0.4s ease;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .prop-card:hover .prop-image-wrap img {
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
 
 /* --- Tab button active state --- */
 .tab-btn.active {
-    background: #1a6b4a;
-    border-color: #1a6b4a;
-    color: #ffffff;
+    background: #C9A96A;
+    border-color: #C9A96A;
+    color: #0F0F0F;
 }
 
-/* --- Skeleton shimmer --- */
+/* --- Skeleton shimmer (Dark mode) --- */
 @keyframes skeleton-shimmer {
     0% {
         background-position: -400px 0;
@@ -55,13 +56,104 @@
 }
 
 .skeleton {
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 37%, #f0f0f0 63%);
+    background: linear-gradient(90deg, #1A1A1A 25%, #2A2A2A 37%, #1A1A1A 63%);
     background-size: 800px 100%;
     animation: skeleton-shimmer 1.4s ease infinite;
-    border-radius: 6px;
+    border-radius: 0px;
 }
 
 /* --- Favourite button active --- */
 .prop-fav.active {
-    background: #fee2e2;
+    background: rgba(201, 169, 106, 0.2);
+    color: #C9A96A !important;
+}
+
+/* --- Entry Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* =============================================
+   STANDARDIZED BUTTONS
+   ============================================= */
+
+/* Base button reset and transition */
+.btn-primary,
+.btn-secondary,
+.btn-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.875rem;
+    /* text-sm */
+    font-weight: 600;
+    /* font-semibold */
+    border-radius: 9999px;
+    /* rounded-full */
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    /* tracking-widest */
+    line-height: 1;
+}
+
+/* Primary Button: Solid Gold -> Solid Dark */
+.btn-primary {
+    background-color: #C9A96A;
+    color: #0F0F0F;
+    border: 2px solid #C9A96A;
+    box-shadow: 0 4px 14px rgba(201, 169, 106, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border-color: #0F0F0F;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 15, 15, 0.2);
+}
+
+/* Secondary Button: Transparent Dark Border -> Solid Gold */
+.btn-secondary {
+    background-color: transparent;
+    color: #0F0F0F;
+    border: 2px solid rgba(15, 15, 15, 0.2);
+}
+
+.btn-secondary:hover {
+    background-color: #C9A96A;
+    color: #0F0F0F;
+    border-color: #C9A96A;
+    transform: translateY(-2px);
+}
+
+/* White Button: Translucent glass -> Solid White */
+.btn-white {
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-white:hover {
+    background-color: #FFFFFF;
+    color: #0F0F0F;
+    border-color: #FFFFFF;
+    transform: translateY(-2px);
 }

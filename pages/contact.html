@@ -5,20 +5,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self';" />
+        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*; font-src 'self' https://fonts.cdnfonts.com https://fonts.gstatic.com;" />
     <meta name="description" content="Contact Advanta Properties — talk to one of our expert agents today." />
     <title>Contact Us | Advanta Properties</title>
 
+    <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../src/js/tailwind.config.js"></script>
+
     <link rel="stylesheet" href="../src/css/custom.css" />
 </head>
 
-<body class="font-sans text-gray-700 bg-white antialiased">
+<body
+    class="font-sans text-gray-800 bg-white antialiased selection:bg-accent selection:text-primary transition-colors duration-500">
 
     <!-- NAVBAR -->
     <header id="navbar" class="scrolled fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 flex items-center gap-6">
+        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] flex items-center gap-6">
             <a href="../index.html" class="mr-auto">
                 <img src="../public/images/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto"
                     loading="lazy" />
@@ -32,11 +36,14 @@
                     class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">About</a>
                 <a href="contact.html" class="nav-link text-sm font-medium text-primary font-semibold">Contact</a>
             </nav>
-            <a href="contact.html"
-                class="hidden md:inline-flex items-center px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full border-2 border-primary hover:bg-primary-dark transition-all duration-200">Get
-                In Touch</a>
+            <div class="hidden md:flex items-center gap-4">
+                <a href="contact.html"
+                    class="inline-flex items-center px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full border-2 border-primary hover:bg-primary-dark transition-all duration-200">
+                    Get In Touch
+                </a>
+            </div>
             <button id="hamburger" aria-label="Toggle menu" aria-expanded="false"
-                class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent">
+                class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto">
                 <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
                 <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
                 <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
@@ -44,7 +51,7 @@
         </div>
         <!-- Mobile Nav — starts hidden -->
         <div id="mobile-nav"
-            class="hidden fixed top-[70px] left-0 right-0 bg-white shadow-md px-6 py-5 flex-col gap-4 z-40">
+            class="hidden fixed top-[70px] left-0 right-0 bg-white shadow-md px-[80px] py-5 flex-col gap-4 z-40">
             <a href="../index.html" class="text-dark font-medium text-base">Home</a>
             <a href="properties.html" class="text-dark font-medium text-base">Properties</a>
             <a href="about.html" class="text-dark font-medium text-base">About</a>
@@ -56,127 +63,160 @@
     </header>
 
     <!-- PAGE HERO -->
-    <div class="pt-28 pb-16 text-center text-white" style="background:linear-gradient(135deg,#12192b,#134f37)">
-        <div class="max-w-7xl mx-auto px-6">
-            <h1 class="font-display text-3xl md:text-5xl font-bold mb-2">Contact Us</h1>
-            <p style="color:rgba(255,255,255,0.75)">Our expert agents are ready to help you find your perfect property.
+    <div
+        class="relative pt-36 pb-20 text-center text-dark bg-gray-50 overflow-hidden border-b border-gray-200 transition-colors duration-500">
+        <div class="absolute inset-0 bg-accent/5 blur-[100px] rounded-full pointer-events-none w-1/2 left-1/4 top-0">
+        </div>
+        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] relative z-10">
+            <h1 class="font-display text-4xl md:text-5xl font-bold mb-4 drop-shadow-sm">Contact
+                Advisory</h1>
+            <p class="text-gray-600 text-lg font-light tracking-wide">Connect with our dedicated
+                private client panel.
             </p>
         </div>
     </div>
 
     <!-- CONTACT SECTION -->
-    <section class="py-24">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+    <section class="py-32 bg-white text-dark border-b border-gray-200 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
 
             <!-- Info -->
             <div>
-                <h2 class="font-display text-2xl md:text-3xl font-bold text-dark mb-3">Let's Start a Conversation</h2>
-                <p class="text-gray-500 mb-8 leading-relaxed">Whether you're buying, selling, or renting — we're here to
-                    guide you every step of the way.</p>
-                <div class="flex flex-col gap-5">
-                    <div class="flex gap-4 items-start">
+                <p class="text-sm font-bold tracking-widest uppercase text-accent mb-3">Reach Out</p>
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-6 text-dark">Let's Start a
+                    Conversation</h2>
+                <p class="text-gray-600 mb-12 text-lg font-light leading-relaxed">Whether you are
+                    acquiring a new legacy
+                    estate or looking to list a premium property, our senior advisory team is available at your
+                    convenience.</p>
+                <div class="flex flex-col gap-8">
+                    <div class="flex gap-6 items-start">
                         <div
-                            class="w-11 h-11 bg-primary-light rounded-xl grid place-items-center text-xl flex-shrink-0">
+                            class="w-14 h-14 bg-accent/10 border border-accent rounded-full grid place-items-center text-2xl flex-shrink-0 shadow-[0_0_15px_rgba(201,169,106,0.15)]">
                             📍</div>
                         <div>
-                            <p class="font-semibold text-dark text-sm mb-0.5">Office Address</p>
-                            <p class="text-sm text-gray-500">Westlands Business Park, Nairobi, Kenya</p>
+                            <p class="font-display font-bold text-dark text-lg mb-1">Our Offices</p>
+                            <p class="text-gray-600 font-light">Westlands Business Park<br>Nairobi,
+                                Kenya</p>
                         </div>
                     </div>
-                    <div class="flex gap-4 items-start">
+                    <div class="flex gap-6 items-start">
                         <div
-                            class="w-11 h-11 bg-primary-light rounded-xl grid place-items-center text-xl flex-shrink-0">
+                            class="w-14 h-14 bg-accent/10 border border-accent rounded-full grid place-items-center text-2xl flex-shrink-0 shadow-[0_0_15px_rgba(201,169,106,0.15)]">
                             📞</div>
                         <div>
-                            <p class="font-semibold text-dark text-sm mb-0.5">Phone</p>
-                            <p class="text-sm text-gray-500">+254 700 000 000</p>
+                            <p class="font-display font-bold text-dark text-lg mb-1">Direct Line</p>
+                            <p class="text-gray-600 font-light">+254 700 000 000</p>
                         </div>
                     </div>
-                    <div class="flex gap-4 items-start">
+                    <div class="flex gap-6 items-start">
                         <div
-                            class="w-11 h-11 bg-primary-light rounded-xl grid place-items-center text-xl flex-shrink-0">
+                            class="w-14 h-14 bg-accent/10 border border-accent rounded-full grid place-items-center text-2xl flex-shrink-0 shadow-[0_0_15px_rgba(201,169,106,0.15)]">
                             ✉️</div>
                         <div>
-                            <p class="font-semibold text-dark text-sm mb-0.5">Email</p>
-                            <p class="text-sm text-gray-500">info@advantaproperties.co.ke</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4 items-start">
-                        <div
-                            class="w-11 h-11 bg-primary-light rounded-xl grid place-items-center text-xl flex-shrink-0">
-                            🕐</div>
-                        <div>
-                            <p class="font-semibold text-dark text-sm mb-0.5">Working Hours</p>
-                            <p class="text-sm text-gray-500">Mon – Sat: 8:00 AM – 6:00 PM</p>
+                            <p class="font-display font-bold text-dark text-lg mb-1">Email Concierge</p>
+                            <p class="text-gray-600 font-light">advisory@advantaproperties.co.ke</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Form -->
-            <div class="bg-gray-50 rounded-2xl p-7 shadow-card">
-                <h3 class="font-semibold text-dark text-lg mb-5">Send Us a Message</h3>
-                <form id="contact-form" class="flex flex-col gap-4" novalidate>
-                    <!-- Honeypot anti-spam field — hidden from real users, bots fill it -->
+            <div
+                class="bg-gray-50/90 backdrop-blur border border-gray-200 rounded-2xl p-10 shadow-premium relative transition-colors duration-500">
+                <h3 class="font-display font-bold text-dark text-2xl mb-8">Send an Inquiry</h3>
+                <form id="contact-form" class="flex flex-col gap-5" novalidate>
+                    <!-- Honeypot -->
                     <input type="text" name="_honey" tabindex="-1" autocomplete="off"
                         class="absolute opacity-0 pointer-events-none w-0 h-0 overflow-hidden" aria-hidden="true" />
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-2 gap-5">
                         <div>
-                            <label class="block text-xs font-semibold text-dark mb-1" for="cf-first-name">First
-                                Name</label>
-                            <input id="cf-first-name" type="text" placeholder="John" required
-                                class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white outline-none focus:border-primary transition-colors duration-200" />
+                            <label class="block text-[0.7rem] font-bold tracking-widest uppercase text-accent mb-2"
+                                for="cf-first-name">First Name</label>
+                            <input id="cf-first-name" type="text" placeholder="First Name" required
+                                class="w-full px-5 py-3.5 border border-gray-200 rounded-lg text-sm bg-white text-dark outline-none focus:border-accent transition-colors duration-300 placeholder-gray-400" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-dark mb-1" for="cf-last-name">Last
-                                Name</label>
-                            <input id="cf-last-name" type="text" placeholder="Doe" required
-                                class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white outline-none focus:border-primary transition-colors duration-200" />
+                            <label class="block text-[0.7rem] font-bold tracking-widest uppercase text-accent mb-2"
+                                for="cf-last-name">Last Name</label>
+                            <input id="cf-last-name" type="text" placeholder="Last Name" required
+                                class="w-full px-5 py-3.5 border border-gray-200 rounded-lg text-sm bg-white text-dark outline-none focus:border-accent transition-colors duration-300 placeholder-gray-400" />
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-dark mb-1" for="cf-email">Email Address</label>
-                        <input id="cf-email" type="email" placeholder="john@example.com" required
-                            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white outline-none focus:border-primary transition-colors duration-200" />
+                        <label class="block text-[0.7rem] font-bold tracking-widest uppercase text-accent mb-2"
+                            for="cf-email">Email Address</label>
+                        <input id="cf-email" type="email" placeholder="email@address.com" required
+                            class="w-full px-5 py-3.5 border border-gray-200 rounded-lg text-sm bg-white text-dark outline-none focus:border-accent transition-colors duration-300 placeholder-gray-400" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-dark mb-1" for="cf-phone">Phone Number</label>
+                        <label class="block text-[0.7rem] font-bold tracking-widest uppercase text-accent mb-2"
+                            for="cf-phone">Phone Number</label>
                         <input id="cf-phone" type="tel" placeholder="+254 700 000 000"
-                            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white outline-none focus:border-primary transition-colors duration-200" />
+                            class="w-full px-5 py-3.5 border border-gray-200 rounded-lg text-sm bg-white text-dark outline-none focus:border-accent transition-colors duration-300 placeholder-gray-400" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-dark mb-1" for="cf-interest">I'm interested
-                            in…</label>
+                        <label class="block text-[0.7rem] font-bold tracking-widest uppercase text-accent mb-2"
+                            for="cf-interest">I'm interested in…</label>
                         <select id="cf-interest"
-                            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white outline-none focus:border-primary transition-colors duration-200">
-                            <option>Buying a property</option>
-                            <option>Renting a property</option>
+                            class="w-full px-5 py-3.5 border border-gray-200 rounded-lg text-sm bg-white text-dark outline-none focus:border-accent transition-colors duration-300">
+                            <option>Acquiring a property</option>
                             <option>Selling / listing a property</option>
-                            <option>General enquiry</option>
+                            <option>Advisory services</option>
+                            <option>Other / General enquiry</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-dark mb-1" for="cf-message">Message</label>
-                        <textarea id="cf-message" rows="4" placeholder="Tell us how we can help you…" required
-                            class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-white outline-none focus:border-primary transition-colors duration-200 resize-y"></textarea>
+                        <label class="block text-[0.7rem] font-bold tracking-widest uppercase text-accent mb-2"
+                            for="cf-message">Message</label>
+                        <textarea id="cf-message" rows="4" placeholder="How may we assist you?" required
+                            class="w-full px-5 py-3.5 border border-gray-200 rounded-lg text-sm bg-white text-dark outline-none focus:border-accent transition-colors duration-300 resize-y placeholder-gray-400"></textarea>
                     </div>
-                    <button type="submit"
-                        class="w-full py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all duration-200">Send
-                        Message</button>
+                    <button type="submit" class="btn-primary w-full mt-2 shadow-premium">
+                        Submit Inquiry
+                    </button>
                 </form>
-                <div id="form-success" class="hidden text-center py-6 text-primary font-semibold">
-                    ✅ Message sent! We'll get back to you within 24 hours.
+                <div id="form-success"
+                    class="hidden text-center mt-6 p-4 rounded-lg bg-accent/10 border border-accent/20 text-accent font-semibold tracking-wide text-sm">
+                    Inquiry received. A senior advisor will be in touch shortly.
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Maps Embed Placeholder -->
+        <div class="mt-24 max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px]">
+            <div class="relative w-full h-[450px] rounded-2xl overflow-hidden border border-gray-200 shadow-premium">
+                <!-- Fallback background image when map is inactive -->
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
+                    style="background-image: url('https://images.unsplash.com/photo-1549488344-c6c70b805814?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                </div>
+                <div
+                    class="absolute inset-0 bg-white/50 backdrop-blur-sm pointer-events-none z-10 transition-colors duration-500">
+                </div>
+
+                <iframe title="Advanta Properties Office Location" width="100%" height="100%"
+                    class="absolute inset-0 z-20 mix-blend-darken opacity-80 hover:opacity-100 transition-opacity duration-300 pointer-events-auto"
+                    frameborder="0" style="border:0"
+                    src="https://www.google.com/maps/embed/v1/place?q=Westlands%20Business%20Park,%20Nairobi,%20Kenya&key=YOUR_API_KEY_HERE"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-30">
+                    <p
+                        class="text-accent tracking-widest text-sm uppercase font-bold bg-white/80 px-4 py-2 rounded-full border border-gray-200 shadow-lg backdrop-blur mb-2 transition-colors duration-500">
+                        Google Maps Embed</p>
+                    <p class="text-gray-700 text-xs text-shadow-sm font-medium">Enter valid API Key
+                        in iframe src to activate map</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-dark-2 pt-4">
-        <div class="border-t py-5 text-center text-xs"
-            style="border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5)">
-            <p>&copy; 2026 Advanta Properties. All rights reserved.</p>
+    <footer class="bg-gray-50 pt-4 border-t border-gray-200 transition-colors duration-500">
+        <div class="border-t border-gray-200 py-6 text-center text-xs">
+            <p class="text-gray-500">&copy; 2026 Advanta Properties. All rights reserved.</p>
         </div>
     </footer>
 

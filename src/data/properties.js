@@ -14,7 +14,7 @@ const PROPERTIES = [
         baths: 3,
         area: 320,
         featured: true,
-        image: "",
+        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
         description: "A stunning contemporary villa in the prestigious Karen neighbourhood. Set on half an acre with landscaped gardens, a sparkling pool, and high-end finishes throughout.",
         agent: "James Mwangi",
         agentPhone: "+254 712 000 001"
@@ -30,7 +30,7 @@ const PROPERTIES = [
         baths: 2,
         area: 180,
         featured: true,
-        image: "",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
         description: "High-floor apartment with panoramic city views, fully fitted kitchen, private parking, and access to rooftop gym and pool.",
         agent: "Grace Wanjiku",
         agentPhone: "+254 712 000 002"
@@ -46,7 +46,7 @@ const PROPERTIES = [
         baths: 2,
         area: 240,
         featured: false,
-        image: "",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
         description: "Ground-floor retail space on a busy street. Ideal for a bank, pharmacy, or showroom. High footfall area.",
         agent: "Peter Kamau",
         agentPhone: "+254 712 000 003"
@@ -62,7 +62,7 @@ const PROPERTIES = [
         baths: 0,
         area: 2000,
         featured: false,
-        image: "",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
         description: "Serviced plot with title deed ready for transfer. Water, electricity and tarmac road access. Ideal for residential development.",
         agent: "Alice Njeri",
         agentPhone: "+254 712 000 004"
@@ -78,7 +78,7 @@ const PROPERTIES = [
         baths: 1,
         area: 55,
         featured: true,
-        image: "",
+        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
         description: "Newly renovated studio with modern finishes, high-speed internet, secure parking, and 24-hour security.",
         agent: "Grace Wanjiku",
         agentPhone: "+254 712 000 002"
@@ -94,7 +94,7 @@ const PROPERTIES = [
         baths: 4,
         area: 480,
         featured: false,
-        image: "",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
         description: "Exclusive gated estate townhouse with DSQ, fully landscaped garden, backup generator and borehole.",
         agent: "James Mwangi",
         agentPhone: "+254 712 000 001"

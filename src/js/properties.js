@@ -15,57 +15,56 @@ const PAGE_SIZE = 50; // max cards to render at once (pagination future hook)
 function buildCard(prop) {
     const { main, suffix } = formatPropertyPrice(prop.price, prop.type);
 
-    const typeBadgeCls = prop.type === 'buy' ? 'bg-primary text-white' : 'bg-blue-600 text-white';
-    const typeBadgeText = prop.type === 'buy' ? 'For Sale' : 'For Rent';
-    const catBadgeCls = prop.category === 'land' ? 'bg-violet-600 text-white'
-        : prop.category === 'commercial' ? 'bg-cyan-600 text-white' : '';
-    const catText = sanitize(prop.category.charAt(0).toUpperCase() + prop.category.slice(1));
-    const badgeCls = 'inline-block px-2.5 py-0.5 rounded-full text-[0.7rem] font-bold tracking-wider uppercase';
+    const featuresHTML = prop.beds > 0
+        ? `<span class="text-xs text-gray-400 flex items-center gap-1">🛏 ${sanitize(prop.beds)} Beds</span>
+       <span class="text-xs text-gray-400 flex items-center gap-1">🚿 ${sanitize(prop.baths)} Baths</span>
+       <span class="text-xs text-gray-400 flex items-center gap-1">📐 ${sanitize(prop.area)} m²</span>`
+        : `<span class="text-xs text-gray-400 flex items-center gap-1">📐 ${sanitize(prop.area.toLocaleString())} m²</span>`;
+
+    const safeImg = sanitize(prop.image);
     const safeTitle = sanitize(prop.title);
     const safeLocation = sanitize(prop.location);
     const safeId = parseInt(prop.id, 10);
-    const safeImg = sanitize(prop.image);
 
     const imgHTML = prop.image
-        ? `<img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover" loading="lazy" />`
-        : `<div class="w-full h-full bg-gradient-to-br from-primary-light to-[#c8e6d6] grid place-items-center text-5xl">🏠</div>`;
-
-    const featuresHTML = prop.beds > 0
-        ? `<span class="text-xs text-gray-400">🛏 ${sanitize(prop.beds)} Beds</span>
-           <span class="text-xs text-gray-400">🚿 ${sanitize(prop.baths)} Baths</span>
-           <span class="text-xs text-gray-400">📐 ${sanitize(prop.area)} m²</span>`
-        : `<span class="text-xs text-gray-400">📐 ${sanitize(prop.area.toLocaleString())} m²</span>`;
+        ? `<img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-110" loading="lazy" />`
+        : `<div class="w-full h-full bg-gradient-to-br from-gray-900 to-black grid place-items-center text-5xl">🏠</div>`;
 
     return `
-    <article class="prop-card bg-white rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl shadow-card">
-        <div class="prop-image-wrap relative overflow-hidden" style="aspect-ratio:4/3;background:#f9fafb">
-            ${imgHTML}
-            <div class="absolute top-3 left-3 flex gap-1.5 flex-wrap">
-                <span class="${badgeCls} ${typeBadgeCls}">${typeBadgeText}</span>
-                ${prop.featured ? `<span class="${badgeCls} bg-accent text-dark">Featured</span>` : ''}
-                ${catBadgeCls ? `<span class="${badgeCls} ${catBadgeCls}">${catText}</span>` : ''}
-            </div>
-            <button class="prop-fav absolute top-3 right-3 w-9 h-9 bg-white/90 rounded-full grid place-items-center text-base cursor-pointer border-0 transition-all duration-200 hover:bg-red-50 hover:scale-110" aria-label="Save property">♡</button>
+  <article class="prop-card flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-50 shadow-premium transition-shadow duration-300 hover:shadow-xl group opacity-0">
+    <div class="prop-image-wrap relative overflow-hidden bg-gray-100 h-64 sm:h-72">
+      ${imgHTML}
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="absolute bottom-5 left-6 z-20">
+        <div class="font-display text-3xl font-bold text-[#C9A96A] drop-shadow-md">
+          ${main}<span class="text-xl font-bold text-[#C9A96A] tracking-wide">${suffix}</span>
         </div>
-        <div class="p-5 flex-1 flex flex-col gap-2">
-            <div class="font-display text-xl font-bold text-primary">
-                ${main}<span class="text-xs font-normal text-gray-400 font-sans ml-1">${suffix}</span>
-            </div>
-            <h3 class="text-sm font-semibold text-dark leading-snug">${safeTitle}</h3>
-            <p class="text-xs text-gray-400">📍 ${safeLocation}</p>
-            <div class="flex gap-4 mt-auto pt-3 border-t border-gray-100">${featuresHTML}</div>
-        </div>
-        <div class="px-5 py-3 border-t border-gray-100 flex gap-2">
-            <a href="property-detail.html?id=${safeId}"
-               class="flex-1 text-center py-2 text-xs font-semibold bg-primary text-white rounded-full hover:bg-primary-dark transition-colors duration-200">
-               View Details
-            </a>
-            <a href="contact.html"
-               class="flex-1 text-center py-2 text-xs font-semibold border-2 border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-all duration-200">
-               Enquire
-            </a>
-        </div>
-    </article>`;
+      </div>
+    </div>
+    
+    <div class="p-6 flex-1 flex flex-col gap-4 bg-white relative z-20">
+      <h3 class="text-xl font-bold text-[#0F0F0F] leading-snug group-hover:text-accent transition-colors duration-300 line-clamp-1">${safeTitle}</h3>
+      <p class="text-sm text-gray-500 font-medium tracking-wide flex items-center gap-1.5 -mt-2">
+        <span class="text-[#E91E63] text-base leading-none">📍</span> ${safeLocation}
+      </p>
+      
+      <hr class="border-gray-100 my-1 font-bold" />
+      
+      <div class="flex gap-4 mb-2">
+        ${featuresHTML}
+      </div>
+      
+      <div class="flex gap-3 mt-auto pt-2">
+        <a href="property-detail.html?id=${prop.id}" class="btn-primary w-full text-center py-3 text-[0.7rem] shadow-none !px-2">
+          VIEW DETAILS
+        </a>
+        <a href="contact.html?property=${prop.id}" class="btn-secondary w-full text-center py-3 text-[0.7rem] !px-2">
+          CONTACT AGENT
+        </a>
+      </div>
+    </div>
+  </article>`;
 }
 
 /* =============================================
@@ -104,28 +103,97 @@ function applyFilters() {
     grid.innerHTML = visible.map(buildCard).join('');
 
     // Attach fav toggle to freshly rendered cards
-    grid.querySelectorAll('.prop-fav').forEach(btn =>
-        btn.addEventListener('click', () => {
-            btn.classList.toggle('active');
-            btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
-        })
-    );
+    const cards = grid.querySelectorAll('.prop-card');
+    cards.forEach((card, idx) => {
+        // Observer for scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Stagger animation based on index
+                    setTimeout(() => {
+                        entry.target.classList.add('animate-fade-in-up');
+                        entry.target.classList.remove('opacity-0');
+                    }, (idx % 3) * 150);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '50px' });
+
+        observer.observe(card);
+
+        // Fav toggle listener
+        const btn = card.querySelector('.prop-fav');
+        if (btn) {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+                btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+            });
+        }
+    });
+}
+
+/* =============================================
+   SCROLLABLE STORY SECTION
+   ============================================= */
+function initStoryScroll() {
+    const storySteps = document.querySelectorAll('.story-step');
+    const storyBgs = document.querySelectorAll('.story-bg');
+    if (storySteps.length === 0 || storyBgs.length === 0) return;
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.5
+    };
+
+    const storyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const step = entry.target.getAttribute('data-step');
+                const content = entry.target.querySelector('.story-content');
+                if (content) {
+                    content.classList.remove('opacity-0', 'translate-y-10');
+                    content.classList.add('opacity-100', 'translate-y-0');
+                }
+
+                storyBgs.forEach((bg) => {
+                    if (bg.id === `story-img-${step}`) {
+                        bg.classList.remove('opacity-0');
+                        bg.classList.add('opacity-100');
+                    } else {
+                        bg.classList.remove('opacity-100');
+                        bg.classList.add('opacity-0');
+                    }
+                });
+            } else {
+                const content = entry.target.querySelector('.story-content');
+                if (content) {
+                    content.classList.remove('opacity-100', 'translate-y-0');
+                    content.classList.add('opacity-0', 'translate-y-10');
+                }
+            }
+        });
+    }, observerOptions);
+
+    storySteps.forEach(step => storyObserver.observe(step));
 }
 
 /* =============================================
    INIT
    ============================================= */
-document.getElementById('apply-filters').addEventListener('click', applyFilters);
-document.getElementById('clear-filters').addEventListener('click', () => {
-    ['filter-type', 'filter-category', 'filter-location', 'filter-sort']
-        .forEach(id => { document.getElementById(id).value = ''; });
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('apply-filters').addEventListener('click', applyFilters);
+    document.getElementById('clear-filters').addEventListener('click', () => {
+        ['filter-type', 'filter-category', 'filter-location', 'filter-sort']
+            .forEach(id => { document.getElementById(id).value = ''; });
+        applyFilters();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type')) document.getElementById('filter-type').value = params.get('type');
+    if (params.get('category')) document.getElementById('filter-category').value = params.get('category');
+    if (params.get('location')) document.getElementById('filter-location').value = params.get('location');
+
     applyFilters();
+    initStoryScroll();
 });
-
-// Pre-fill filters from URL query params (coming from homepage search)
-const params = new URLSearchParams(window.location.search);
-if (params.get('type')) document.getElementById('filter-type').value = params.get('type');
-if (params.get('category')) document.getElementById('filter-category').value = params.get('category');
-if (params.get('location')) document.getElementById('filter-location').value = params.get('location');
-
-applyFilters();

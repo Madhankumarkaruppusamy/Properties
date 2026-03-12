@@ -5,20 +5,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self';" />
+        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*; font-src 'self' https://fonts.cdnfonts.com https://fonts.gstatic.com;" />
     <meta name="description" content="Property detail page — Advanta Properties." />
     <title>Property Detail | Advanta Properties</title>
 
+    <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../src/js/tailwind.config.js"></script>
     <link rel="stylesheet" href="../src/css/custom.css" />
 </head>
 
-<body class="font-sans text-gray-700 bg-white antialiased">
+<body class="font-sans text-light-grey bg-[#0F0F0F] antialiased selection:bg-accent selection:text-primary">
 
     <!-- NAVBAR -->
     <header id="navbar" class="scrolled fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 flex items-center gap-6">
+        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] flex items-center gap-6">
             <a href="../index.html" class="mr-auto">
                 <img src="../public/images/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto"
                     loading="lazy" />
@@ -43,7 +45,7 @@
             </button>
         </div>
         <div id="mobile-nav"
-            class="hidden fixed top-[70px] left-0 right-0 bg-white shadow-md px-6 py-5 flex-col gap-4 z-40">
+            class="hidden fixed top-[70px] left-0 right-0 bg-white shadow-md px-[80px] py-5 flex-col gap-4 z-40">
             <a href="../index.html" class="text-dark font-medium text-base">Home</a>
             <a href="properties.html" class="text-primary font-semibold text-base">Properties</a>
             <a href="about.html" class="text-dark font-medium text-base">About</a>
@@ -55,7 +57,7 @@
 
     <!-- DETAIL SECTION -->
     <section class="py-10 pb-24">
-        <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px]">
             <p class="text-xs text-gray-400 mb-6">
                 <a href="../index.html" class="text-primary hover:underline">Home</a> /
                 <a href="properties.html" class="text-primary hover:underline">Properties</a> /

@@ -15,15 +15,18 @@ function sanitize(val) {
 }
 
 /**
- * Format a number as Kenyan Shillings
+ * Format a number as Indian Rupees
  * @param {number} amount
  * @returns {string}
  */
 function formatPrice(amount) {
-    if (amount >= 1_000_000) {
-        return `KES ${(amount / 1_000_000).toFixed(1)}M`;
+    if (amount >= 1_000_0000) {
+        return `₹${(amount / 10_000_000).toFixed(2)} Cr`;
     }
-    return `KES ${amount.toLocaleString()}`;
+    if (amount >= 100_000) {
+        return `₹${(amount / 100_000).toFixed(2)} L`;
+    }
+    return `₹${amount.toLocaleString('en-IN')}`;
 }
 
 /**

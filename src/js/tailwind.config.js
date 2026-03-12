@@ -7,19 +7,22 @@ tailwind.config = {
     theme: {
         extend: {
             colors: {
-                primary: { DEFAULT: '#1a6b4a', dark: '#134f37', light: '#e8f5ef' },
-                accent: '#d4a843',
-                dark: { DEFAULT: '#12192b', 2: '#1e2a3a' },
+                primary: { DEFAULT: '#0F0F0F', dark: '#000000', light: '#1F1F1F' },
+                accent: { DEFAULT: '#C9A96A', hover: '#E2C283' },
+                dark: { DEFAULT: '#0F0F0F', 2: '#1A1A1A' },
+                light: { DEFAULT: '#FFFFFF', grey: '#F5F5F5' }
             },
             fontFamily: {
-                sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                sans: ['Inter', 'sans-serif'],
                 display: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
             },
             boxShadow: {
-                card: '0 2px 12px rgba(26,107,74,.08)',
+                card: '0 10px 40px rgba(0, 0, 0, 0.08)',
+                premium: '0 20px 40px rgba(0, 0, 0, 0.15)',
             },
             borderRadius: {
-                hero: '25px',
+                hero: '0px', // More modern/luxury feel than rounded
+                card: '12px'
             },
         }
     }

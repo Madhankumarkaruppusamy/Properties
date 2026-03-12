@@ -78,20 +78,11 @@ if (statNumbers.length > 0) {
 function buildPropertyCard(prop) {
   const { main, suffix } = formatPropertyPrice(prop.price, prop.type);
 
-  const typeBadgeCls = prop.type === 'buy' ? 'bg-primary text-white' : 'bg-blue-600 text-white';
-  const typeBadgeText = prop.type === 'buy' ? 'For Sale' : 'For Rent';
-
-  const catBadgeCls = prop.category === 'land' ? 'bg-violet-600 text-white'
-    : prop.category === 'commercial' ? 'bg-cyan-600 text-white' : '';
-  const catText = sanitize(prop.category.charAt(0).toUpperCase() + prop.category.slice(1));
-
-  const badgeCls = 'inline-block px-2.5 py-0.5 rounded-full text-[0.7rem] font-bold tracking-wider uppercase';
-
   const featuresHTML = prop.beds > 0
-    ? `<span class="text-xs text-gray-400">🛏 ${sanitize(prop.beds)} Beds</span>
-           <span class="text-xs text-gray-400">🚿 ${sanitize(prop.baths)} Baths</span>
-           <span class="text-xs text-gray-400">📐 ${sanitize(prop.area)} m²</span>`
-    : `<span class="text-xs text-gray-400">📐 ${sanitize(prop.area.toLocaleString())} m²</span>`;
+    ? `<span class="text-sm text-gray-500 font-medium flex items-center gap-1">🛏 ${sanitize(prop.beds)} Beds</span>
+       <span class="text-sm text-gray-500 font-medium flex items-center gap-1">🚿 ${sanitize(prop.baths)} Baths</span>
+       <span class="text-sm text-gray-500 font-medium flex items-center gap-1">📐 ${sanitize(prop.area)} m²</span>`
+    : `<span class="text-sm text-gray-500 font-medium flex items-center gap-1">📐 ${sanitize(prop.area.toLocaleString())} m²</span>`;
 
   const safeImg = sanitize(prop.image);
   const safeTitle = sanitize(prop.title);
@@ -99,37 +90,42 @@ function buildPropertyCard(prop) {
   const safeId = parseInt(prop.id, 10);
 
   const imgHTML = prop.image
-    ? `<img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover" loading="lazy" />`
-    : `<div class="w-full h-full bg-gradient-to-br from-primary-light to-[#c8e6d6] grid place-items-center text-5xl">🏠</div>`;
+    ? `<img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" loading="lazy" />`
+    : `<div class="w-full h-full bg-gray-200 grid place-items-center text-5xl">🏠</div>`;
 
   return `
-  <article class="prop-card bg-white rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl shadow-card">
-    <div class="prop-image-wrap relative overflow-hidden bg-gray-50" style="aspect-ratio:4/3">
+  <article class="prop-card flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-50 shadow-premium transition-shadow duration-300 hover:shadow-xl group">
+    <div class="prop-image-wrap relative overflow-hidden bg-gray-100 h-64 sm:h-72">
       ${imgHTML}
-      <div class="absolute top-3 left-3 flex gap-1.5 flex-wrap">
-        <span class="${badgeCls} ${typeBadgeCls}">${typeBadgeText}</span>
-        ${prop.featured ? `<span class="${badgeCls} bg-accent text-dark">Featured</span>` : ''}
-        ${catBadgeCls ? `<span class="${badgeCls} ${catBadgeCls}">${catText}</span>` : ''}
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="absolute bottom-5 left-6 z-20">
+        <div class="font-display text-3xl font-bold text-[#C9A96A] drop-shadow-md">
+          ${main}<span class="text-xl font-bold text-[#C9A96A] tracking-wide">${suffix}</span>
+        </div>
       </div>
-      <button class="prop-fav absolute top-3 right-3 w-9 h-9 bg-white/90 rounded-full grid place-items-center text-base cursor-pointer border-0 transition-all duration-200 hover:bg-red-50 hover:scale-110" aria-label="Save property">♡</button>
     </div>
-    <div class="p-5 flex-1 flex flex-col gap-2">
-      <div class="font-display text-xl font-bold text-primary">
-        ${main}<span class="text-xs font-normal text-gray-400 font-sans ml-1">${suffix}</span>
+    
+    <div class="p-6 flex-1 flex flex-col gap-4 bg-white relative z-20">
+      <h3 class="text-xl font-bold text-[#0F0F0F] leading-snug group-hover:text-accent transition-colors duration-300 line-clamp-1">${safeTitle}</h3>
+      <p class="text-sm text-gray-500 font-medium tracking-wide flex items-center gap-1.5 -mt-2">
+        <span class="text-[#E91E63] text-base leading-none">📍</span> ${safeLocation}
+      </p>
+      
+      <hr class="border-gray-100 my-1 font-bold" />
+      
+      <div class="flex gap-4 mb-2">
+        ${featuresHTML}
       </div>
-      <h3 class="text-sm font-semibold text-dark leading-snug">${safeTitle}</h3>
-      <p class="text-xs text-gray-400">📍 ${safeLocation}</p>
-      <div class="flex gap-4 mt-auto pt-3 border-t border-gray-100">${featuresHTML}</div>
-    </div>
-    <div class="px-5 py-3 border-t border-gray-100 flex gap-2">
-      <a href="pages/property-detail.html?id=${safeId}"
-        class="flex-1 text-center py-2 text-xs font-semibold bg-primary text-white rounded-full hover:bg-primary-dark transition-colors duration-200">
-        View Details
-      </a>
-      <a href="pages/contact.html"
-        class="flex-1 text-center py-2 text-xs font-semibold border-2 border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-all duration-200">
-        Enquire
-      </a>
+      
+      <div class="flex gap-3 mt-auto pt-2">
+        <a href="pages/property-detail.html?id=${safeId}" class="btn-primary w-full text-center py-3 text-[0.7rem] shadow-none !px-2">
+          VIEW DETAILS
+        </a>
+        <a href="pages/contact.html" class="btn-secondary w-full text-center py-3 text-[0.7rem] !px-2">
+          CONTACT AGENT
+        </a>
+      </div>
     </div>
   </article>`;
 }
@@ -189,15 +185,14 @@ function renderTestimonials() {
   if (!grid || typeof TESTIMONIALS === 'undefined') return;
 
   grid.innerHTML = TESTIMONIALS.map(t => `
-    <div class="rounded-xl p-6 flex flex-col gap-4 border transition-colors duration-200"
-      style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.12)">
-      <div class="text-accent tracking-widest">${'★'.repeat(Math.min(t.rating, 5))}</div>
-      <p class="text-sm leading-relaxed italic" style="color:rgba(255,255,255,0.82)">"${sanitize(t.text)}"</p>
-      <div class="flex items-center gap-3 mt-auto">
-        <div class="w-11 h-11 rounded-full bg-primary text-white grid place-items-center font-bold text-sm flex-shrink-0">${sanitize(t.initials)}</div>
+    <div class="rounded-2xl p-8 flex flex-col gap-5 border border-white/5 bg-[#1A1A1A]/80 backdrop-blur-sm shadow-premium transition-transform duration-300 hover:-translate-y-2 group">
+      <div class="text-accent tracking-widest text-lg drop-shadow-[0_2px_4px_rgba(201,169,106,0.3)]">${'★'.repeat(Math.min(t.rating, 5))}</div>
+      <p class="text-[0.95rem] leading-relaxed italic font-light text-gray-300">"${sanitize(t.text)}"</p>
+      <div class="flex items-center gap-4 mt-auto pt-5 border-t border-white/5">
+        <div class="w-12 h-12 rounded-full bg-accent/10 border border-accent text-accent grid place-items-center font-bold text-sm flex-shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors duration-300 transform">${sanitize(t.initials)}</div>
         <div>
-          <p class="font-semibold text-white text-sm">${sanitize(t.name)}</p>
-          <p class="text-xs" style="color:rgba(255,255,255,0.5)">${sanitize(t.role)}</p>
+          <p class="font-bold text-white tracking-wide text-sm">${sanitize(t.name)}</p>
+          <p class="text-xs text-accent mt-0.5 tracking-wider uppercase font-semibold">${sanitize(t.role)}</p>
         </div>
       </div>
     </div>
@@ -278,10 +273,61 @@ function renderInstagramPosts(posts, container, template) {
 }
 
 /* =============================================
+   SCROLLABLE STORY SECTION
+   ============================================= */
+function initStoryScroll() {
+  const storySteps = document.querySelectorAll('.story-step');
+  const storyBgs = document.querySelectorAll('.story-bg');
+  if (storySteps.length === 0 || storyBgs.length === 0) return;
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.5 // Trigger when 50% of the step is visible
+  };
+
+  const storyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const step = entry.target.getAttribute('data-step');
+
+        // 1. Fade in the text block
+        const content = entry.target.querySelector('.story-content');
+        if (content) {
+          content.classList.remove('opacity-0', 'translate-y-10');
+          content.classList.add('opacity-100', 'translate-y-0');
+        }
+
+        // 2. Crossfade the backgrounds
+        storyBgs.forEach((bg) => {
+          if (bg.id === `story-img-${step}`) {
+            bg.classList.remove('opacity-0');
+            bg.classList.add('opacity-100');
+          } else {
+            bg.classList.remove('opacity-100');
+            bg.classList.add('opacity-0');
+          }
+        });
+      } else {
+        // Optional: fade out text when leaving
+        const content = entry.target.querySelector('.story-content');
+        if (content) {
+          content.classList.remove('opacity-100', 'translate-y-0');
+          content.classList.add('opacity-0', 'translate-y-10');
+        }
+      }
+    });
+  }, observerOptions);
+
+  storySteps.forEach(step => storyObserver.observe(step));
+}
+
+/* =============================================
    INIT
    ============================================= */
 document.addEventListener('DOMContentLoaded', () => {
   renderListings('all');
   renderTestimonials();
   fetchInstagramPosts();
+  initStoryScroll();
 });
