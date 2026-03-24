@@ -13,8 +13,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../src/js/tailwind.config.js"></script>
-
-    <link rel="stylesheet" href="../src/css/custom.css" />
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn-primary {
+                @apply inline-flex items-center gap-3 px-8 py-3.5 bg-brand-green text-white rounded-full text-sm font-bold tracking-widest uppercase hover:bg-accent hover:text-primary hover:-translate-y-1 transition-all duration-300 shadow-[0_4px_14px_rgba(5,55,54,0.3)];
+            }
+            .btn-white {
+                @apply inline-flex items-center gap-3 px-8 py-3.5 bg-white/20 backdrop-blur-md text-white rounded-full text-sm font-bold tracking-widest uppercase hover:bg-white hover:text-primary hover:-translate-y-1 transition-all duration-300 shadow-lg;
+            }
+            .btn-secondary {
+                @apply inline-flex items-center gap-3 px-8 py-3.5 bg-transparent text-primary border border-primary rounded-full text-sm font-bold tracking-widest uppercase hover:bg-accent hover:border-accent hover:-translate-y-1 transition-all duration-300;
+            }
+            .nav-link {
+                @apply text-sm font-medium transition-colors duration-200;
+            }
+            #navbar.scrolled {
+                @apply bg-white shadow-md py-3;
+            }
+            #navbar.scrolled .nav-link {
+                @apply text-gray-700 hover:text-primary;
+            }
+            #navbar.scrolled .nav-link.active {
+                @apply text-primary font-semibold;
+            }
+            #navbar:not(.scrolled) .nav-link.active {
+                @apply text-white font-semibold;
+            }
+            .hamburger-bar {
+                @apply block w-6 h-0.5 bg-dark rounded transition-all duration-300;
+            }
+            .story-bg {
+                @apply absolute inset-0 transition-opacity duration-1000 ease-in-out;
+            }
+            .story-content {
+                @apply transform transition-all duration-700 opacity-0 translate-y-10;
+            }
+            .stat-card__number {
+                @apply font-display text-5xl font-bold text-dark;
+            }
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in-up {
+                animation: fadeInUp 0.5s ease-out forwards;
+            }
+        }
+    </style>
 </head>
 
 <body
@@ -78,55 +123,51 @@
 
     <!-- CONTACT SECTION -->
     <section class="py-32 bg-white text-dark border-b border-gray-200 transition-colors duration-500">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
-
+        <div class="max-w-4xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] flex flex-col items-center text-center">
             <!-- Info -->
-            <div>
+            <div class="w-full">
                 <p class="text-sm font-bold tracking-widest uppercase text-accent mb-3">Reach Out</p>
-                <h2 class="font-display text-3xl md:text-5xl font-bold mb-6 text-dark">Let's Start a
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-6 text-dark font-display">Let's Start a
                     Conversation</h2>
-                <p class="text-gray-600 mb-12 text-lg font-light leading-relaxed">Whether you are
+                <p class="text-gray-600 mb-12 text-lg font-light leading-relaxed max-w-2xl mx-auto">Whether you are
                     acquiring a new legacy
                     estate or looking to list a premium property, our senior advisory team is available at your
                     convenience.</p>
-                <div class="flex flex-col gap-8">
-                    <div class="flex gap-6 items-start">
+                <div class="flex flex-col md:flex-row justify-center gap-12 md:gap-20">
+                    <div class="flex flex-col items-center gap-4">
                         <div
                             class="w-14 h-14 bg-accent/10 border border-accent rounded-full grid place-items-center text-2xl flex-shrink-0 shadow-[0_0_15px_rgba(201,169,106,0.15)]">
                             📍</div>
                         <div>
-                            <p class="font-display font-bold text-dark text-lg mb-1">Our Offices</p>
-                            <p class="text-gray-600 font-light">Westlands Business Park<br>Nairobi,
-                                Kenya</p>
+                            <p class="font-display font-bold text-dark text-lg mb-1">Our Office</p>
+                            <p class="text-gray-600 font-light">Coimbatore, TamilNadu, India</p>
                         </div>
                     </div>
-                    <div class="flex gap-6 items-start">
+                    <div class="flex flex-col items-center gap-4">
                         <div
                             class="w-14 h-14 bg-accent/10 border border-accent rounded-full grid place-items-center text-2xl flex-shrink-0 shadow-[0_0_15px_rgba(201,169,106,0.15)]">
                             📞</div>
                         <div>
-                            <p class="font-display font-bold text-dark text-lg mb-1">Direct Line</p>
-                            <p class="text-gray-600 font-light">+254 700 000 000</p>
+                            <p class="font-display font-bold text-dark text-lg mb-1">Make A Call</p>
+                            <p class="text-gray-600 font-light">+919876543210</p>
                         </div>
                     </div>
-                    <div class="flex gap-6 items-start">
+                    <div class="flex flex-col items-center gap-4">
                         <div
                             class="w-14 h-14 bg-accent/10 border border-accent rounded-full grid place-items-center text-2xl flex-shrink-0 shadow-[0_0_15px_rgba(201,169,106,0.15)]">
                             ✉️</div>
                         <div>
-                            <p class="font-display font-bold text-dark text-lg mb-1">Email Concierge</p>
+                            <p class="font-display font-bold text-dark text-lg mb-1">Write to Us</p>
                             <p class="text-gray-600 font-light">advisory@advantaproperties.co.ke</p>
                         </div>
                     </div>
                 </div>
             </div>
-
             <!-- Form -->
-            <div
+            <!-- <div
                 class="bg-gray-50/90 backdrop-blur border border-gray-200 rounded-2xl p-10 shadow-premium relative transition-colors duration-500">
                 <h3 class="font-display font-bold text-dark text-2xl mb-8">Send an Inquiry</h3>
                 <form id="contact-form" class="flex flex-col gap-5" novalidate>
-                    <!-- Honeypot -->
                     <input type="text" name="_honey" tabindex="-1" autocomplete="off"
                         class="absolute opacity-0 pointer-events-none w-0 h-0 overflow-hidden" aria-hidden="true" />
 
@@ -181,7 +222,7 @@
                     class="hidden text-center mt-6 p-4 rounded-lg bg-accent/10 border border-accent/20 text-accent font-semibold tracking-wide text-sm">
                     Inquiry received. A senior advisor will be in touch shortly.
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <!-- Google Maps Embed Placeholder -->
@@ -214,9 +255,32 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-gray-50 pt-4 border-t border-gray-200 transition-colors duration-500">
-        <div class="border-t border-gray-200 py-6 text-center text-xs">
-            <p class="text-gray-500">&copy; 2026 Advanta Properties. All rights reserved.</p>
+    <footer class="transition-colors duration-500">
+        <div class="border-t border-gray-200 bg-[#F9F9F7]">
+            <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] py-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <p class="text-sm font-medium text-gray-700">© 2026 Advanta. All rights reserved.</p>
+                
+                <div class="flex items-center gap-10">
+                    <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Terms of Service</a>
+                    <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Cookie Policy</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
+                        <img src="../public/images/icons/social-linkedin.svg" alt="LinkedIn" class="w-10 h-10">
+                    </a>
+                    <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
+                        <img src="../public/images/icons/social-youtube.svg" alt="YouTube" class="w-10 h-10">
+                    </a>
+                    <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
+                        <img src="../public/images/icons/social-instagram.svg" alt="Instagram" class="w-10 h-10">
+                    </a>
+                    <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
+                        <img src="../public/images/icons/social-facebook.svg" alt="Facebook" class="w-10 h-10">
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 

@@ -73,43 +73,46 @@ function buildCard(prop) {
 const grid = document.getElementById('all-listings-grid');
 const countEl = document.getElementById('results-count');
 
-function applyFilters() {
-    const type = document.getElementById('filter-type').value;
-    const category = document.getElementById('filter-category').value;
-    const location = document.getElementById('filter-location').value;
-    const sort = document.getElementById('filter-sort').value;
-
+function renderAllProperties() {
     let results = [...PROPERTIES];
-    if (type) results = results.filter(p => p.type === type);
-    if (category) results = results.filter(p => p.category === category);
-    if (location) results = results.filter(p => p.location.toLowerCase().includes(location));
-    if (sort === 'price-asc') results.sort((a, b) => a.price - b.price);
-    if (sort === 'price-desc') results.sort((a, b) => b.price - a.price);
 
-    // Limit rendered cards (future: add paginator when results.length > PAGE_SIZE)
+    // Limit rendered cards
     const visible = results.slice(0, PAGE_SIZE);
-    countEl.textContent = `Showing ${results.length} propert${results.length !== 1 ? 'ies' : 'y'}`;
-
+    
     if (!visible.length) {
         grid.innerHTML = `
-            <div class="col-span-full text-center py-16">
+            <div class="col-span-full text-center py-16 w-full">
                 <div class="text-6xl mb-4">🏘️</div>
-                <p class="text-lg font-semibold text-dark mb-1">No properties match your filters</p>
-                <p class="text-sm text-gray-400">Try adjusting your search criteria.</p>
+                <p class="text-lg font-semibold text-dark mb-1">No properties available</p>
             </div>`;
         return;
     }
 
     grid.innerHTML = visible.map(buildCard).join('');
 
-    // Attach fav toggle to freshly rendered cards
+    // Carousel Navigation
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+
+    if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            const card = grid.querySelector('.prop-card');
+            const scrollAmount = card ? card.offsetWidth + 16 : 350; // 16px is the 1rem gap
+            grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+            const card = grid.querySelector('.prop-card');
+            const scrollAmount = card ? card.offsetWidth + 16 : 350;
+            grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+    }
+
+    // Attach animation to freshly rendered cards
     const cards = grid.querySelectorAll('.prop-card');
     cards.forEach((card, idx) => {
-        // Observer for scroll animation
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    // Stagger animation based on index
                     setTimeout(() => {
                         entry.target.classList.add('animate-fade-in-up');
                         entry.target.classList.remove('opacity-0');
@@ -120,15 +123,6 @@ function applyFilters() {
         }, { threshold: 0.1, rootMargin: '50px' });
 
         observer.observe(card);
-
-        // Fav toggle listener
-        const btn = card.querySelector('.prop-fav');
-        if (btn) {
-            btn.addEventListener('click', () => {
-                btn.classList.toggle('active');
-                btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
-            });
-        }
     });
 }
 
@@ -182,18 +176,6 @@ function initStoryScroll() {
    INIT
    ============================================= */
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('apply-filters').addEventListener('click', applyFilters);
-    document.getElementById('clear-filters').addEventListener('click', () => {
-        ['filter-type', 'filter-category', 'filter-location', 'filter-sort']
-            .forEach(id => { document.getElementById(id).value = ''; });
-        applyFilters();
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('type')) document.getElementById('filter-type').value = params.get('type');
-    if (params.get('category')) document.getElementById('filter-category').value = params.get('category');
-    if (params.get('location')) document.getElementById('filter-location').value = params.get('location');
-
-    applyFilters();
+    renderAllProperties();
     initStoryScroll();
 });

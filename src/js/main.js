@@ -12,8 +12,7 @@ const HOMEPAGE_LISTING_LIMIT = 6;
 const INTERSECTION_THRESHOLD = 0.5;
 const SCROLL_DEBOUNCE_MS = 50;
 
-// TODO: Replace with your actual Long-Lived Instagram Access Token from the Meta Developer Portal
-const INSTAGRAM_ACCESS_TOKEN = "IGAAKF1zROLCdBZAFpjLW5uMXc3dm1nY21ZAazc0eV8yb1AzZAkhUXy1oUXBRMVUxVUxvZAFdfdGNQUUFuc1FRYnNuQjVfdTRYMlFEMEpFaC04d0N6UzI4NDVyQXZAINDJCOU5NaVJ4MUpITVNWWm5mS2NjRFl3WENBRzJQd3k2ckVZAcwZDZD";
+
 
 /* =============================================
    NAVBAR — scroll + mobile toggle
@@ -199,78 +198,7 @@ function renderTestimonials() {
   `).join('');
 }
 
-/* =============================================
-   HERO SEARCH
-   ============================================= */
-const searchBtn = document.getElementById('search-btn');
-if (searchBtn) {
-  searchBtn.addEventListener('click', () => {
-    const type = document.getElementById('search-type').value;
-    const category = document.getElementById('search-category').value;
-    const location = document.getElementById('search-location').value;
-    const price = document.getElementById('search-price').value;
 
-    const params = new URLSearchParams();
-    if (type) params.set('type', type);
-    if (category) params.set('category', category);
-    if (location) params.set('location', location);
-    if (price) params.set('maxPrice', price);
-
-    window.location.href = `pages/properties.html?${params.toString()}`;
-  });
-}
-
-/* =============================================
-   INSTAGRAM FEED — Meta Graph API
-   ============================================= */
-async function fetchInstagramPosts() {
-  const container = document.getElementById('insta-feed-container');
-  const template = document.getElementById('insta-card-template');
-
-  if (!container || !template) return;
-
-  try {
-    const response = await fetch(`https://graph.instagram.com/me/media?fields=id,caption,media_url,permalink,media_type&access_token=${INSTAGRAM_ACCESS_TOKEN}`);
-    if (!response.ok) {
-      throw new Error(`Instagram API Error: ${response.status} ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    if (data && data.data) {
-      renderInstagramPosts(data.data.slice(0, 6), container, template);
-    }
-  } catch (error) {
-    console.error("Failed to fetch Instagram posts:", error);
-    container.innerHTML = `<p class="text-sm text-gray-400 p-6 italic">Unable to load Instagram feed currently.</p>`;
-  }
-}
-
-function renderInstagramPosts(posts, container, template) {
-  container.innerHTML = ''; // clear existing/loading
-
-  posts.forEach(post => {
-    // Clone the template content
-    const clone = template.content.cloneNode(true);
-
-    // Get elements
-    const linkEl = clone.querySelector('.insta-link');
-    const imageEl = clone.querySelector('.insta-image');
-    const captionEl = clone.querySelector('.insta-caption');
-    const likesEl = clone.querySelector('.insta-likes');
-
-    // Populate data
-    linkEl.href = post.permalink || '#';
-
-    // The requested URL doesn't return thumbnail_url or like_count, so we map directly to what is available
-    imageEl.src = post.media_url || '';
-    imageEl.alt = "Advanta Instagram Post";
-
-    captionEl.textContent = post.caption ? post.caption : "Advanta Properties — Check out our latest post on Instagram!";
-    likesEl.style.display = 'none'; // like_count isn't included in the requested payload
-
-    container.appendChild(clone);
-  });
-}
 
 /* =============================================
    SCROLLABLE STORY SECTION
@@ -328,6 +256,5 @@ function initStoryScroll() {
 document.addEventListener('DOMContentLoaded', () => {
   renderListings('all');
   renderTestimonials();
-  fetchInstagramPosts();
   initStoryScroll();
 });

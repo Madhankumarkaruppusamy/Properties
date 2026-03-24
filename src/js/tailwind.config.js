@@ -10,7 +10,8 @@ tailwind.config = {
                 primary: { DEFAULT: '#0F0F0F', dark: '#000000', light: '#1F1F1F' },
                 accent: { DEFAULT: '#C9A96A', hover: '#E2C283' },
                 dark: { DEFAULT: '#0F0F0F', 2: '#1A1A1A' },
-                light: { DEFAULT: '#FFFFFF', grey: '#F5F5F5' }
+                light: { DEFAULT: '#FFFFFF', grey: '#F5F5F5' },
+                brand: { green: '#053736' }
             },
             fontFamily: {
                 sans: ['Inter', 'sans-serif'],
