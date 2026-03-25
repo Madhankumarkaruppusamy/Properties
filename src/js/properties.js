@@ -56,8 +56,11 @@ function buildCard(prop) {
       </div>
       
       <div class="flex gap-3 mt-auto pt-2">
-        <a href="property-detail.html?id=${prop.id}" class="btn-primary w-full text-center py-3 text-[0.7rem] shadow-none !px-2">
+        <a href="property-detail.html?id=${prop.id}" class="group/btn btn-primary w-full justify-between py-3 text-[0.7rem] shadow-none !px-4">
           VIEW DETAILS
+          <div class="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
+            <img src="../assets/icons/social-arrow-up-right.svg" alt="" class="w-3 h-3 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
+          </div>
         </a>
         <a href="contact.html?property=${prop.id}" class="btn-secondary w-full text-center py-3 text-[0.7rem] !px-2">
           CONTACT AGENT

@@ -69,7 +69,7 @@
     <header class="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-6 lg:px-[80px] flex items-center gap-6">
             <a href="index.html" class="mr-auto">
-                <img src="./public/images/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto" loading="lazy" />
+                <img src="assets/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-6" id="nav-menu">
                 <a href="index.html"
@@ -86,7 +86,7 @@
                     Get In Touch
                 </a>
             </div>
-            <button id="hamburger"  
+            <button id="hamburger"
                 class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto"
                 aria-label="Toggle menu" aria-expanded="false">
                 <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
@@ -101,8 +101,7 @@
             <a href="pages/properties.html" class="text-dark font-medium text-base">Properties</a>
             <a href="pages/about.html" class="text-dark font-medium text-base">About</a>
             <a href="pages/contact.html" class="text-dark font-medium text-base">Contact</a>
-            <a href="pages/contact.html" class="mt-1 btn-primary w-full text-center">Get
-                In Touch</a>
+            <a href="pages/contact.html" class="mt-1 btn-primary w-full text-center">Get In Touch</a>
         </div>
     </header>
 
@@ -112,7 +111,7 @@
         <div class="absolute inset-0 z-0" aria-hidden="true">
             <div class="sticky top-0 w-full h-screen overflow-hidden">
                 <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
-                    <source src="public/video/advanta_banner.mp4" type="video/mp4">
+                    <source src="assets/video/advanta_banner.mp4" type="video/mp4">
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-black/55"></div>
             </div>
@@ -134,14 +133,17 @@
                 </div>
                 <!-- CTA Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="pages/properties.html" class="btn-primary">
+                    <a href="pages/properties.html" class="group/btn btn-primary !gap-6">
                         Explore Properties
-                        <span class="w-8 h-8 bg-black/10 rounded-full grid place-items-center flex-shrink-0">↗</span>
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
+                            <img src="assets/icons/social-arrow-up-right.svg" alt="" class="w-3 h-3 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform text-primary" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
+                        </div>
                     </a>
-                    <a href="pages/contact.html" class="btn-white">
+                    <a href="pages/contact.html" class="group/btn btn-white !gap-6">
                         Contact Us
-                        <span class="w-8 h-8 rounded-full grid place-items-center flex-shrink-0"
-                            style="background:rgba(255,255,255,0.2)">↗</span>
+                        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
+                            <img src="assets/icons/social-arrow-up-right.svg" alt="" class="w-3 h-3 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform text-white" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
+                        </div>
                     </a>
                 </div>
             </div>
@@ -214,7 +216,9 @@
                     <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 text-dark drop-shadow-sm">
                         Magizh <br> Enclave - Kallipalayam</h2>
                     <p class="text-gray-600 text-lg leading-relaxed font-light">
-                        Conveniently located near NH-948 and The Indian Public School, it offers both accessibility and peace. With DTCP and RERA approvals, buyers can trust the investment and access up to 90% bank loan support. 
+                        Conveniently located near NH-948 and The Indian Public School, it offers both accessibility and
+                        peace. With DTCP and RERA approvals, buyers can trust the investment and access up to 90% bank
+                        loan support.
                     </p>
                 </div>
             </div>
@@ -227,7 +231,10 @@
                     <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 text-dark drop-shadow-sm">
                         Avina <br> Enclave - Thennampalaiyam</h2>
                     <p class="text-gray-600 text-lg leading-relaxed font-light">
-                        The project offers excellent accessibility while maintaining a calm and secure environment. Surrounded by reputed institutions like KPR Engineering College, healthcare facilities such as Royal Care and KMCH Hospital, and essential amenities, it ensures convenience in everyday living.
+                        The project offers excellent accessibility while maintaining a calm and secure environment.
+                        Surrounded by reputed institutions like KPR Engineering College, healthcare facilities such as
+                        Royal Care and KMCH Hospital, and essential amenities, it ensures convenience in everyday
+                        living.
                     </p>
                 </div>
             </div>
@@ -240,7 +247,10 @@
                     <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 text-dark drop-shadow-sm">
                         Seyon <br> Enclave - Somanur</h2>
                     <p class="text-gray-600 text-lg leading-relaxed font-light">
-                        The project offers excellent accessibility while maintaining a calm and secure environment. Surrounded by reputed institutions like KPR Engineering College, healthcare facilities such as Royal Care and KMCH Hospital, and essential amenities, it ensures convenience in everyday living.
+                        The project offers excellent accessibility while maintaining a calm and secure environment.
+                        Surrounded by reputed institutions like KPR Engineering College, healthcare facilities such as
+                        Royal Care and KMCH Hospital, and essential amenities, it ensures convenience in everyday
+                        living.
                     </p>
                 </div>
             </div>
@@ -283,59 +293,90 @@
         </div>
     </section> -->
 
-    <!-- ===== WHY CHOOSE US ===== -->
-    <section class="py-24 bg-gray-50 border-t border-gray-200 relative overflow-hidden transition-colors duration-500">
-        <!-- Abstract background shape -->
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-accent/5 blur-[120px] rounded-full pointer-events-none">
-        </div>
-
+    <!-- ===== WHY INVEST SECTION ===== -->
+    <section class="py-32 bg-[#f2f4f4] border-t border-gray-200 relative overflow-hidden transition-colors duration-500"
+        id="why-invest">
         <div
-            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
-            <div>
-                <p class="text-sm font-bold tracking-widest uppercase text-accent mb-3">Why Choose Us</p>
-                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-6">Elevating the
-                    Real Estate
-                    Experience</h2>
-                <p class="text-gray-600 mb-8 leading-relaxed font-light text-lg">We combine unmatched
-                    local expertise
-                    with a curated portfolio of elite properties to deliver a seamless, white-glove service.</p>
-                <ul class="flex flex-col gap-5 mb-10">
-                    <li class="flex items-center gap-4 text-gray-800 text-base">
-                        <span
-                            class="w-8 h-8 bg-accent/10 border border-accent text-accent rounded-full grid place-items-center text-sm font-bold flex-shrink-0 shadow-[0_0_10px_rgba(201,169,106,0.2)]">✓</span>
-                        Exclusive access to unlisted luxury properties
-                    </li>
-                    <li class="flex items-center gap-4 text-gray-800 text-base">
-                        <span
-                            class="w-8 h-8 bg-accent/10 border border-accent text-accent rounded-full grid place-items-center text-sm font-bold flex-shrink-0 shadow-[0_0_10px_rgba(201,169,106,0.2)]">✓</span>
-                        Dedicated, discreet advisory from industry veterans
-                    </li>
-                    <li class="flex items-center gap-4 text-gray-800 text-base">
-                        <span
-                            class="w-8 h-8 bg-accent/10 border border-accent text-accent rounded-full grid place-items-center text-sm font-bold flex-shrink-0 shadow-[0_0_10px_rgba(201,169,106,0.2)]">✓</span>
-                        Exceptional negotiation and investment strategy
-                    </li>
-                    <li class="flex items-center gap-4 text-gray-800 text-base">
-                        <span
-                            class="w-8 h-8 bg-accent/10 border border-accent text-accent rounded-full grid place-items-center text-sm font-bold flex-shrink-0 shadow-[0_0_10px_rgba(201,169,106,0.2)]">✓</span>
-                        End-to-end concierge support through every phase
-                    </li>
-                </ul>
-                <a href="pages/about.html"
-                    class="inline-flex items-center gap-3 px-8 py-3.5 bg-accent text-[#0F0F0F] rounded-sm text-sm font-bold tracking-widest uppercase hover:bg-white hover:-translate-y-1 transition-all duration-300 shadow-[0_4px_14px_rgba(201,169,106,0.3)]">
-                    Discover Our Formula
-                </a>
+            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+            <!-- Left: Content & Features -->
+            <div class="flex flex-col gap-8">
+                <div class="max-w-xl">
+                    <h2 class="font-display text-5xl md:text-6xl font-normal leading-[1.1] text-[#001610] mb-6">
+                        What Makes Our Properties Special
+                    </h2>
+                    <p class="font-sans text-lg text-[#4e6073] leading-relaxed">
+                        We don't just sell plots; we build legacies. With a decade of architectural excellence, we
+                        ensure your investment is secure, legal, and growth-oriented.
+                    </p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
+                    <div class="flex gap-4 items-start">
+                        <img src="assets/why-choose-us/icon-gated.svg" alt=""
+                            class="w-6 h-6 mt-1 flex-shrink-0">
+                        <div>
+                            <h4 class="font-sans font-bold text-[#001610] text-base mb-1">Gated Community</h4>
+                            <p class="font-sans text-sm text-[#4e6073] leading-relaxed">Secured boundaries with 24/7
+                                surveillance.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <img src="assets/why-choose-us/icon-legal.svg" alt=""
+                            class="w-6 h-6 mt-1 flex-shrink-0">
+                        <div>
+                            <h4 class="font-sans font-bold text-[#001610] text-base mb-1">Legal Documentation</h4>
+                            <p class="font-sans text-sm text-[#4e6073] leading-relaxed">Clear titles and RERA compliant
+                                processes.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <img src="assets/why-choose-us/icon-expert.svg" alt=""
+                            class="w-6 h-6 mt-1 flex-shrink-0">
+                        <div>
+                            <h4 class="font-sans font-bold text-[#001610] text-base mb-1">Expert Guidance</h4>
+                            <p class="font-sans text-sm text-[#4e6073] leading-relaxed">Post-purchase construction
+                                support and planning.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <img src="assets/why-choose-us/icon-loan.svg" alt="" class="w-6 h-6 mt-1 flex-shrink-0">
+                        <div>
+                            <h4 class="font-sans font-bold text-[#001610] text-base mb-1">90% Bank Loan</h4>
+                            <p class="font-sans text-sm text-[#4e6073] leading-relaxed">Hassle-free financing with
+                                leading banks.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Image Collage -->
-            <div class="relative h-[500px] w-full mt-10 md:mt-0">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-                    alt="Luxury Interior"
-                    class="absolute top-0 right-0 w-3/4 h-[350px] object-cover rounded-2xl shadow-2xl border border-white/10 z-10 transition-transform duration-500 hover:scale-105">
-                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                    alt="Modern Architecture Detail"
-                    class="absolute bottom-0 left-0 w-2/3 h-[300px] object-cover rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.5)] border border-white/10 z-20 transition-transform duration-500 hover:scale-105">
-                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-[40px] z-0"></div>
+            <!-- Right: Image & Stats -->
+            <div class="relative w-full">
+                <div class="overflow-hidden rounded-2xl shadow-premium">
+                    <img src="assets/images/invest-luxury.png" alt="Luxury Real Estate"
+                        class="w-full h-[568px] object-cover transition-transform duration-700 hover:scale-105">
+                </div>
+
+                <!-- Floating Stats Card -->
+                <div class="absolute -bottom-10 -left-10 bg-[#001610] p-10 rounded-xl shadow-2xl max-w-[280px] z-20">
+                    <div class="flex flex-col gap-8">
+                        <div>
+                            <p class="font-display text-4xl text-[#735c00] mb-1">10+</p>
+                            <p class="font-sans text-[10px] uppercase tracking-[2px] text-white/60">Years in Industry
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-display text-4xl text-[#735c00] mb-1">15+</p>
+                            <p class="font-sans text-[10px] uppercase tracking-[2px] text-white/60">Projects Completed
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-display text-4xl text-[#735c00] mb-1">2X</p>
+                            <p class="font-sans text-[10px] uppercase tracking-[2px] text-white/60">Growth in 5 Years
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -363,10 +404,10 @@
 
         <div class="max-w-[1400px] mx-auto pl-6 md:pl-10 relative z-10">
             <div class="mb-12 w-full max-w-7xl mx-auto">
-                <p class="text-sm font-bold tracking-widest uppercase text-accent mb-3 text-center md:text-left">Social Wall
+                <p class="text-sm font-bold tracking-widest uppercase text-accent mb-3 text-center">Social
+                    Wall
                 </p>
-                <h2
-                    class="font-display text-4xl md:text-5xl font-bold text-dark text-center md:text-left drop-shadow-md">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark text-center drop-shadow-md">
                     The Advanta Lifestyle</h2>
             </div>
 
@@ -377,77 +418,112 @@
     </section>
 
     <!-- ===== CTA BANNER ===== -->
-    <section class="py-32 bg-gray-100 border-t border-gray-200 relative overflow-hidden transition-colors duration-500">
-        <div class="absolute inset-0 bg-gradient-to-t from-accent/10 to-transparent pointer-events-none"></div>
-        <div class="max-w-4xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] text-center text-dark relative z-10">
-            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 drop-shadow-sm">A New
-                Standard of Living</h2>
-            <p class="mb-10 text-lg md:text-xl font-light text-gray-700">Allow our private advisory
-                panel to guide your
-                next landmark acquisition.</p>
-            <a href="pages/contact.html" class="btn-primary shadow-premium">
-                Contact Advisory
-            </a>
+    <section class="relative py-32 overflow-hidden group">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/images/luxury_plots_cta_bg.png" alt="Luxury Plots" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/20"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-[80px] relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="max-w-2xl text-left">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        Ready to Find Your <br> Next Home?
+                    </h2>
+                    <p class="text-white/80 text-lg md:text-xl font-light leading-relaxed mb-0">
+                        Whether you're looking to buy, sell, or rent, our expert agents are here to guide you every step of the way. Don't wait — your dream property is just a click away.
+                    </p>
+                </div>
+                
+                <div class="flex-shrink-0">
+                    <a href="contact.html" class="group/btn relative inline-flex items-center gap-6 bg-[#2d3a4a]/90 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 hover:bg-[#2d3a4a] transition-all duration-300">
+                        <span class="text-white font-sans font-bold tracking-widest text-xs uppercase">Get Started Today</span>
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
+                            <img src="assets/icons/social-arrow-up-right.svg" alt="" class="w-4 h-4 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="bg-gray-50 pt-16 border-t border-gray-200 transition-colors duration-500">
+    <footer class="bg-[#053736] pt-16 border-t border-gray-200 transition-colors duration-500">
         <div
-            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-16">
+            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16 pb-16 ">
             <div>
-                <a href="index.html" class="block mb-3">
-                    <img src="./public/images/logo/advanta-name-logo.svg" alt="Advanta"
-                        class="h-8 w-auto filter drop-shadow-md" loading="lazy" />
+                <a href="index.html" class="block mb-6">
+                    <img src="assets/logo/advanta-logo.svg" alt="Advanta"
+                        class="w-20" loading="lazy" />
                 </a>
-                <p class="text-sm leading-relaxed text-gray-600">Your trusted partner for buying,
-                    selling and renting property.</p>
-            </div>
-            <div>
-                <h4 class="text-dark text-sm font-semibold mb-4">Quick Links</h4>
-                <a href="index.html"
-                    class="block text-sm mb-2 text-gray-600 transition-colors duration-200 hover:text-accent">Home</a>
-                <a href="pages/properties.html"
-                    class="block text-sm mb-2 text-gray-600 transition-colors duration-200 hover:text-accent">Properties</a>
-                <a href="pages/about.html"
-                    class="block text-sm mb-2 text-gray-600 transition-colors duration-200 hover:text-accent">About</a>
-                <a href="pages/contact.html"
-                    class="block text-sm mb-2 text-gray-600 transition-colors duration-200 hover:text-accent">Contact</a>
-            </div>
-            <div>
-                <h4 class="text-dark text-sm font-semibold mb-4">Contact</h4>
-                <p class="text-sm mb-2 text-gray-600">📍 Coimbatore, Tamil Nadu, India</p>
-                <p class="text-sm mb-2 text-gray-600">📞 +91 9876543210</p>
-                <p class="text-sm mb-2 text-gray-600">✉️ info@advantaproperties.in</p>
-            </div>
-        </div>
-    <div class="border-t border-gray-200 bg-[#F9F9F7]">
-        <div
-            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] py-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <p class="text-sm font-medium text-gray-700">© 2026 Advanta. All rights reserved.</p>
-            
-            <div class="flex items-center gap-10">
-                <a href="#" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors duration-200">Privacy Policy</a>
-                <a href="#" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors duration-200">Terms of Service</a>
-                <a href="#" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors duration-200">Cookie Policy</a>
+                <p class="text-sm font-medium leading-relaxed text-white">Your trusted partner for buying, selling
+                    and renting property.</p>
             </div>
 
-            <div class="flex items-center gap-4">
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="./public/images/icons/social-linkedin.svg" alt="LinkedIn" class="w-10 h-10">
-                </a>
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="./public/images/icons/social-youtube.svg" alt="YouTube" class="w-10 h-10">
-                </a>
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="./public/images/icons/social-instagram.svg" alt="Instagram" class="w-10 h-10">
-                </a>
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="./public/images/icons/social-facebook.svg" alt="Facebook" class="w-10 h-10">
-                </a>
+            <div class="">
+                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Quick Links</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="index.html" class="text-sm font-medium text-accent transition-colors duration-200">Home</a>
+                    <a href="pages/properties.html"
+                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Properties</a>
+                    <a href="pages/about.html"
+                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">About</a>
+                    <a href="pages/contact.html"
+                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Contact</a>
+                </div>
+            </div>
+
+            <div class="">
+                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Contact</h4>
+                <div class="flex flex-col gap-3">
+                    <p class="text-sm font-medium text-white/80">✉️ advantaventures@gmail.com</p>
+                    <p class="text-sm font-medium text-white/80">📍 Coimbatore,India</p>
+                    <p class="text-sm font-medium text-white/80">📞 +91 9876543210</p>
+                </div>
+            </div>
+
+            <div class="">
+                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Social Media</h4>
+                <div class="flex gap-3 lg:gap-3">
+                    <a href="https://www.linkedin.com/company/110529373/admin/dashboard/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="./assets/icons/social-linkedin.svg" alt="LinkedIn" class="w-full h-full" loading="lazy" />
+                    </a>
+                    <a href="https://www.youtube.com/@AdvantaVentures" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="./assets/icons/social-youtube.svg" alt="Youtube" class="w-full h-full" loading="lazy" />
+                    </a>
+                    <a href="https://www.instagram.com/advanta_properties/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="./assets/icons/social-instagram.svg" alt="Instagram" class="w-full h-full" loading="lazy" />
+                    </a>
+                    <a href="https://www.facebook.com/advantaproperty" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="./assets/icons/social-facebook.svg" alt="Facebook" class="w-full h-full" loading="lazy" />
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
+
+        <div class="mb-8 w-full max-w-7xl mx-auto">
+            <img src="./assets/logo/advanta-name-footer.svg" alt="Advanta Logo" class="w-full" loading="lazy" />
+        </div>
+
+        <div class="border-t border-gray-200 max-w-7xl mx-auto bg-[#053736]">
+            <div
+                class="max-w-7xl mx-auto px-[80px] lg:px-[80px] py-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <p class="text-sm font-medium text-white">© 2026 Advanta. All rights reserved.</p>
+
+                <div class="flex items-center gap-10">
+                    <a href="#"
+                        class="text-sm font-medium text-white hover:text-accent transition-colors duration-200">Privacy
+                        Policy</a>
+                    <a href="#"
+                        class="text-sm font-medium text-white hover:text-accent transition-colors duration-200">Terms
+                        of Service</a>
+                    <a href="#"
+                        class="text-sm font-medium text-white hover:text-accent transition-colors duration-200">Cookies
+                        Policy</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <script src="src/data/properties.js"></script>

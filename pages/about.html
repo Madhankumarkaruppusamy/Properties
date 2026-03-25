@@ -69,8 +69,7 @@
     <header id="navbar" class="scrolled fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] flex items-center gap-6">
             <a href="../index.html" class="mr-auto">
-                <img src="../public/images/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto"
-                    loading="lazy" />
+                <img src="../assets/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-6" id="nav-menu">
                 <a href="../index.html"
@@ -123,7 +122,8 @@
 
     <!-- STORY & TIMELINE -->
     <section class="py-32 bg-white text-dark relative border-b border-gray-200 transition-colors duration-500">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div
+            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div>
                 <p class="text-xs font-bold tracking-widest uppercase text-accent mb-4">The Advanta Legacy</p>
                 <h2 class="font-display text-4xl md:text-5xl font-bold mb-8 leading-tight">Built on Discretion, Trust
@@ -233,76 +233,102 @@
         </div>
     </section>
 
-    <!-- CTA BANNER -->
-    <section class="py-32 bg-gray-100 border-t border-gray-200 relative overflow-hidden transition-colors duration-500">
-        <div class="absolute inset-0 bg-gradient-to-t from-accent/10 to-transparent pointer-events-none"></div>
-        <div class="max-w-4xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] text-center text-dark relative z-10">
-            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 drop-shadow-sm">A New
-                Standard of Living</h2>
-            <p class="mb-10 text-lg md:text-xl font-light text-gray-700">Allow our private advisory
-                panel to guide your
-                next landmark acquisition.</p>
-            <a href="contact.html" class="btn-primary shadow-premium">
-                Contact Advisory
-            </a>
+    <!-- ===== CTA BANNER ===== -->
+    <section class="relative py-32 overflow-hidden group">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="../assets/images/luxury_plots_cta_bg.png" alt="Luxury Plots" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/20"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-[80px] relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="max-w-2xl text-left">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        Ready to Find Your <br> Next Home?
+                    </h2>
+                    <p class="text-white/80 text-lg md:text-xl font-light leading-relaxed mb-0">
+                        Whether you're looking to buy, sell, or rent, our expert agents are here to guide you every step of the way. Don't wait — your dream property is just a click away.
+                    </p>
+                </div>
+                
+                <div class="flex-shrink-0">
+                    <a href="contact.html" class="group/btn relative inline-flex items-center gap-6 bg-[#2d3a4a]/90 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 hover:bg-[#2d3a4a] transition-all duration-300">
+                        <span class="text-white font-sans font-bold tracking-widest text-xs uppercase">Get Started Today</span>
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
+                            <img src="../assets/icons/social-arrow-up-right.svg" alt="" class="w-4 h-4 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-gray-50 pt-16 border-t border-gray-200 transition-colors duration-500">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-16">
+    <footer class="bg-[#053736] pt-16 border-t border-gray-200 transition-colors duration-500">
+        <div
+            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16 pb-16">
             <div>
-                <a href="../index.html" class="block mb-3">
-                    <img src="../public/images/logo/advanta-name-logo.svg" alt="Advanta"
+                <a href="../index.html" class="block mb-6">
+                    <img src="../assets/logo/advanta-name-logo.svg" alt="Advanta"
                         class="h-8 w-auto filter drop-shadow-md" loading="lazy" />
                 </a>
-                <p class="text-sm leading-relaxed text-gray-600">Your trusted partner for buying,
-                    selling and renting property.</p>
+                <p class="text-sm font-medium leading-relaxed text-white">Your trusted partner for buying, selling
+                    and renting property.</p>
             </div>
-            <div>
-                <h4 class="text-dark text-sm font-semibold mb-4">Quick Links</h4>
-                <a href="../index.html"
-                    class="block text-sm mb-2 text-gray-600 hover:text-accent transition-colors">Home</a>
-                <a href="properties.html"
-                    class="block text-sm mb-2 text-gray-600 hover:text-accent transition-colors">Properties</a>
-                <a href="about.html"
-                    class="block text-sm mb-2 text-gray-600 hover:text-accent transition-colors">About</a>
-                <a href="contact.html"
-                    class="block text-sm mb-2 text-gray-600 hover:text-accent transition-colors">Contact</a>
+            <div class="">
+                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Quick Links</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="../index.html"
+                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Home</a>
+                    <a href="properties.html"
+                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Properties</a>
+                    <a href="about.html"
+                        class="text-sm font-medium text-accent transition-colors duration-200">About</a>
+                    <a href="contact.html"
+                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Contact</a>
+                </div>
             </div>
-            <div>
-                <h4 class="text-dark text-sm font-semibold mb-4">Contact</h4>
-                <p class="text-sm mb-2 text-gray-600">📍 Nairobi, Kenya</p>
-                <p class="text-sm mb-2 text-gray-600">📞 +254 700 000 000</p>
-                <p class="text-sm mb-2 text-gray-600">✉️ info@advantaproperties.co.ke</p>
+            <div class="">
+                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Social Media</h4>
+                <div class="flex gap-3 lg:gap-3">
+                    <a href="https://www.linkedin.com/company/110529373/admin/dashboard/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="../assets/icons/social-linkedin.svg" alt="LinkedIn" class="w-full h-full" loading="lazy" />
+                    </a>
+                    <a href="https://www.youtube.com/@AdvantaVentures" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="../assets/icons/social-youtube.svg" alt="Youtube" class="w-full h-full" loading="lazy" />
+                    </a>
+                    <a href="https://www.instagram.com/advanta_properties/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="../assets/icons/social-instagram.svg" alt="Instagram" class="w-full h-full" loading="lazy" />
+                    </a>
+                    <a href="https://www.facebook.com/advantaproperty" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+                        <img src="../assets/icons/social-facebook.svg" alt="Facebook" class="w-full h-full" loading="lazy" />
+                    </a>
+                </div>
             </div>
-        </div>
-    <div class="border-t border-gray-200 bg-[#F9F9F7]">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] py-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <p class="text-sm font-medium text-gray-700">© 2026 Advanta. All rights reserved.</p>
-            
-            <div class="flex items-center gap-10">
-                <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Privacy Policy</a>
-                <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Terms of Service</a>
-                <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Cookie Policy</a>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="../public/images/icons/social-linkedin.svg" alt="LinkedIn" class="w-10 h-10">
-                </a>
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="../public/images/icons/social-youtube.svg" alt="YouTube" class="w-10 h-10">
-                </a>
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="../public/images/icons/social-instagram.svg" alt="Instagram" class="w-10 h-10">
-                </a>
-                <a href="#" class="transition-transform hover:-translate-y-1 duration-300">
-                    <img src="../public/images/icons/social-facebook.svg" alt="Facebook" class="w-10 h-10">
-                </a>
+            <div class="">
+                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Contact</h4>
+                <div class="flex flex-col gap-3">
+                    <p class="text-sm font-medium text-white/80">✉️ advantaventures@gmail.com</p>
+                    <p class="text-sm font-medium text-white/80">📍 Coimbatore, India</p>
+                    <p class="text-sm font-medium text-white/80">📞 +91 9876543210</p>
+                </div>
             </div>
         </div>
-    </div>
+        <div class="border-t border-gray-200 bg-[#F9F9F7]">
+            <div
+                class="max-w-7xl mx-auto px-[80px] lg:px-[80px] py-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <p class="text-sm font-medium text-gray-700">© 2026 Advanta. All rights reserved.</p>
+                <div class="flex items-center gap-10">
+                    <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Privacy
+                        Policy</a>
+                    <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Terms of
+                        Service</a>
+                    <a href="#" class="text-sm font-medium text-gray-700 hover:text-dark transition-colors">Cookies
+                        Policy</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <script src="../src/data/properties.js"></script>

@@ -106,7 +106,7 @@ const TESTIMONIALS = [
         name: "Sarah Kamau",
         role: "First-time Homebuyer",
         text: "Advanta Properties made buying my first home an absolute breeze. Their agents were patient, transparent and genuinely cared about finding me the right place.",
-        rating: 5,
+        rating: 4,
         initials: "SK"
     },
     {
@@ -126,8 +126,8 @@ const TESTIMONIALS = [
 ];
 
 const AGENTS = [
-    { name: "James Mwangi", role: "Senior Sales Agent", phone: "+254 712 000 001", email: "james@advantaproperties.co.ke", initials: "JM" },
-    { name: "Grace Wanjiku", role: "Rental Specialist", phone: "+254 712 000 002", email: "grace@advantaproperties.co.ke", initials: "GW" },
-    { name: "Peter Kamau", role: "Commercial Property", phone: "+254 712 000 003", email: "peter@advantaproperties.co.ke", initials: "PK" },
-    { name: "Alice Njeri", role: "Land & Development", phone: "+254 712 000 004", email: "alice@advantaproperties.co.ke", initials: "AN" }
+    { name: "James Mwangi", role: "Senior Sales Agent", phone: "+254 712 000 001", email: "james@advantaproperties.in", initials: "JM" },
+    { name: "Grace Wanjiku", role: "Rental Specialist", phone: "+254 712 000 002", email: "grace@advantaproperties.in", initials: "GW" },
+    { name: "Peter Kamau", role: "Commercial Property", phone: "+254 712 000 003", email: "peter@advantaproperties.in", initials: "PK" },
+    { name: "Alice Njeri", role: "Land & Development", phone: "+254 712 000 004", email: "alice@advantaproperties.in", initials: "AN" }
 ];

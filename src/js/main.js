@@ -118,8 +118,11 @@ function buildPropertyCard(prop) {
       </div>
       
       <div class="flex gap-3 mt-auto pt-2">
-        <a href="pages/property-detail.html?id=${safeId}" class="btn-primary w-full text-center py-3 text-[0.7rem] shadow-none !px-2">
+        <a href="pages/property-detail.html?id=${safeId}" class="group/btn btn-primary w-full justify-between py-3 text-[0.7rem] shadow-none !px-4">
           VIEW DETAILS
+          <div class="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
+            <img src="assets/icons/social-arrow-up-right.svg" alt="" class="w-3 h-3 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
+          </div>
         </a>
         <a href="pages/contact.html" class="btn-secondary w-full text-center py-3 text-[0.7rem] !px-2">
           CONTACT AGENT
@@ -184,7 +187,7 @@ function renderTestimonials() {
   if (!grid || typeof TESTIMONIALS === 'undefined') return;
 
   grid.innerHTML = TESTIMONIALS.map(t => `
-    <div class="rounded-2xl p-8 flex flex-col gap-5 border border-white/5 bg-[#1A1A1A]/80 backdrop-blur-sm shadow-premium transition-transform duration-300 hover:-translate-y-2 group">
+    <div class="rounded-2xl p-8 flex flex-col gap-5 border border-white/5 bg-[#053736] backdrop-blur-sm shadow-premium transition-transform duration-300 hover:-translate-y-2 group">
       <div class="text-accent tracking-widest text-lg drop-shadow-[0_2px_4px_rgba(201,169,106,0.3)]">${'★'.repeat(Math.min(t.rating, 5))}</div>
       <p class="text-[0.95rem] leading-relaxed italic font-light text-gray-300">"${sanitize(t.text)}"</p>
       <div class="flex items-center gap-4 mt-auto pt-5 border-t border-white/5">
