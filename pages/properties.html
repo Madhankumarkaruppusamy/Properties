@@ -5,60 +5,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*; font-src 'self' https://fonts.cdnfonts.com https://fonts.gstatic.com;" />
+        content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://elfsightcdn.com https://*.elfsightcdn.com https://static.elfsight.com https://*.elfsight.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com https://fonts.googleapis.com; img-src 'self' data: blob: https://* https://*.elfsight.com https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' https://fonts.cdnfonts.com https://fonts.gstatic.com; connect-src 'self' https://cdnjs.cloudflare.com https://unpkg.com https://*.elfsight.com https://*.service.elfsight.com https://*.elfsightcdn.com; frame-src 'self' https://*.elfsight.com; media-src 'self' https://elfsightcdn.com https://*.elfsightcdn.com https://*.cdninstagram.com https://*.fbcdn.net;" />
     <meta name="description"
         content="Browse all property listings — houses, apartments, land and commercial spaces for sale and rent at Advanta Properties." />
     <title>Properties | Advanta Properties</title>
 
     <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../src/js/tailwind.config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style type="text/tailwindcss">
-        @layer components {
-            .btn-primary {
-                @apply inline-flex items-center gap-3 px-8 py-3.5 bg-brand-green text-white rounded-full text-sm font-bold tracking-widest uppercase hover:bg-accent hover:text-primary hover:-translate-y-1 transition-all duration-300 shadow-[0_4px_14px_rgba(5,55,54,0.3)];
-            }
-            .btn-white {
-                @apply inline-flex items-center gap-3 px-8 py-3.5 bg-white/20 backdrop-blur-md text-white rounded-full text-sm font-bold tracking-widest uppercase hover:bg-white hover:text-primary hover:-translate-y-1 transition-all duration-300 shadow-lg;
-            }
-            .btn-secondary {
-                @apply inline-flex items-center gap-3 px-8 py-3.5 bg-transparent text-primary border border-primary rounded-full text-sm font-bold tracking-widest uppercase hover:bg-accent hover:border-accent hover:-translate-y-1 transition-all duration-300;
-            }
-            .nav-link {
-                @apply text-sm font-medium transition-colors duration-200;
-            }
-            #navbar.scrolled {
-                @apply bg-white shadow-md py-3;
-            }
-            #navbar.scrolled .nav-link {
-                @apply text-gray-700 hover:text-primary;
-            }
-            #navbar.scrolled .nav-link.active {
-                @apply text-primary font-semibold;
-            }
-            #navbar:not(.scrolled) .nav-link.active {
-                @apply text-white font-semibold;
-            }
-            .hamburger-bar {
-                @apply block w-6 h-0.5 bg-dark rounded transition-all duration-300;
-            }
-            .story-bg {
-                @apply absolute inset-0 transition-opacity duration-1000 ease-in-out;
-            }
-            .story-content {
-                @apply transform transition-all duration-700 opacity-0 translate-y-10;
-            }
-            .stat-card__number {
-                @apply font-display text-5xl font-bold text-dark;
-            }
-            @keyframes fadeInUp {
-                from { opacity: 0; transform: translateY(20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            .animate-fade-in-up {
-                animation: fadeInUp 0.5s ease-out forwards;
-            }
+        .container-premium {
+            @apply max-w-7xl mx-auto px-6 lg:px-12 xl:px-20;
+        }
+        .btn-primary {
+            @apply inline-flex items-center gap-3 px-8 py-3.5 bg-primary text-white rounded-full text-[0.65rem] font-bold tracking-[0.2em] uppercase hover:bg-accent hover:text-primary hover:-translate-y-1 transition-all duration-300 shadow-xl cursor-pointer;
+        }
+        .btn-white {
+            @apply inline-flex items-center gap-3 px-8 py-3.5 bg-white text-primary border border-primary/10 rounded-full text-[0.65rem] font-bold tracking-[0.2em] uppercase hover:bg-accent hover:text-primary hover:-translate-y-1 transition-all duration-300 shadow-lg cursor-pointer;
+        }
+        .btn-secondary {
+            @apply inline-flex items-center gap-3 px-8 py-3.5 bg-transparent text-primary border border-primary rounded-full text-[0.65rem] font-bold tracking-[0.2em] uppercase hover:bg-accent hover:border-accent hover:-translate-y-1 transition-all duration-300 shadow-sm cursor-pointer;
+        }
+        .nav-link {
+            @apply text-[0.65rem] font-bold tracking-[0.2em] uppercase transition-colors duration-300;
+        }
+        #main-nav.scrolled {
+            @apply bg-white shadow-premium py-3;
+        }
+        #main-nav.scrolled .nav-link {
+            @apply text-primary/70 hover:text-primary;
+        }
+        #main-nav.scrolled .nav-link.active {
+            @apply text-primary font-black;
+        }
+        #main-nav:not(.scrolled) .nav-link.active {
+            @apply text-primary font-black;
+        }
+        .hamburger-bar {
+            @apply block w-6 h-0.5 bg-primary rounded transition-all duration-300;
         }
     </style>
 </head>
@@ -67,242 +54,73 @@
     class="font-sans text-gray-800 bg-white antialiased selection:bg-accent selection:text-primary transition-colors duration-500">
 
     <!-- NAVBAR -->
-    <header id="navbar" class="scrolled fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] flex items-center gap-6">
-            <a href="../index.html" class="mr-auto">
-                <img src="../assets/logo/advanta-name-logo.svg" alt="Advanta" class="h-8 w-auto" loading="lazy" />
+    <header class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-500" id="main-nav">
+        <div class="container-premium flex items-center justify-between">
+            <a href="../index.html" class="mr-auto relative z-10 opacity-0 -translate-x-10" data-animate="nav-logo">
+                <img src="../assets/logo/advanta-name-logo.svg" alt="Advanta Properties Home" class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
-            <nav class="hidden md:flex items-center gap-6" id="nav-menu">
-                <a href="../index.html"
-                    class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">Home</a>
-                <a href="properties.html" class="nav-link text-sm font-medium text-primary font-semibold">Properties</a>
-                <a href="about.html"
-                    class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">About</a>
-                <a href="contact.html"
-                    class="nav-link text-sm font-medium text-gray-700 hover:text-primary transition-colors duration-200">Contact</a>
+            <nav class="hidden md:flex items-center gap-10" id="nav-menu">
+                <a href="../index.html" class="nav-link text-primary/70 hover:text-primary opacity-0" data-animate="nav-link">Home</a>
+                <a href="properties.html" class="nav-link text-primary font-black active opacity-0" data-animate="nav-link">Properties</a>
+                <a href="about.html" class="nav-link text-primary/70 hover:text-primary opacity-0" data-animate="nav-link">About</a>
+                <a href="contact.html" class="nav-link text-primary/70 hover:text-primary opacity-0" data-animate="nav-link">Contact</a>
             </nav>
-            <div class="hidden md:flex items-center gap-4">
-                <a href="contact.html"
-                    class="inline-flex items-center px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full border-2 border-primary hover:bg-primary-dark transition-all duration-200">
-                    Get In Touch
-                </a>
-            </div>
-            <button id="hamburger" aria-label="Toggle menu" aria-expanded="false"
-                class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto">
-                <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-dark rounded transition-all duration-300"></span>
+            <button id="hamburger"
+                class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto group"
+                aria-label="Open navigation menu" aria-expanded="false">
+                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
+                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
+                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
             </button>
         </div>
+        <!-- Mobile Nav -->
         <div id="mobile-nav"
-            class="hidden fixed top-[70px] left-0 right-0 bg-white shadow-md px-[80px] py-5 flex-col gap-4 z-40">
-            <a href="../index.html" class="text-dark font-medium text-base">Home</a>
-            <a href="properties.html" class="text-primary font-semibold text-base">Properties</a>
-            <a href="about.html" class="text-dark font-medium text-base">About</a>
-            <a href="contact.html" class="text-dark font-medium text-base">Contact</a>
-            <a href="contact.html"
-                class="mt-1 inline-flex justify-center px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-full">Get
-                In Touch</a>
+            class="hidden md:hidden fixed top-0 left-0 right-0 bottom-0 bg-primary/95 flex-col items-center justify-center gap-8 z-40 p-12 transition-all duration-500 origin-top scale-y-0">
+            <button class="absolute top-8 right-8 text-white text-3xl" id="close-mobile-nav">&times;</button>
+            <a href="../index.html" class="text-white font-bold text-2xl tracking-widest uppercase hover:text-accent transition-colors">Home</a>
+            <a href="properties.html" class="text-white font-bold text-2xl tracking-widest uppercase hover:text-accent transition-colors">Properties</a>
+            <a href="about.html" class="text-white font-bold text-2xl tracking-widest uppercase hover:text-accent transition-colors">About</a>
+            <a href="contact.html" class="text-white font-bold text-2xl tracking-widest uppercase hover:text-accent transition-colors">Contact</a>
         </div>
     </header>
 
     <!-- PAGE HERO -->
     <div
-        class="relative pt-36 pb-20 text-center text-dark bg-gray-50 overflow-hidden border-b border-gray-200 transition-colors duration-500">
-        <div class="absolute inset-0 bg-accent/5 blur-[100px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
+        class="relative pt-28 pb-12 md:pt-64 md:pb-32 text-center text-primary bg-[#FAFAFA] overflow-hidden border-b border-primary/5 transition-all duration-500" id="hero">
+        <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
         </div>
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px] relative z-10">
-            <h1 class="font-display text-4xl md:text-5xl font-bold mb-4 drop-shadow-sm">Exclusive
-                Portfolio</h1>
-            <p class="text-gray-600 text-lg font-light tracking-wide">Curated properties.
-                Uncompromising standards.</p>
+        <div class="container-premium relative z-10">
+            <nav class="md:hidden mb-4 opacity-0" data-animate="hero-subtitle">
+                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-primary/40">Home / Portfolio</p>
+            </nav>
+            <h1 class="font-display text-4xl md:text-7xl font-bold mb-6 md:mb-8 text-primary tracking-tight opacity-0" data-animate="hero-title">
+                Exclusive <span class="text-accent">Portfolio</span>
+            </h1>
+            <p class="text-primary/60 text-lg font-medium tracking-wide max-w-2xl mx-auto" data-animate="hero-subtitle">
+                Curated architectural landmarks. Uncompromising standards of luxury and legal security.
+            </p>
         </div>
     </div>
 
 
 
-    <style>
-        .carousel-container {
-            position: relative;
-            padding: 0 60px;
-        }
-
-        .carousel-track-wrap {
-            overflow: hidden;
-            width: 100%;
-        }
-
-        #all-listings-grid {
-            display: flex;
-            gap: 1rem;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            padding: 1rem 0 2rem;
-            scrollbar-width: none;
-            /* Firefox */
-            -ms-overflow-style: none;
-            /* IE and Edge */
-        }
-
-        #all-listings-grid::-webkit-scrollbar {
-            display: none;
-            /* Chrome, Safari, Opera */
-        }
-
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: white;
-            border: 1px solid #eee;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            transition: all 0.3s ease;
-            color: #0F0F0F;
-        }
-
-        .carousel-btn:hover {
-            background: var(--accent, #C9A96A);
-            color: white;
-            border-color: var(--accent, #C9A96A);
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        .carousel-btn.prev {
-            left: 0;
-        }
-
-        .carousel-btn.next {
-            right: 0;
-        }
-
-        /* Adjust card width for carousel: exactly 3 cards with 2 gaps of 1rem */
-        .prop-card {
-            flex: 0 0 calc((100% - 2rem) / 3);
-            min-width: 300px;
-        }
-
-        @media (max-width: 1024px) {
-            .prop-card {
-                flex: 0 0 calc((100% - 1rem) / 2);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .prop-card {
-                flex: 0 0 85%;
-            }
-
-            .carousel-container {
-                padding: 0 20px;
-            }
-
-            .carousel-btn {
-                display: none;
-            }
-        }
-    </style>
-
-    <!-- LISTINGS CAROUSEL -->
-    <section class="py-16 pb-32 bg-gray-50 transition-colors duration-500 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px]">
-            <div class="carousel-container">
-                <button id="carousel-prev" class="carousel-btn prev" aria-label="Previous">❮</button>
-                <div class="carousel-track-wrap">
-                    <div id="all-listings-grid" class="flex gap-8"></div>
-                </div>
-                <button id="carousel-next" class="carousel-btn next" aria-label="Next">❯</button>
+    <!-- PROPERTIES GRID -->
+    <section class="py-32 bg-white transition-all duration-500">
+        <div class="container-premium">
+            <div id="all-listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" data-animate-scroll="stagger-cards">
+                <!-- Properties injected by properties.js -->
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-[#053736] pt-16 transition-colors duration-500">
-        <div
-            class="max-w-7xl mx-auto px-[80px] lg:px-[80px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16 pb-16 ">
-            <div>
-                <a href="../index.html" class="block mb-6">
-                    <img src="../assets/logo/advanta-logo.svg" alt="Advanta"
-                        class="w-20" loading="lazy" />
-                </a>
-                <p class="text-sm font-medium leading-relaxed text-white/80">Your trusted partner for buying, selling
-                    and renting property.</p>
-            </div>
-
-            <div class="">
-                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Quick Links</h4>
-                <div class="flex flex-col gap-3">
-                    <a href="../index.html" class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Home</a>
-                    <a href="properties.html"
-                        class="text-sm font-medium text-accent transition-colors duration-200">Properties</a>
-                    <a href="about.html"
-                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">About</a>
-                    <a href="contact.html"
-                        class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Contact</a>
-                </div>
-            </div>
-
-            <div class="">
-                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Contact</h4>
-                <div class="flex flex-col gap-3">
-                    <p class="text-sm font-medium text-white/80">✉️ advantaventures@gmail.com</p>
-                    <p class="text-sm font-medium text-white/80">📍 Coimbatore,India</p>
-                    <p class="text-sm font-medium text-white/80">📞 +91 9876543210</p>
-                </div>
-            </div>
-
-            <div class="">
-                <h4 class="text-white text-sm font-medium mb-6 uppercase tracking-widest">Social Media</h4>
-                <div class="flex gap-3 lg:gap-3">
-                    <a href="https://www.linkedin.com/company/110529373/admin/dashboard/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
-                        <img src="../assets/icons/social-linkedin.svg" alt="LinkedIn" class="w-full h-full" loading="lazy" />
-                    </a>
-                    <a href="https://www.youtube.com/@AdvantaVentures" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
-                        <img src="../assets/icons/social-youtube.svg" alt="Youtube" class="w-full h-full" loading="lazy" />
-                    </a>
-                    <a href="https://www.instagram.com/advanta_properties/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
-                        <img src="../assets/icons/social-instagram.svg" alt="Instagram" class="w-full h-full" loading="lazy" />
-                    </a>
-                    <a href="https://www.facebook.com/advantaproperty" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
-                        <img src="../assets/icons/social-facebook.svg" alt="Facebook" class="w-full h-full" loading="lazy" />
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="mb-8 w-full max-w-7xl mx-auto px-[80px] lg:px-[80px]">
-            <img src="../assets/logo/advanta-name-footer.svg" alt="Advanta Logo" class="w-full" loading="lazy"/>
-        </div>
-
-        <div class="max-w-7xl mx-auto bg-[#053736] px-[80px] lg:px-[80px]">
-            <div class="border-t border-white/80">
-                <div class="py-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                    <p class="text-sm font-medium text-white/80">© 2026 Advanta. All rights reserved.</p>
-
-                    <div class="flex items-center gap-10">
-                        <a href="#"
-                            class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Privacy Policy</a>
-                        <a href="#"
-                            class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Terms of Service</a>
-                        <a href="#"
-                            class="text-sm font-medium text-white/80 hover:text-accent transition-colors duration-200">Cookies Policy</a>
-                    </div>
-                </div>
-            </div>
-       </div>
-    </footer>
+    <div id="footer-root" data-base="../"></div>
 
     <!-- Scripts: data → utilities → nav → page logic -->
     <script src="../src/data/properties.js"></script>
     <script src="../src/js/utils.js"></script>
-    <script src="../src/js/nav.js"></script>
+    <script src="../src/js/footer.js"></script>
+    <script src="../src/js/main.js"></script>
     <script src="../src/js/properties.js"></script>
 </body>
 

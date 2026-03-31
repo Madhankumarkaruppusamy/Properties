@@ -1,17 +1,21 @@
 /**
- * Advanta Properties — Property Detail Page
- * Depends on: properties.js (data), utils.js, nav.js
+ * Advanta Properties — Property Detail Page (Premium Edition)
+ * Orchestrates: Dynamic Asset Loading, Premium Details, and Advisor Inquiries.
  */
 (function initPropertyDetail() {
     const rawId = new URLSearchParams(window.location.search).get('id');
     const id = parseInt(rawId, 10);
     const detailEl = document.getElementById('property-detail');
-    const agentEl = document.getElementById('agent-panel');
+    const agentPanel = document.getElementById('agent-panel');
 
-    /* --- Validate URL param before doing anything --- */
     if (!rawId || isNaN(id) || id <= 0) {
-        detailEl.innerHTML =
-            '<p class="text-gray-500">Invalid property. <a href="properties.html" class="text-primary underline">Browse all listings</a>.</p>';
+        detailEl.innerHTML = `
+            <div class="text-center py-20">
+                <i data-lucide="alert-circle" class="w-12 h-12 text-accent mx-auto mb-6"></i>
+                <p class="text-primary/50 font-bold uppercase tracking-widest mb-8">Asset Not Found</p>
+                <a href="properties.html" class="btn-primary">Return to Portfolio</a>
+            </div>`;
+        if (window.lucide) window.lucide.createIcons();
         return;
     }
 
@@ -20,76 +24,132 @@
         : null;
 
     if (!prop) {
-        detailEl.innerHTML =
-            '<p class="text-gray-500">Property not found. <a href="properties.html" class="text-primary underline">Browse all listings</a>.</p>';
+        detailEl.innerHTML = `
+            <div class="text-center py-20">
+                <i data-lucide="search-x" class="w-12 h-12 text-accent mx-auto mb-6"></i>
+                <p class="text-primary/50 font-bold uppercase tracking-widest mb-8">Asset Portfolio Unavailable</p>
+                <a href="properties.html" class="btn-primary">Return to Portfolio</a>
+            </div>`;
+        if (window.lucide) window.lucide.createIcons();
         return;
     }
 
-    /* --- Update page metadata --- */
+    // Update Metadata
+    // Update Dynamic Header Card
     const safeTitle = sanitize(prop.title);
-    document.getElementById('bc-title').textContent = prop.title; // textContent is safe
+    const safeLoc = sanitize(prop.location);
+    
+    // Inject into standardized Header elements
+    const heroTitle = document.getElementById('hero-title');
+    const heroSubtitle = document.getElementById('hero-subtitle');
+    const bcMobile = document.getElementById('bc-title-mobile');
+    const bcDesktop = document.getElementById('bc-title-desktop');
+
+    if (heroTitle) heroTitle.innerHTML = `${safeTitle.split(' ').slice(0, -1).join(' ')} <span class="text-accent">${safeTitle.split(' ').pop()}</span>`;
+    if (heroSubtitle) heroSubtitle.textContent = `Bespoke architectural excellence located in ${safeLoc}.`;
+    if (bcMobile) bcMobile.textContent = prop.title;
+    if (bcDesktop) bcDesktop.textContent = prop.title;
+
     document.title = `${prop.title} | Advanta Properties`;
 
-    /* --- Sanitize all data-sourced fields before DOM injection --- */
-    const safeLocation = sanitize(prop.location);
-    const safeDesc = sanitize(prop.description);
-    const safeAgent = sanitize(prop.agent);
-    const safePhone = sanitize(prop.agentPhone);
-    const safeImg = sanitize(prop.image);
-
-    /* --- Build HTML fragments --- */
     const { main, suffix } = formatPropertyPrice(prop.price, prop.type);
-    const typeBadgeCls = prop.type === 'buy' ? 'bg-primary text-white' : 'bg-blue-600 text-white';
-    const badgeText = prop.type === 'buy' ? 'For Sale' : 'For Rent';
-    const badgeCls = 'inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase';
-
-    const imgHTML = prop.image
-        ? `<div class="w-full rounded-xl overflow-hidden mb-4" style="aspect-ratio:16/9">
-               <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover" />
-           </div>`
-        : `<div class="w-full rounded-xl bg-gradient-to-br from-primary-light to-[#c8e6d6] grid place-items-center text-8xl mb-4"
-               style="aspect-ratio:16/9">🏠</div>`;
+    const safeDesc = sanitize(prop.description);
 
     const featuresHTML = prop.beds > 0
-        ? `<span class="flex items-center gap-1 text-sm text-gray-500">🛏 ${sanitize(prop.beds)} Bedrooms</span>
-           <span class="flex items-center gap-1 text-sm text-gray-500">🚿 ${sanitize(prop.baths)} Bathrooms</span>
-           <span class="flex items-center gap-1 text-sm text-gray-500">📐 ${sanitize(prop.area)} m²</span>`
-        : `<span class="flex items-center gap-1 text-sm text-gray-500">📐 ${sanitize(prop.area.toLocaleString())} m²</span>`;
+        ? `<div class="flex flex-wrap items-center gap-10 py-8 border-y border-primary/5 mb-10">
+             <div class="flex items-center gap-3">
+                <i data-lucide="bed" class="w-5 h-5 text-accent"></i>
+                <span class="text-[0.7rem] font-black tracking-[0.2em] uppercase text-primary">${prop.beds} Bedrooms</span>
+             </div>
+             <div class="flex items-center gap-3">
+                <i data-lucide="bath" class="w-5 h-5 text-accent"></i>
+                <span class="text-[0.7rem] font-black tracking-[0.2em] uppercase text-primary">${prop.baths} Bathrooms</span>
+             </div>
+             <div class="flex items-center gap-3">
+                <i data-lucide="maximize" class="w-5 h-5 text-accent"></i>
+                <span class="text-[0.7rem] font-black tracking-[0.2em] uppercase text-primary">${prop.area} m²</span>
+             </div>
+           </div>`
+        : `<div class="flex items-center gap-3 py-8 border-y border-primary/5 mb-10">
+             <i data-lucide="maximize" class="w-5 h-5 text-accent"></i>
+             <span class="text-[0.7rem] font-black tracking-[0.2em] uppercase text-primary">${prop.area} m² Total Area</span>
+           </div>`;
 
-    /* --- Render detail panel --- */
     detailEl.innerHTML = `
-        ${imgHTML}
-        <div class="flex gap-2 flex-wrap mb-3">
-            <span class="${badgeCls} ${typeBadgeCls}">${badgeText}</span>
-            ${prop.featured ? `<span class="${badgeCls} bg-accent text-dark">Featured</span>` : ''}
+        <div class="relative overflow-hidden rounded-3xl mb-12 shadow-luxury group">
+            <img src="${sanitize(prop.image)}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
         </div>
-        <h1 class="font-display text-2xl md:text-3xl font-bold text-dark mb-1">${safeTitle}</h1>
-        <p class="text-sm text-gray-400 mb-3">📍 ${safeLocation}</p>
-        <div class="font-display text-2xl font-bold text-primary mb-4">
-            ${main}<span class="text-sm font-normal text-gray-400 font-sans ml-1">${suffix}</span>
+        
+        <div class="flex items-center gap-4 mb-6">
+            <span class="px-4 py-1.5 bg-primary text-white text-[0.6rem] font-black uppercase tracking-[0.2em] rounded-full border border-white/10">
+                ${prop.type === 'buy' ? 'Acquisition' : 'Lease'}
+            </span>
+            ${prop.featured ? '<span class="px-4 py-1.5 bg-accent text-primary text-[0.6rem] font-black uppercase tracking-[0.2em] rounded-full">Featured Estate</span>' : ''}
         </div>
-        <div class="flex flex-wrap gap-5 border-t border-b border-gray-100 py-4 mb-6">${featuresHTML}</div>
-        <p class="text-gray-600 leading-relaxed">${safeDesc}</p>`;
 
-    /* --- Render agent panel --- */
-    agentEl.classList.remove('hidden');
-    const agentInitials = sanitize(prop.agent.split(' ').map(w => w[0]).join(''));
-    document.getElementById('agent-info').innerHTML = `
-        <div class="flex items-center gap-3 bg-white rounded-xl p-3">
-            <div class="w-11 h-11 rounded-full bg-primary text-white grid place-items-center font-bold text-sm flex-shrink-0">
-                ${agentInitials}
-            </div>
-            <div>
-                <p class="font-semibold text-dark text-sm">${safeAgent}</p>
-                <p class="text-xs text-gray-400">${safePhone}</p>
-            </div>
-        </div>`;
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-primary mb-4 leading-tight">${safeTitle}</h1>
+        <p class="flex items-center gap-2 text-primary/40 font-bold text-xs uppercase tracking-widest mb-8">
+            <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i> ${safeLoc}
+        </p>
 
-    /* --- Enquiry form submit --- */
-    document.getElementById('enquiry-form').addEventListener('submit', e => {
-        e.preventDefault();
-        if (e.target._honey.value) return; // honeypot check
-        e.target.innerHTML =
-            '<p class="text-center text-primary font-semibold py-6">✅ Enquiry sent! Our agent will contact you shortly.</p>';
-    });
+        <div class="mb-10">
+            <p class="text-[0.6rem] font-black tracking-[0.3em] uppercase text-primary/30 mb-2">Portfolio Valuation</p>
+            <p class="text-4xl font-display font-bold text-primary">${main}<span class="text-lg font-medium text-primary/40 ml-2">${suffix}</span></p>
+        </div>
+
+        ${featuresHTML}
+
+        <div class="prose prose-primary max-w-none">
+            <p class="text-primary/60 leading-[2] text-lg font-medium">${safeDesc}</p>
+        </div>
+    `;
+
+    // Render Agent 
+    if (agentPanel) {
+        agentPanel.classList.remove('hidden');
+        const agentInitials = sanitize(prop.agent.split(' ').map(w => w[0]).join(''));
+        const infoEl = document.getElementById('agent-info');
+        if (infoEl) {
+            infoEl.innerHTML = `
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-full bg-primary text-white grid place-items-center font-black text-xs tracking-tighter flex-shrink-0 border-2 border-accent/20">
+                        ${agentInitials}
+                    </div>
+                    <div>
+                        <p class="text-[0.6rem] font-black tracking-[0.2em] uppercase text-accent mb-1">Portfolio Manager</p>
+                        <p class="font-display font-bold text-primary text-lg">${sanitize(prop.agent)}</p>
+                    </div>
+                </div>`;
+        }
+    }
+
+    if (window.lucide) window.lucide.createIcons();
+    if (window.masterAnimator) window.masterAnimator.refreshObservers();
+
+    // Enquiry submit logic
+    const form = document.getElementById('enquiry-form');
+    if (form) {
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (e.target._honey && e.target._honey.value) return;
+            
+            const btn = e.target.querySelector('button');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = 'Securing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                e.target.innerHTML = `
+                <div class="text-center py-10 animate-fade-in">
+                    <div class="w-16 h-16 bg-accent/20 rounded-full grid place-items-center mx-auto mb-6">
+                         <i data-lucide="check" class="w-8 h-8 text-accent"></i>
+                    </div>
+                    <p class="font-display font-bold text-primary text-xl mb-2">Inquiry Secured</p>
+                    <p class="text-primary/50 text-xs font-medium">An advisor will facilitate your request shortly.</p>
+                </div>`;
+                if (window.lucide) window.lucide.createIcons();
+            }, 1000);
+        });
+    }
 })();

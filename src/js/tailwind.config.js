@@ -7,23 +7,33 @@ tailwind.config = {
     theme: {
         extend: {
             colors: {
-                primary: { DEFAULT: '#0F0F0F', dark: '#000000', light: '#1F1F1F' },
+                primary: { DEFAULT: '#134E4A', dark: '#053736', light: '#1E6D68' },
+                secondary: { DEFAULT: '#14B8A6' },
                 accent: { DEFAULT: '#C9A96A', hover: '#E2C283' },
-                dark: { DEFAULT: '#0F0F0F', 2: '#1A1A1A' },
-                light: { DEFAULT: '#FFFFFF', grey: '#F5F5F5' },
-                brand: { green: '#053736' }
+                dark: { DEFAULT: '#0F0F0F', premium: '#0A0A0A' },
+                light: { DEFAULT: '#FFFFFF', premium: '#FAFAFA' },
             },
             fontFamily: {
                 sans: ['Inter', 'sans-serif'],
                 display: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
             },
             boxShadow: {
-                card: '0 10px 40px rgba(0, 0, 0, 0.08)',
-                premium: '0 20px 40px rgba(0, 0, 0, 0.15)',
+                premium: '0 20px 40px rgba(0, 0, 0, 0.08)',
+                luxury: '0 30px 60px rgba(19, 78, 74, 0.12)',
+                soft: '0 10px 30px rgba(0, 0, 0, 0.04)',
             },
             borderRadius: {
-                hero: '0px', // More modern/luxury feel than rounded
-                card: '12px'
+                hero: '0px',
+                card: '16px',
+                pill: '9999px'
+            },
+            container: {
+                center: true,
+                padding: {
+                    DEFAULT: '1.5rem',
+                    lg: '3rem',
+                    xl: '5rem',
+                },
             },
         }
     }
