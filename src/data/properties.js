@@ -105,7 +105,7 @@ const TESTIMONIALS = [
     {
         name: "Sarah Kamau",
         role: "First-time Homebuyer",
-        text: "Advanta Properties made buying my first home an absolute breeze. Their agents were patient, transparent and genuinely cared about finding me the right place.",
+        text: "Advanta made buying my first home an absolute breeze. Their agents were patient, transparent and genuinely cared about finding me the right place.",
         rating: 4,
         initials: "SK"
     },
