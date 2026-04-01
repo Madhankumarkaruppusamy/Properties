@@ -82,7 +82,55 @@
     <!-- Watermark -->
     <div class="container-premium">
       <div class="mb-12">
-        <img src="${b}assets/logo/advanta-name-footer.svg" alt="Advanta Properties" class="w-full" loading="lazy" />
+        <svg id="advanta-watermark" class="w-full block cursor-default" viewBox="0 0 1000 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <!-- Gooey filter: blur + alpha threshold = liquid merge effect -->
+            <!-- Filter region: generous so blob travels edge-to-edge -->
+            <filter id="advanta-gooey" x="-5%" y="-30%" width="110%" height="160%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+              <feColorMatrix in="blur" type="matrix"
+                values="1 0 0 0 0
+                        0 1 0 0 0
+                        0 0 1 0 0
+                        0 0 0 26 -11" result="goo"/>
+            </filter>
+            <!-- Text mask — letters act as the clipping window -->
+            <mask id="advanta-text-mask">
+              <text x="0" y="205"
+                fill="white"
+                font-size="227" font-weight="900"
+                textLength="1000" lengthAdjust="spacingAndGlyphs"
+                style="font-family: 'Melodrama', serif;">
+                Advanta
+              </text>
+            </mask>
+          </defs>
+
+          <!-- Mercury blob: 9 circles in a bell-curve cluster, all track cursor X via JS -->
+          <g mask="url(#advanta-text-mask)">
+            <g filter="url(#advanta-gooey)">
+              <!-- Uniform radii: reduced to 22 for a more compact, refined bead -->
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+            </g>
+          </g>
+
+          <!-- Stroke outline always on top -->
+          <text x="0" y="205"
+            fill="none" stroke="#A5844D" stroke-width="1.2"
+            font-size="227" font-weight="900"
+            textLength="1000" lengthAdjust="spacingAndGlyphs"
+            style="font-family: 'Melodrama', serif;">
+            Advanta
+          </text>
+        </svg>
       </div>
 
       <!-- Copyright bar -->
@@ -95,4 +143,151 @@
       </div>
     </div>
   </footer>`;
+})();
+
+
+// ─── Mercury-blob Advanta watermark ──────────────────────────────────────────
+// A tight cluster of 9 gooey circles forms one cohesive liquid blob.
+// cx (horizontal) is driven by a native rAF spring loop for silky-smooth
+// cursor tracking — no per-frame anime() calls, no jank.
+// cy (vertical) is driven by anime.js only on enter/leave.
+// ─────────────────────────────────────────────────────────────────────────────
+(function () {
+  function initWatermarkAnim() {
+    var wm = document.getElementById('advanta-watermark');
+    if (!wm || typeof anime === 'undefined') return;
+
+    var drops = Array.from(wm.querySelectorAll('.a-drop'));
+
+    // Compact horizontal offsets — concentrated for a shorter, viscous bead
+    var offsets = [-32, -24, -16, -8, 0, 8, 16, 24, 32];
+
+    // Spring state for 2D tracking (X and Y per drop)
+    var curX   = drops.map(function () { return 500; });
+    var tgtX   = drops.map(function () { return 500; });
+    var velX   = drops.map(function () { return 0; });
+
+    var curY   = drops.map(function () { return 350; });
+    var tgtY   = drops.map(function () { return 350; });
+    var velY   = drops.map(function () { return 0; });
+
+    var active = false;
+    var rafId  = null;
+    var startTime = Date.now();
+
+    // Base radii to oscillate from
+    var baseR = drops.map(function (d) { return parseFloat(d.getAttribute('r')); });
+
+    // Vertical positions
+    var restCY = 350;   // hidden below viewBox
+    var liveCY = 115;   // centre of letter cap-height region
+
+    // Spring constants — slowed down for a more premium, viscous "heavy" honey feel
+    var baseStiffness = 0.018; 
+    var baseDamping   = 0.90;  
+    
+    // Per-drop lag factors: outer drops trail behind more
+    var dropStiffness = [0.4, 0.6, 0.8, 0.95, 1.0, 0.95, 0.8, 0.6, 0.4];
+
+    // ── SVG coordinate helper ────────────────────────────────────────────────
+    function toSvgCoords(evt) {
+      var pt   = wm.createSVGPoint();
+      pt.x     = evt.clientX;
+      pt.y     = evt.clientY;
+      var loc  = pt.matrixTransform(wm.getScreenCTM().inverse());
+      return { x: loc.x, y: loc.y };
+    }
+
+    // ── Native spring RAF loop (2D tracking) ──────────────────────────────────
+    function springTick() {
+      var settling = false;
+      var elapsed  = (Date.now() - startTime) * 0.005;
+
+      drops.forEach(function (drop, i) {
+        var s = baseStiffness * dropStiffness[i]; 
+
+        // Horizontal Spring
+        var dx   = tgtX[i] - curX[i];
+        velX[i]  = velX[i] * baseDamping + dx * s;
+        curX[i] += velX[i];
+
+        // Vertical Spring (follow cursor Y)
+        var dy   = tgtY[i] - curY[i];
+        velY[i]  = velY[i] * baseDamping + dy * s;
+        curY[i] += velY[i];
+        
+        // Liquid surface tension
+        var ripple1 = Math.sin(elapsed + i * 1.5) * 2.0;
+        var ripple2 = Math.cos(elapsed * 0.7 + i) * 1.5;
+        var swell   = (Math.abs(velX[i]) + Math.abs(velY[i])) * 0.15; 
+        var finalR  = baseR[i] + ripple1 + ripple2 + swell;
+
+        drop.setAttribute('cx', curX[i].toFixed(1));
+        drop.setAttribute('cy', curY[i].toFixed(1));
+        drop.setAttribute('r',  finalR.toFixed(1));
+
+        if (Math.abs(velX[i]) > 0.05 || Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) settling = true;
+      });
+      // Keep looping while active OR while the blob is still settling
+      if (active || settling) {
+        rafId = requestAnimationFrame(springTick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function ensureLoop() {
+      if (!rafId) rafId = requestAnimationFrame(springTick);
+    }
+
+    function setTarget(svgX, svgY) {
+      offsets.forEach(function (off, i) { 
+        tgtX[i] = svgX + off; 
+        tgtY[i] = svgY; // All follow the same mouse Y
+      });
+    }
+
+    // ── Event handlers ───────────────────────────────────────────────────────
+    wm.addEventListener('mouseenter', function (evt) {
+      active = true;
+      var coords = toSvgCoords(evt);
+
+      // Snap cx/cy to cursor instantly on enter
+      offsets.forEach(function (off, i) {
+        curX[i] = coords.x + off;
+        tgtX[i] = coords.x + off;
+        velX[i] = 0;
+
+        // curY stays at restCY (350), tgtY moves to cursor Y for the "rise"
+        tgtY[i] = coords.y;
+        velY[i] = 0;
+        
+        drops[i].setAttribute('cx', curX[i]);
+      });
+
+      ensureLoop();
+    });
+
+    wm.addEventListener('mousemove', function (evt) {
+      if (!active) return;
+      var coords = toSvgCoords(evt);
+      setTarget(coords.x, coords.y);
+      ensureLoop();
+    });
+
+    wm.addEventListener('mouseleave', function () {
+      active = false;
+      // When leaving, set all target Ys to return to resting position
+      offsets.forEach(function (off, i) {
+        tgtY[i] = restCY;
+      });
+      ensureLoop();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWatermarkAnim);
+  } else {
+    initWatermarkAnim();
+  }
 })();
