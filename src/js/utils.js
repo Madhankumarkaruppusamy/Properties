@@ -49,17 +49,19 @@ function formatPropertyPrice(amount, type) {
  * @param {number} duration ms
  */
 function animateCounter(el, target, duration = 2000) {
-    let start = 0;
-    const step = target / (duration / 16);
-    const timer = setInterval(() => {
-        start += step;
-        if (start >= target) {
-            el.textContent = target;
-            clearInterval(timer);
-        } else {
-            el.textContent = Math.floor(start);
-        }
-    }, 16);
+    if (!window.anime) {
+        el.textContent = target;
+        return;
+    }
+    
+    // Use Anime.js for premium smooth interpolation
+    anime({
+        targets: el,
+        innerHTML: [0, target],
+        round: 1, // precise integer increments
+        easing: 'easeOutExpo',
+        duration: duration
+    });
 }
 
 /**

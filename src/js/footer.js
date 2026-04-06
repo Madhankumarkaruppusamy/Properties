@@ -19,10 +19,10 @@
   // Nav links differ by depth: subpages use filenames, root needs pages/ prefix
   const isRoot = b === '';
   const links = {
-    home:     isRoot ? `${b}index.html`           : `${b}index.html`,
-    props:    isRoot ? `${b}pages/properties.html` : `properties.html`,
-    about:    isRoot ? `${b}pages/about.html`      : `about.html`,
-    contact:  isRoot ? `${b}pages/contact.html`    : `contact.html`,
+    home: isRoot ? `${b}index.html` : `${b}index.html`,
+    props: isRoot ? `${b}pages/properties.html` : `properties.html`,
+    about: isRoot ? `${b}pages/about.html` : `about.html`,
+    contact: isRoot ? `${b}pages/contact.html` : `contact.html`,
   };
 
   root.outerHTML = `
@@ -82,23 +82,24 @@
     <!-- Watermark -->
     <div class="container-premium">
       <div class="mb-12">
-        <svg id="advanta-watermark" class="w-full block cursor-default" viewBox="0 0 1000 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg id="advanta-watermark" class="w-full block cursor-default" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <!-- Gooey filter: blur + alpha threshold = liquid merge effect -->
             <!-- Filter region: generous so blob travels edge-to-edge -->
-            <filter id="advanta-gooey" x="-5%" y="-30%" width="110%" height="160%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+            <filter id="advanta-gooey" x="-10%" y="-30%" width="120%" height="160%">
+              <!-- Duten extreme surface tension config -->
+              <feGaussianBlur in="SourceGraphic" stdDeviation="35" result="blur"/>
               <feColorMatrix in="blur" type="matrix"
                 values="1 0 0 0 0
                         0 1 0 0 0
                         0 0 1 0 0
-                        0 0 0 26 -11" result="goo"/>
+                        0 0 0 50 -15" result="goo"/>
             </filter>
             <!-- Text mask — letters act as the clipping window -->
             <mask id="advanta-text-mask">
-              <text x="0" y="205"
+              <text x="0" y="260"
                 fill="white"
-                font-size="227" font-weight="900"
+                font-size="285" font-weight="900"
                 textLength="1000" lengthAdjust="spacingAndGlyphs"
                 style="font-family: 'Melodrama', serif;">
                 Advanta
@@ -106,26 +107,16 @@
             </mask>
           </defs>
 
-          <!-- Mercury blob: 9 circles in a bell-curve cluster, all track cursor X via JS -->
+          <!-- Mercury blob container: heavily populated via JS -->
           <g mask="url(#advanta-text-mask)">
-            <g filter="url(#advanta-gooey)">
-              <!-- Uniform radii: reduced to 22 for a more compact, refined bead -->
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
-              <circle class="a-drop" cx="500" cy="350" r="22" fill="#A5844D"/>
+            <g filter="url(#advanta-gooey)" id="advanta-blob-group">
             </g>
           </g>
 
           <!-- Stroke outline always on top -->
-          <text x="0" y="205"
+          <text x="0" y="260"
             fill="none" stroke="#A5844D" stroke-width="1.2"
-            font-size="227" font-weight="900"
+            font-size="285" font-weight="900"
             textLength="1000" lengthAdjust="spacingAndGlyphs"
             style="font-family: 'Melodrama', serif;">
             Advanta
@@ -157,74 +148,93 @@
     var wm = document.getElementById('advanta-watermark');
     if (!wm || typeof anime === 'undefined') return;
 
+    // Duten physics emulation: Generate ~180 circles with randomized mass and radii
+    var blobGroup = document.getElementById('advanta-blob-group');
+    var circleCount = 180;
+    var blobHtml = '';
+    
+    var curX = [], tgtX = [], velX = [];
+    var curY = [], tgtY = [], velY = [];
+    var baseR = [];
+    var dropStiffness = [];
+    
+    for (var i = 0; i < circleCount; i++) {
+        // Create a spectrum of masses. A few giant core pools, many medium drops, and lots of tiny trailers.
+        var r;
+        var stiffnessFactor;
+        if (i < 10) {
+            // Massive pools: track fast
+            r = 50 + Math.random() * 25; // 50-75
+            stiffnessFactor = 0.9 + Math.random() * 0.1; 
+        } else if (i < 60) {
+            // Medium body: medium tracking
+            r = 15 + Math.random() * 25; // 15-40
+            stiffnessFactor = 0.5 + Math.random() * 0.4;
+        } else {
+            // Tiny droplets: drag heavily to create the "snake" tail
+            r = 2 + Math.random() * 10;  // 2-12
+            stiffnessFactor = 0.2 + Math.random() * 0.3;
+        }
+        
+        blobHtml += '<circle class="a-drop" cx="500" cy="450" r="' + r.toFixed(1) + '" fill="#A5844D"/>';
+        
+        curX.push(500); tgtX.push(500); velX.push(0);
+        curY.push(450); tgtY.push(450); velY.push(0);
+        baseR.push(r);
+        dropStiffness.push(stiffnessFactor);
+    }
+    
+    blobGroup.innerHTML = blobHtml;
     var drops = Array.from(wm.querySelectorAll('.a-drop'));
 
-    // Compact horizontal offsets — concentrated for a shorter, viscous bead
-    var offsets = [-32, -24, -16, -8, 0, 8, 16, 24, 32];
-
-    // Spring state for 2D tracking (X and Y per drop)
-    var curX   = drops.map(function () { return 500; });
-    var tgtX   = drops.map(function () { return 500; });
-    var velX   = drops.map(function () { return 0; });
-
-    var curY   = drops.map(function () { return 350; });
-    var tgtY   = drops.map(function () { return 350; });
-    var velY   = drops.map(function () { return 0; });
-
     var active = false;
-    var rafId  = null;
+    var rafId = null;
     var startTime = Date.now();
 
-    // Base radii to oscillate from
-    var baseR = drops.map(function (d) { return parseFloat(d.getAttribute('r')); });
+    // Apply baseline CSS transition to the blob group for fading
+    blobGroup.style.transition = 'opacity 0.35s ease-in-out';
+    blobGroup.style.opacity = '0'; // Start invisible
 
-    // Vertical positions
-    var restCY = 350;   // hidden below viewBox
-    var liveCY = 115;   // centre of letter cap-height region
-
-    // Spring constants — slowed down for a more premium, viscous "heavy" honey feel
-    var baseStiffness = 0.018; 
-    var baseDamping   = 0.90;  
-    
-    // Per-drop lag factors: outer drops trail behind more
-    var dropStiffness = [0.4, 0.6, 0.8, 0.95, 1.0, 0.95, 0.8, 0.6, 0.4];
+    // Base spring constants. Duten uses very snappy returns for pure water pooling.
+    var baseStiffness = 0.05;
+    var baseDamping = 0.65;
 
     // ── SVG coordinate helper ────────────────────────────────────────────────
     function toSvgCoords(evt) {
-      var pt   = wm.createSVGPoint();
-      pt.x     = evt.clientX;
-      pt.y     = evt.clientY;
-      var loc  = pt.matrixTransform(wm.getScreenCTM().inverse());
+      var pt = wm.createSVGPoint();
+      pt.x = evt.clientX;
+      pt.y = evt.clientY;
+      var loc = pt.matrixTransform(wm.getScreenCTM().inverse());
       return { x: loc.x, y: loc.y };
     }
 
     // ── Native spring RAF loop (2D tracking) ──────────────────────────────────
     function springTick() {
       var settling = false;
-      var elapsed  = (Date.now() - startTime) * 0.005;
+      var elapsed = (Date.now() - startTime) * 0.005;
 
       drops.forEach(function (drop, i) {
-        var s = baseStiffness * dropStiffness[i]; 
+        var s = baseStiffness * dropStiffness[i];
 
         // Horizontal Spring
-        var dx   = tgtX[i] - curX[i];
-        velX[i]  = velX[i] * baseDamping + dx * s;
+        var dx = tgtX[i] - curX[i];
+        velX[i] = velX[i] * baseDamping + dx * s;
         curX[i] += velX[i];
 
         // Vertical Spring (follow cursor Y)
-        var dy   = tgtY[i] - curY[i];
-        velY[i]  = velY[i] * baseDamping + dy * s;
+        var dy = tgtY[i] - curY[i];
+        velY[i] = velY[i] * baseDamping + dy * s;
         curY[i] += velY[i];
-        
-        // Liquid surface tension
-        var ripple1 = Math.sin(elapsed + i * 1.5) * 2.0;
-        var ripple2 = Math.cos(elapsed * 0.7 + i) * 1.5;
-        var swell   = (Math.abs(velX[i]) + Math.abs(velY[i])) * 0.15; 
-        var finalR  = baseR[i] + ripple1 + ripple2 + swell;
+
+        // Natural pulsing and organic volume shifts
+        var ripple1 = Math.sin(elapsed + i * 0.5) * (baseR[i] * 0.05); // Wobble scales with size
+        // Expand/pool slightly when moving fast to simulate splashing stretch
+        var swell = Math.min((Math.abs(velX[i]) + Math.abs(velY[i])) * 0.2, 20); 
+        var finalR = baseR[i] + ripple1 + swell;
 
         drop.setAttribute('cx', curX[i].toFixed(1));
         drop.setAttribute('cy', curY[i].toFixed(1));
-        drop.setAttribute('r',  finalR.toFixed(1));
+        drop.setAttribute('r', finalR.toFixed(1));
 
         if (Math.abs(velX[i]) > 0.05 || Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) settling = true;
       });
@@ -241,47 +251,67 @@
     }
 
     function setTarget(svgX, svgY) {
-      offsets.forEach(function (off, i) { 
-        tgtX[i] = svgX + off; 
-        tgtY[i] = svgY; // All follow the same mouse Y
-      });
+      for (var i = 0; i < circleCount; i++) {
+        // Spread them deterministically based on their array index to form an organic pool 
+        // This stops them from stacking into a perfect sphere singularity when resting
+        var spiralX = Math.cos(i) * (i % 30);
+        var spiralY = Math.sin(i) * (i % 30);
+        tgtX[i] = svgX + spiralX;
+        tgtY[i] = svgY + spiralY; 
+      }
+    }
+
+    var hideTimeout = null;
+
+    function hideBlob() {
+      active = false;
+      blobGroup.style.opacity = '0'; // Immediately fade out softly without moving down
     }
 
     // ── Event handlers ───────────────────────────────────────────────────────
     wm.addEventListener('mouseenter', function (evt) {
       active = true;
       var coords = toSvgCoords(evt);
+      blobGroup.style.opacity = '1';
 
-      // Snap cx/cy to cursor instantly on enter
-      offsets.forEach(function (off, i) {
-        curX[i] = coords.x + off;
-        tgtX[i] = coords.x + off;
+      // Snap cx/cy to cursor instantly on enter so it appears right under the mouse
+      for (var i = 0; i < circleCount; i++) {
+        var spiralX = Math.cos(i) * (i % 30);
+        var spiralY = Math.sin(i) * (i % 30);
+        curX[i] = coords.x + spiralX;
+        tgtX[i] = coords.x + spiralX;
         velX[i] = 0;
 
-        // curY stays at restCY (350), tgtY moves to cursor Y for the "rise"
-        tgtY[i] = coords.y;
+        curY[i] = coords.y + spiralY;
+        tgtY[i] = coords.y + spiralY;
         velY[i] = 0;
-        
+
         drops[i].setAttribute('cx', curX[i]);
-      });
+        drops[i].setAttribute('cy', curY[i]);
+      }
 
       ensureLoop();
     });
 
     wm.addEventListener('mousemove', function (evt) {
-      if (!active) return;
+      if (!active) {
+          active = true;
+          blobGroup.style.opacity = '1';
+          ensureLoop();
+      }
       var coords = toSvgCoords(evt);
       setTarget(coords.x, coords.y);
+      
+      // Reset the idle hide timeout
+      clearTimeout(hideTimeout);
+      hideTimeout = setTimeout(hideBlob, 300); // 300ms idle fades it out
+
       ensureLoop();
     });
 
     wm.addEventListener('mouseleave', function () {
-      active = false;
-      // When leaving, set all target Ys to return to resting position
-      offsets.forEach(function (off, i) {
-        tgtY[i] = restCY;
-      });
-      ensureLoop();
+      clearTimeout(hideTimeout);
+      hideBlob();
     });
   }
 

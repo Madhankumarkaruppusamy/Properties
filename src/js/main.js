@@ -96,10 +96,11 @@ class MasterAnimator {
       anime({
         targets: cards,
         opacity: [0, 1],
-        translateY: [40, 0],
-        delay: anime.stagger(150),
-        duration: 1000,
-        easing: 'easeOutQuart'
+        translateY: [50, 0],
+        scale: [0.95, 1],
+        delay: anime.stagger(100), // reduced stagger delay
+        duration: 1200,
+        easing: 'spring(1, 80, 10, 0)' // premium kinetic spring easing
       });
     }
   }
@@ -164,11 +165,12 @@ const UI = {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const target = parseInt(entry.target.dataset.target || 0);
-          animateCounter(entry.target, target, 2000);
+          // Wait briefly for the fade-in before firing the counter
+          setTimeout(() => animateCounter(entry.target, target, 2500), 300);
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.5 });
+    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.15 });
 
     stats.forEach(s => observer.observe(s));
   },
