@@ -192,7 +192,7 @@
     var startTime = Date.now();
 
     // Apply baseline CSS transition to the blob group for fading
-    blobGroup.style.transition = 'opacity 0.35s ease-in-out';
+    blobGroup.style.transition = 'opacity 1s ease-in-out';
     blobGroup.style.opacity = '0'; // Start invisible
 
     // Base spring constants. Duten uses very snappy returns for pure water pooling.

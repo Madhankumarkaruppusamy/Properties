@@ -188,16 +188,16 @@ const UI = {
    PROPERTY COMPONENTS (SHARED)
    ============================================= */
 function buildPropertyCard(prop) {
-  const { main, suffix } = formatPropertyPrice(prop.price, prop.type);
   const safeId = parseInt(prop.id, 10);
+  const safeSlug = sanitize(prop.slug || prop.id.toString());
   const safeImg = sanitize(prop.image);
   const safeTitle = sanitize(prop.title);
   const safeLoc = sanitize(prop.location);
 
   // Pathing adjustment for inner pages vs home
   const isInnerPage = window.location.pathname.includes('/pages/');
-  const detailPath = isInnerPage ? `property-detail.html?id=${safeId}` : `pages/property-detail.html?id=${safeId}`;
-  const contactPath = isInnerPage ? `contact.html` : `pages/contact.html`;
+  const detailPath = isInnerPage ? `property-detail.html?property=${safeSlug}` : `pages/property-detail.html?property=${safeSlug}`;
+  const contactPath = isInnerPage ? `contact.html?property=${safeSlug}` : `pages/contact.html?property=${safeSlug}`;
 
   const features = prop.beds > 0 
     ? `<div class="flex items-center gap-4 text-[0.6rem] text-primary/60 font-medium tracking-widest uppercase">
@@ -214,10 +214,6 @@ function buildPropertyCard(prop) {
     <div class="relative overflow-hidden aspect-[4/3] bg-primary/5">
       <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" loading="lazy" />
       <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
-      <div class="absolute bottom-4 left-6 z-10 text-white">
-        <p class="text-[0.6rem] font-bold tracking-[0.2em] uppercase opacity-70 mb-1">Price From</p>
-        <p class="text-xl font-display font-bold text-accent">${main}<span class="text-sm font-medium text-white/80">${suffix}</span></p>
-      </div>
       <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md rounded-full px-3 py-1 text-[0.5rem] font-black text-white uppercase tracking-widest border border-white/20">
         ${sanitize(prop.type)}
       </div>
@@ -276,14 +272,26 @@ function renderTestimonials() {
   if (!grid || typeof TESTIMONIALS === 'undefined') return;
 
   grid.innerHTML = TESTIMONIALS.map(t => `
-    <div class="stat-card bg-[#134E4A] p-10 rounded-2xl flex flex-col gap-6 border border-white/5 shadow-premium">
-      <div class="flex gap-1 text-accent"><i data-lucide="star" class="w-4 h-4 fill-accent"></i><i data-lucide="star" class="w-4 h-4 fill-accent"></i><i data-lucide="star" class="w-4 h-4 fill-accent"></i><i data-lucide="star" class="w-4 h-4 fill-accent"></i><i data-lucide="star" class="w-4 h-4 fill-accent"></i></div>
-      <p class="text-sm italic font-light text-white/80 leading-relaxed">"${sanitize(t.text)}"</p>
-      <div class="flex items-center gap-4 mt-4">
-        <div class="w-10 h-10 rounded-full bg-accent text-primary grid place-items-center font-bold text-xs">${sanitize(t.initials)}</div>
-        <div class="text-left"><p class="font-bold text-white text-xs">${sanitize(t.name)}</p><p class="text-[0.6rem] text-accent font-medium tracking-widest uppercase">${sanitize(t.role)}</p></div>
+    <article class="bg-[#e6e8e8] p-10 rounded-[8px] relative overflow-hidden flex flex-col justify-between transition-all duration-500 hover:shadow-luxury group">
+      <!-- Decorative Quote -->
+      <div class="absolute -top-4 -left-2 text-[96px] font-display text-[#001610] opacity-5 pointer-events-none select-none">
+        “
       </div>
-    </div>
+      
+      <p class="font-sans text-[16px] leading-[26px] text-[#001610] mb-8 relative z-10">
+        "${sanitize(t.text)}"
+      </p>
+      
+      <div class="flex items-center gap-4 relative z-10">
+        <div class="w-10 h-10 rounded-[12px] flex items-center justify-center font-sans font-extrabold text-[#001610] text-[16px]" style="background-color: ${t.color}">
+          ${sanitize(t.initials)}
+        </div>
+        <div class="flex flex-col">
+          <h4 class="font-sans font-bold text-[16px] text-[#001610]">${sanitize(t.name)}</h4>
+          <p class="font-sans text-[12px] text-[#4e6073] uppercase tracking-[1.2px]">${sanitize(t.role)}</p>
+        </div>
+      </div>
+    </article>
   `).join('');
   
   if (window.lucide) window.lucide.createIcons();
