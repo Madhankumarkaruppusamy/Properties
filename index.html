@@ -93,7 +93,7 @@
         <!-- Background (with parallax effect) -->
         <div class="absolute inset-0 z-0" aria-hidden="true">
             <div class="sticky top-0 w-full h-screen overflow-hidden">
-                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover" poster="assets/images/hero_section_image.png">
+                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover" poster="../assets/images/family_looking_at_new_house.webp">
                     <source src="assets/video/advanta_banner.mp4" type="video/mp4">
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-black/55"></div>
@@ -135,26 +135,26 @@
     <section class="py-24 bg-[#FAFAFA] relative border-t border-primary/5 transition-all duration-500" id="stats">
         <div class="container-premium grid grid-cols-2 md:grid-cols-4 gap-10 relative z-10" data-animate-scroll="stagger-cards">
             <div class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
-                <span class="stat-card__number inline-block" data-target="500">0</span><span class="text-3xl font-bold text-accent">+</span>
+                <span class="stat-card__number inline-block text-3xl font-bold text-primary" data-target="500">0</span><span class="text-3xl font-bold text-accent">+</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Premium Properties</p>
             </div>
             <div class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
-                <span class="stat-card__number inline-block" data-target="1200">0</span><span class="text-3xl font-bold text-accent">+</span>
+                <span class="stat-card__number inline-block text-3xl font-bold text-primary" data-target="1200">0</span><span class="text-3xl font-bold text-accent">+</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Elite Clients</p>
             </div>
             <div class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
-                <span class="stat-card__number inline-block" data-target="15">0</span><span class="text-3xl font-bold text-accent">+</span>
+                <span class="stat-card__number inline-block text-3xl font-bold text-primary" data-target="15">0</span><span class="text-3xl font-bold text-accent">+</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Private Projects</p>
             </div>
             <div class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
-                <span class="stat-card__number inline-block" data-target="98">0</span><span class="text-3xl font-bold text-accent">%</span>
+                <span class="stat-card__number inline-block text-3xl font-bold text-primary" data-target="98">0</span><span class="text-3xl font-bold text-accent">%</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Satisfaction</p>
             </div>
         </div>
     </section>
 
     <!-- ===== SCROLLABLE STORY SECTION ===== -->
-    <section class="relative bg-white text-dark transition-colors duration-500" id="story-section">
+    <!-- <section class="relative bg-white text-dark transition-colors duration-500" id="story-section">
         <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 bg-black/40 xl:w-1/2"></div>
             <div class="absolute inset-0 story-bg opacity-100 transition-opacity duration-1000 ease-in-out rounded-2xl object-cover"
@@ -173,7 +173,6 @@
             <div class="absolute inset-0 bg-white/20 transition-colors duration-500"></div>
         </div>
 
-        <!-- Scrollable content blocks (z-10 over the sticky background) -->
         <div class="relative z-10 w-full container-premium -mt-[100vh] pb-32">
             <div class="h-screen flex items-center justify-start story-step" data-step="1">
                 <div class="max-w-xl bg-white p-12 md:p-16 rounded-2xl shadow-premium border border-primary/5 opacity-0 translate-y-10 story-content">
@@ -203,33 +202,19 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <!-- ===== FEATURED LISTINGS ===== -->
-    <!-- <section
-        class="py-32 bg-white relative z-20 border-t border-gray-200 transition-colors duration-500"
+    <section
+        class="py-28 bg-white relative z-20 border-t border-gray-200 transition-colors duration-500"
         id="listings">
-        <div class="max-w-7xl mx-auto px-[80px] lg:px-[80px] lg:px-[80px]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-20">
             <div class="text-center mb-16">
                 <p class="text-sm font-bold tracking-widest uppercase text-accent mb-3">Handpicked For You</p>
-                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-4">Featured
-                    Properties</h2>
-                <p class="text-gray-600 max-w-xl mx-auto text-lg font-light">Explore our curated
-                    selection of exclusive
-                    real estate opportunities.</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-4">Featured Properties</h2>
+                <p class="text-gray-600 max-w-xl mx-auto text-lg font-light">Explore our curated selection of exclusive real estate opportunities.</p>
             </div>
-            <div class="flex gap-4 justify-center flex-wrap mb-16" id="listing-tabs">
-                <button
-                    class="tab-btn px-6 py-2.5 rounded-full border border-gray-300 text-sm font-semibold text-gray-600 cursor-pointer transition-all duration-300 hover:border-accent hover:text-accent active"
-                    data-filter="all">All</button>
-                <button
-                    class="tab-btn px-6 py-2.5 rounded-full border border-gray-300 text-sm font-semibold text-gray-600 cursor-pointer transition-all duration-300 hover:border-accent hover:text-accent"
-                    data-filter="buy">For Sale</button>
-                <button
-                    class="tab-btn px-6 py-2.5 rounded-full border border-gray-300 text-sm font-semibold text-gray-600 cursor-pointer transition-all duration-300 hover:border-accent hover:text-accent"
-                    data-filter="rent">For Rent</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="listings-grid">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="listings-grid" data-animate-scroll="stagger-cards">
                 
             </div>
             <div class="text-center mt-16">
@@ -239,10 +224,10 @@
                 </a>
             </div>
         </div>
-    </section> -->
+    </section>
 
     <!-- ===== WHY INVEST SECTION ===== -->
-    <section class="py-32 bg-[#f8fafc] border-t border-gray-100 relative overflow-hidden transition-colors duration-500"
+    <section class="py-28 bg-[#f8fafc] border-t border-gray-100 relative overflow-hidden transition-colors duration-500"
         id="why-invest">
         <div
             class="container-premium grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
@@ -328,22 +313,14 @@
     </section>
 
     <!-- ===== TESTIMONIALS ===== -->
-    <section class="py-32 bg-[#f2f4f4] transition-all duration-500" id="testimonials">
+    <section class="py-28 bg-[#f2f4f4] transition-all duration-500" id="testimonials">
         <div class="container-premium">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-20">
+            <div class="flex flex-col items-center text-center mb-20">
                 <div class="max-w-2xl">
                     <h2 class="font-display text-4xl md:text-[36px] font-bold text-[#001610] mb-4">Voices of the Enclave</h2>
                     <p class="font-sans text-[16px] text-[#4e6073] leading-relaxed">
                         Hear from the families who have already secured their legacy with us.
                     </p>
-                </div>
-                <div class="flex gap-2">
-                    <button class="w-[48px] h-[48px] rounded-[12px] border border-[rgba(113,121,117,0.2)] flex items-center justify-center hover:bg-white transition-all duration-300 group cursor-pointer" aria-label="Previous testimonial">
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-[#4e6073] group-hover:text-primary transition-colors"></i>
-                    </button>
-                    <button class="w-[48px] h-[48px] rounded-[12px] border border-[rgba(113,121,117,0.2)] flex items-center justify-center hover:bg-white transition-all duration-300 group cursor-pointer" aria-label="Next testimonial">
-                        <i data-lucide="arrow-right" class="w-4 h-4 text-[#4e6073] group-hover:text-primary transition-colors"></i>
-                    </button>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10" id="testimonials-grid" data-animate-scroll="stagger-cards">
@@ -353,7 +330,7 @@
     </section>
 
     <!-- ===== INSTAGRAM FEED ===== -->
-    <section class="py-32 overflow-hidden bg-gray-50 border-t border-gray-200 relative transition-colors duration-500"
+    <section class="py-28 overflow-hidden bg-gray-50 border-t border-gray-200 relative transition-colors duration-500"
         id="instagram-feed">
         <!-- Decoration -->
         <div class="absolute bottom-0 left-0 w-1/3 h-[400px] bg-accent/5 blur-[120px] rounded-full pointer-events-none">
@@ -375,41 +352,14 @@
     </section>
 
     <!-- ===== CTA BANNER ===== -->
-    <section class="relative py-32 overflow-hidden group">
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="assets/images/luxury_plots_cta_bg.png" alt="Luxury Plots" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'">
-            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/20"></div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-6 lg:px-[80px] relative z-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
-                <div class="max-w-2xl text-left">
-                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                        Ready to Secure Your <br> Premium Plot?
-                    </h2>
-                    <p class="text-white/80 text-lg md:text-xl font-light leading-relaxed mb-0">
-                        Whether you are looking for secure land investment or the perfect plot to build your legacy, our expert advisors are here to guide you every step of the way.
-                    </p>
-                </div>
-                
-                <div class="flex-shrink-0">
-                    <a href="contact.html" class="group/btn relative inline-flex items-center gap-6 bg-[#2d3a4a]/90 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 hover:bg-[#2d3a4a] transition-all duration-300">
-                        <span class="text-white font-sans font-bold tracking-widest text-xs uppercase">Get Started Today</span>
-                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center transition-transform duration-300 group-hover/btn:scale-110">
-                            <img src="assets/icons/social-arrow-up-right.svg" alt="" class="w-4 h-4 rotate-0 group-hover/btn:rotate-45 transition-transform duration-500 transform" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNyAxN0wxNyA3TTExIDdIMTdWMTMiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+'">
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div id="cta-root" data-base=""></div>
 
     <!-- ===== FOOTER ===== -->
     <div id="footer-root" data-base=""></div>
 
     <script src="src/data/properties.js"></script>
     <script src="src/js/utils.js"></script>
+    <script src="src/js/cta.js"></script>
     <script src="src/js/footer.js"></script>
     <script src="src/js/main.js"></script>
 </body>

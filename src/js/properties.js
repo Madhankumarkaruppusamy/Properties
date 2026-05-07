@@ -8,7 +8,14 @@ const UI_PROPS = {
         this.renderAll();
         // Recalculate icons after render
         if (window.lucide) window.lucide.createIcons();
-        if (window.masterAnimator) window.masterAnimator.refreshObservers();
+        
+        // Ensure the grid animation triggers after rendering
+        if (window.masterAnimator) {
+            // Wait for next frame to ensure DOM layout is stable
+            requestAnimationFrame(() => {
+                window.masterAnimator.refreshObservers();
+            });
+        }
     },
 
     buildCard(prop) {
@@ -18,16 +25,16 @@ const UI_PROPS = {
         const safeLoc = sanitize(prop.location);
 
         return `
-        <article class="prop-card flex flex-col bg-white rounded-2xl overflow-hidden border border-primary/5 shadow-premium transition-all duration-500 hover:shadow-luxury hover:-translate-y-2 group">
-            <div class="relative overflow-hidden aspect-[4/3] bg-primary/5">
-                <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" loading="lazy" />
+        <article class="prop-card opacity-0 flex flex-col bg-white rounded-2xl overflow-hidden border border-primary/5 shadow-premium transition-all duration-500 hover:shadow-luxury hover:-translate-y-2 group">
+            <div class="relative overflow-hidden aspect-[4/3] bg-primary/5 rounded-t-2xl isolation-isolate">
+                <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 will-change-transform" />
                 <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
             </div>
             
             <div class="p-8 flex flex-col gap-6 flex-1">
                 <div class="flex flex-col gap-2">
                     <div class="flex justify-between items-start gap-4">
-                        <h3 class="text-lg font-display font-bold text-primary group-hover:text-accent transition-colors duration-300 line-clamp-1">${safeTitle}</h3>
+                        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300 line-clamp-1 hover:line-clamp-none">${safeTitle}</h3>
                     </div>
                     <p class="flex items-center gap-1.5 text-[0.65rem] text-primary/50 font-medium tracking-wide">
                         <i data-lucide="map-pin" class="w-3 h-3 text-accent"></i> ${safeLoc}

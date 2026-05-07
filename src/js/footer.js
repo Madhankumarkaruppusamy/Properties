@@ -126,7 +126,7 @@
 
       <!-- Copyright bar -->
       <div class="flex flex-col md:flex-row items-center justify-between gap-8 py-6 border-t border-white">
-        <p class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white">© 2026 Advanta Properties. All rights reserved.</p>
+        <p class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white">© 2026 Advanta Properties</p>
         <div class="flex items-center gap-10">
           <a href="#" class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white hover:text-accent transition-colors">Privacy Policy</a>
           <a href="#" class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white hover:text-accent transition-colors">Terms of Service</a>

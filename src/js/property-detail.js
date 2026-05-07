@@ -55,7 +55,7 @@
     const safeDesc = sanitize(prop.description || '').replace(/(DTCP|RERA)/g, '<strong class="font-bold text-primary">$1</strong>');
 
     const featuresHTML = `
-        <div class="flex items-center gap-3 py-8 border-y border-primary/5 mb-10">
+        <div class="flex items-center gap-3 py-8 mb-2">
             <i data-lucide="maximize" class="w-5 h-5 text-accent"></i>
             <span class="text-[0.7rem] font-black tracking-[0.2em] uppercase text-primary">${prop.area} m² Total Plot Area</span>
         </div>`;
@@ -91,7 +91,7 @@
         `).join('');
 
         locationHTML = `
-            <div class="mt-24 border-t border-primary/5 pt-24 pb-12">
+            <div class="pt-3 pb-12">
                 <div class="max-w-2xl mx-auto text-center mb-16">
                     <h2 class="font-display text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">
                         Strategically Located for<br/>Everyday <span class="text-accent">Convenience.</span>
@@ -150,7 +150,7 @@
     let videoHTML = '';
     if (prop.video) {
         videoHTML = `
-            <div class="border-t border-primary/5 pt-16 pb-12 animate-fade-up">
+            <div class="pt-16 pb-12 animate-fade-up">
                 <div class="max-w-2xl mx-auto text-center mb-16">
                     <p class="text-[0.6rem] font-black tracking-[0.3em] uppercase text-primary/30 mb-4">Visual Immersion</p>
                     <h2 class="font-display text-[2.5rem] md:text-5xl font-bold text-primary mb-6 leading-tight">
@@ -175,22 +175,6 @@
     }
 
     detailEl.innerHTML = `
-        <div class="relative overflow-hidden rounded-3xl mb-12 shadow-luxury group">
-            <img src="${prop.image ? sanitize(prop.image) : 'https://images.unsplash.com/photo-1624835824553-6258414afc2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
-        </div>
-        
-        <div class="flex items-center gap-4 mb-6">
-            <span class="px-4 py-1.5 bg-primary text-white text-[0.6rem] font-black uppercase tracking-[0.2em] rounded-full border border-white/10">
-                ${sanitize(prop.category || 'Asset')}
-            </span>
-            ${prop.featured ? '<span class="px-4 py-1.5 bg-accent text-primary text-[0.6rem] font-black uppercase tracking-[0.2em] rounded-full">Featured Estate</span>' : ''}
-        </div>
-
-        <h1 class="font-display text-4xl md:text-6xl font-bold text-primary mb-4 leading-tight">${safeTitle}</h1>
-        <p class="flex items-center gap-2 text-primary/60 font-medium mb-12">
-            <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i> ${safeLoc}
-        </p>
 
         ${featuresHTML}
 
@@ -202,22 +186,15 @@
         ${videoHTML}
 
         <!-- Testimonials Section -->
-        <div class="mt-24 border-t border-primary/5 pt-24 pb-12">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
-                <div class="max-w-2xl">
+        <div class="pt-2 pb-12">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-10">
+                <div class="text-center">
                     <h2 class="font-display text-4xl md:text-[36px] font-bold text-[#001610] mb-4">Voices of the Enclave</h2>
                     <p class="font-sans text-[16px] text-[#4e6073] leading-relaxed">
                         Hear from the families who have already secured their legacy with us.
                     </p>
                 </div>
-                <div class="flex gap-2">
-                    <button class="w-[48px] h-[48px] rounded-[12px] border border-[rgba(113,121,117,0.2)] flex items-center justify-center hover:bg-white transition-all duration-300 group cursor-pointer" aria-label="Previous testimonial">
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-[#4e6073] group-hover:text-primary transition-colors"></i>
-                    </button>
-                    <button class="w-[48px] h-[48px] rounded-[12px] border border-[rgba(113,121,117,0.2)] flex items-center justify-center hover:bg-white transition-all duration-300 group cursor-pointer" aria-label="Next testimonial">
-                        <i data-lucide="arrow-right" class="w-4 h-4 text-[#4e6073] group-hover:text-primary transition-colors"></i>
-                    </button>
-                </div>
+                
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 ${(typeof TESTIMONIALS !== 'undefined') ? TESTIMONIALS.map(t => `

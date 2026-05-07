@@ -38,6 +38,9 @@ class MasterAnimator {
 
   refreshObservers() {
     document.querySelectorAll('[data-animate-scroll]').forEach(el => {
+      // Don't observe stagger-grids that are currently empty (waiting for dynamic content)
+      if (el.dataset.animateScroll === 'stagger-cards' && el.children.length === 0) return;
+      
       this.scrollObserver.observe(el);
     });
   }
@@ -80,8 +83,9 @@ class MasterAnimator {
   }
 
   reveal(element) {
-    if (!window.anime) return;
+    if (!window.anime || element.classList.contains('is-revealed')) return;
     const type = element.dataset.animateScroll;
+    element.classList.add('is-revealed');
 
     if (type === 'fade-up') {
       anime({
@@ -89,18 +93,36 @@ class MasterAnimator {
         opacity: [0, 1],
         translateY: [30, 0],
         duration: 1000,
-        easing: 'easeOutQuart'
+        easing: 'easeOutQuart',
+        begin: () => { element.style.willChange = 'opacity, transform'; },
+        complete: () => { element.style.willChange = 'auto'; }
       });
     } else if (type === 'stagger-cards') {
       const cards = element.querySelectorAll('.prop-card, .stat-card, .value-card');
+      // Immediate force-set to prevent any FOUC before animation starts
+      anime.set(cards, { opacity: 0, translateY: 50, scale: 0.95 });
+      
       anime({
         targets: cards,
         opacity: [0, 1],
         translateY: [50, 0],
         scale: [0.95, 1],
-        delay: anime.stagger(100), // reduced stagger delay
-        duration: 1200,
-        easing: 'spring(1, 80, 10, 0)' // premium kinetic spring easing
+        delay: anime.stagger(80), // faster stagger for responsiveness
+        duration: 800, // snappier duration
+        easing: 'easeOutQuart',
+        begin: () => {
+          cards.forEach(c => {
+            c.style.willChange = 'opacity, transform';
+            c.style.backfaceVisibility = 'hidden';
+            c.style.transformStyle = 'preserve-3d';
+            c.classList.remove('opacity-0');
+          });
+        },
+        complete: () => {
+          cards.forEach(c => {
+            c.style.willChange = 'auto';
+          });
+        }
       });
     }
   }
@@ -201,27 +223,24 @@ function buildPropertyCard(prop) {
 
   const features = prop.beds > 0 
     ? `<div class="flex items-center gap-4 text-[0.6rem] text-primary/60 font-medium tracking-widest uppercase">
-         <span class="flex items-center gap-1.5"><i data-lucide="bed" class="w-3.5 h-3.5"></i> ${prop.beds}</span>
-         <span class="flex items-center gap-1.5"><i data-lucide="bath" class="w-3.5 h-3.5"></i> ${prop.baths}</span>
-         <span class="flex items-center gap-1.5"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> ${prop.area}m²</span>
+         <span class="flex items-center gap-1.5"><i data-lucide="bed" class="w-3.5 h-3.5 text-accent"></i> ${prop.beds}</span>
+         <span class="flex items-center gap-1.5"><i data-lucide="bath" class="w-3.5 h-3.5 text-accent"></i> ${prop.baths}</span>
+         <span class="flex items-center gap-1.5"><i data-lucide="maximize" class="w-3.5 h-3.5 text-accent"></i> ${prop.area}m²</span>
        </div>`
     : `<div class="flex items-center gap-1.5 text-[0.6rem] text-primary/60 font-medium tracking-widest uppercase">
-         <i data-lucide="maximize" class="w-3.5 h-3.5"></i> ${prop.area}m²
+         <i data-lucide="maximize" class="w-3.5 h-3.5 text-accent"></i> ${prop.area}m²
        </div>`;
 
   return `
-  <article class="prop-card flex flex-col bg-white rounded-2xl overflow-hidden border border-primary/5 shadow-premium transition-all duration-500 hover:shadow-luxury hover:-translate-y-2 group">
-    <div class="relative overflow-hidden aspect-[4/3] bg-primary/5">
-      <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" loading="lazy" />
+  <article class="prop-card opacity-0 flex flex-col bg-white rounded-2xl overflow-hidden border border-primary/5 shadow-premium transition-all duration-500 hover:shadow-luxury hover:-translate-y-2 group">
+    <div class="relative overflow-hidden aspect-[4/3] bg-primary/5 rounded-t-2xl isolation-isolate">
+      <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 will-change-transform" />
       <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
-      <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md rounded-full px-3 py-1 text-[0.5rem] font-black text-white uppercase tracking-widest border border-white/20">
-        ${sanitize(prop.type)}
-      </div>
     </div>
     
     <div class="p-8 flex flex-col gap-6 flex-1">
       <div class="flex flex-col gap-2">
-        <h3 class="text-lg font-display font-bold text-primary group-hover:text-accent transition-colors duration-300 line-clamp-1">${safeTitle}</h3>
+        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300 line-clamp-1 hover:line-clamp-none">${safeTitle}</h3>
         <p class="flex items-center gap-1.5 text-[0.65rem] text-primary/50 font-medium tracking-wide">
           <i data-lucide="map-pin" class="w-3 h-3 text-accent"></i> ${safeLoc}
         </p>
