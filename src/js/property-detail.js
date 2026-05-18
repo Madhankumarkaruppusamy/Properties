@@ -140,7 +140,7 @@
                 </div>
 
                 <!-- Secondary Advantages -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-4 ">
                     ${secondaryItems}
                 </div>
             </div>
@@ -186,7 +186,7 @@
         ${videoHTML}
 
         <!-- Testimonials Section -->
-        <div class="pt-2 pb-12">
+        <div class="pt-2 pb-20">
             <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-10">
                 <div class="text-center">
                     <h2 class="font-display text-4xl md:text-[36px] font-bold text-[#001610] mb-4">Voices of the Enclave</h2>

@@ -40,7 +40,7 @@ class MasterAnimator {
     document.querySelectorAll('[data-animate-scroll]').forEach(el => {
       // Don't observe stagger-grids that are currently empty (waiting for dynamic content)
       if (el.dataset.animateScroll === 'stagger-cards' && el.children.length === 0) return;
-      
+
       this.scrollObserver.observe(el);
     });
   }
@@ -101,7 +101,7 @@ class MasterAnimator {
       const cards = element.querySelectorAll('.prop-card, .stat-card, .value-card');
       // Immediate force-set to prevent any FOUC before animation starts
       anime.set(cards, { opacity: 0, translateY: 50, scale: 0.95 });
-      
+
       anime({
         targets: cards,
         opacity: [0, 1],
@@ -133,14 +133,14 @@ class MasterAnimator {
    ============================================= */
 const UI = {
   SCROLL_THRESHOLD: 50,
-  
+
   init() {
     this.initNavbar();
     this.initCounters();
     this.initMobileMenu();
     this.renderInitialContent();
     window.masterAnimator = new MasterAnimator();
-    
+
     // Auto-init Lucide icons
     if (window.lucide) {
       window.lucide.createIcons();
@@ -173,7 +173,7 @@ const UI = {
 
     if (hamburger) hamburger.addEventListener('click', () => toggle(true));
     if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
-    
+
     document.querySelectorAll('#mobile-nav a').forEach(link => {
       link.addEventListener('click', () => toggle(false));
     });
@@ -200,7 +200,7 @@ const UI = {
   renderInitialContent() {
     const listingsGrid = document.getElementById('listings-grid');
     const testimonialsGrid = document.getElementById('testimonials-grid');
-    
+
     if (listingsGrid) renderListings('all');
     if (testimonialsGrid) renderTestimonials();
   }
@@ -221,7 +221,7 @@ function buildPropertyCard(prop) {
   const detailPath = isInnerPage ? `property-detail.html?property=${safeSlug}` : `pages/property-detail.html?property=${safeSlug}`;
   const contactPath = isInnerPage ? `contact.html?property=${safeSlug}` : `pages/contact.html?property=${safeSlug}`;
 
-  const features = prop.beds > 0 
+  const features = prop.beds > 0
     ? `<div class="flex items-center gap-4 text-[0.6rem] text-primary/60 font-medium tracking-widest uppercase">
          <span class="flex items-center gap-1.5"><i data-lucide="bed" class="w-3.5 h-3.5 text-accent"></i> ${prop.beds}</span>
          <span class="flex items-center gap-1.5"><i data-lucide="bath" class="w-3.5 h-3.5 text-accent"></i> ${prop.baths}</span>
@@ -240,7 +240,7 @@ function buildPropertyCard(prop) {
     
     <div class="p-8 flex flex-col gap-6 flex-1">
       <div class="flex flex-col gap-2">
-        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300 line-clamp-1 hover:line-clamp-none">${safeTitle}</h3>
+        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300">${safeTitle}</h3>
         <p class="flex items-center gap-1.5 text-[0.65rem] text-primary/50 font-medium tracking-wide">
           <i data-lucide="map-pin" class="w-3 h-3 text-accent"></i> ${safeLoc}
         </p>
@@ -269,10 +269,10 @@ function renderListings(filter = 'all') {
     : PROPERTIES.filter(p => p.type === filter).slice(0, 6);
 
   grid.innerHTML = filtered.map(buildPropertyCard).join('');
-  
+
   // Re-init lucide for new elements
   if (window.lucide) window.lucide.createIcons();
-  
+
   // Re-run animator observers for new elements
   if (window.masterAnimator) window.masterAnimator.refreshObservers();
 }
@@ -312,7 +312,7 @@ function renderTestimonials() {
       </div>
     </article>
   `).join('');
-  
+
   if (window.lucide) window.lucide.createIcons();
 }
 

@@ -8,7 +8,7 @@ const UI_PROPS = {
         this.renderAll();
         // Recalculate icons after render
         if (window.lucide) window.lucide.createIcons();
-        
+
         // Ensure the grid animation triggers after rendering
         if (window.masterAnimator) {
             // Wait for next frame to ensure DOM layout is stable
@@ -34,7 +34,7 @@ const UI_PROPS = {
             <div class="p-8 flex flex-col gap-6 flex-1">
                 <div class="flex flex-col gap-2">
                     <div class="flex justify-between items-start gap-4">
-                        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300 line-clamp-1 hover:line-clamp-none">${safeTitle}</h3>
+                        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300">${safeTitle}</h3>
                     </div>
                     <p class="flex items-center gap-1.5 text-[0.65rem] text-primary/50 font-medium tracking-wide">
                         <i data-lucide="map-pin" class="w-3 h-3 text-accent"></i> ${safeLoc}
