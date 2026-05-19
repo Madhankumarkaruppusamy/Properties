@@ -11,7 +11,7 @@
 
     <!-- FONTS -->
     <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet" />
     <link href="https://api.fontshare.com/v2/css?f[]=melodrama@700,800,900&display=swap" rel="stylesheet" />
 
@@ -42,8 +42,11 @@
         #main-nav.scrolled .nav-link.active {
             @apply text-primary font-black;
         }
+        #main-nav:not(.scrolled) .nav-link {
+            @apply text-white/80 hover:text-white;
+        }
         #main-nav:not(.scrolled) .nav-link.active {
-            @apply text-primary font-black;
+            @apply text-white font-black;
         }
     </style>
 </head>
@@ -55,17 +58,17 @@
     <header class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-500" id="main-nav">
         <div class="container-premium flex items-center justify-between">
             <a href="../index.html" class="mr-auto relative z-10 opacity-0 -translate-x-10" data-animate="nav-logo">
-                <img src="../assets/logo/advanta-name-logo.svg" alt="Advanta Properties Home"
+                <img src="../assets/logo/advanta_banner_logo.svg" alt="Advanta Properties Home"
                     class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-10" id="nav-menu">
-                <a href="../index.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="../index.html" class="nav-link opacity-0"
                     data-animate="nav-link">Home</a>
-                <a href="properties.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="properties.html" class="nav-link opacity-0"
                     data-animate="nav-link">Properties</a>
-                <a href="about.html" class="nav-link text-primary font-black active opacity-0"
+                <a href="about.html" class="nav-link active opacity-0"
                     data-animate="nav-link">About</a>
-                <a href="contact.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="contact.html" class="nav-link opacity-0"
                     data-animate="nav-link">Contact</a>
             </nav>
             <button id="hamburger"
@@ -92,17 +95,18 @@
     </header>
 
     <!-- PAGE HERO -->
-    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-primary bg-[#FAFAFA] overflow-hidden border-b border-primary/5 transition-all duration-500"
-        id="hero">
+    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-white overflow-hidden border-b border-primary/5 transition-all duration-500"
+        id="hero" style="background: url('../assets/images/heritage_banner.jpg') center/cover no-repeat;">
+        <div class="absolute inset-0 bg-black/30"></div>
         <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
         </div>
         <div class="container-premium relative z-10">
             <nav class="md:hidden mb-4 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-primary/40">Home / Our Story</p>
+                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">Home / Our Story</p>
             </nav>
-            <h1 class="font-display text-5xl md:text-7xl font-bold mb-8 text-primary tracking-tight opacity-0"
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-8 text-white tracking-tight opacity-0"
                 data-animate="hero-title">Our <span class="text-accent">Heritage</span></h1>
-            <p class="text-primary/60 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
+            <p class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
                 data-animate="hero-subtitle">Cultivating architectural brilliance and elite real estate portfolios with
                 absolute discretion since 2014.</p>
         </div>
