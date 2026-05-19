@@ -11,7 +11,7 @@
 
     <!-- FONTS -->
     <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet" />
     <link href="https://api.fontshare.com/v2/css?f[]=melodrama@700,800,900&display=swap" rel="stylesheet" />
 
@@ -39,8 +39,17 @@
         #main-nav.scrolled .nav-link.active {
             @apply text-primary font-black;
         }
+        #main-nav:not(.scrolled) .nav-link {
+            @apply text-white/80 hover:text-white;
+        }
         #main-nav:not(.scrolled) .nav-link.active {
-            @apply text-primary font-black;
+            @apply text-white font-black;
+        }
+        .hamburger-bar {
+            @apply block w-6 h-0.5 bg-white rounded transition-all duration-300;
+        }
+        #main-nav.scrolled .hamburger-bar {
+            @apply bg-primary;
         }
     </style>
 </head>
@@ -55,21 +64,21 @@
                     class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-10" id="nav-menu">
-                <a href="../index.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="../index.html" class="nav-link opacity-0"
                     data-animate="nav-link">Home</a>
-                <a href="properties.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="properties.html" class="nav-link opacity-0"
                     data-animate="nav-link">Properties</a>
-                <a href="about.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="about.html" class="nav-link opacity-0"
                     data-animate="nav-link">About</a>
-                <a href="contact.html" class="nav-link text-primary/70 hover:text-primary opacity-0"
+                <a href="contact.html" class="nav-link opacity-0"
                     data-animate="nav-link">Contact</a>
             </nav>
             <button id="hamburger"
                 class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto group"
                 aria-label="Open navigation menu" aria-expanded="false">
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
             </button>
         </div>
         <!-- Mobile Nav -->
@@ -88,37 +97,38 @@
     </header>
 
     <!-- PAGE HERO (Standardized) -->
-    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-primary bg-[#FAFAFA] overflow-hidden border-b border-primary/5 transition-all duration-500"
-        id="hero">
+    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-white overflow-hidden border-b border-primary/5 transition-all duration-500"
+        id="hero" style="background: url('../assets/images/properties_banner.webp') center/cover no-repeat;">
+        <div class="absolute inset-0 bg-black/45"></div>
         <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
         </div>
         <div class="container-premium relative z-10">
             <!-- Mobile Breadcrumb -->
             <nav class="md:hidden mb-4 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-primary/40">
+                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">
                     <a href="../index.html" class="hover:text-accent">Home</a> /
                     <a href="properties.html" class="hover:text-accent">Portfolio</a> /
-                    <span id="bc-title-mobile" class="text-primary font-black">Property</span>
+                    <span id="bc-title-mobile" class="text-white font-black">Property</span>
                 </p>
             </nav>
             <h1 id="hero-title"
-                class="font-display text-4xl md:text-7xl font-bold mb-6 md:mb-8 text-primary tracking-tight opacity-0"
+                class="font-display text-4xl md:text-7xl font-bold mb-6 md:mb-8 text-white tracking-tight opacity-0"
                 data-animate="hero-title">
                 Advanta <span class="text-accent">Asset</span>
             </h1>
             <p id="hero-subtitle"
-                class="text-primary/60 text-sm md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
+                class="text-white/80 text-sm md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
                 data-animate="hero-subtitle">
                 Comprehensive details for this exclusive architectural masterpiece.
             </p>
             <!-- Desktop Breadcrumb (Subtle) -->
             <nav class="hidden md:block mt-8 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.65rem] font-bold tracking-[0.2em] uppercase text-primary/30">
+                <p class="text-[0.65rem] font-bold tracking-[0.2em] uppercase text-white/60">
                     <a href="../index.html" class="hover:text-accent transition-colors">Home</a> <span
                         class="mx-4">/</span>
                     <a href="properties.html" class="hover:text-accent transition-colors">Portfolio</a> <span
                         class="mx-4">/</span>
-                    <span id="bc-title-desktop" class="text-primary font-black">Asset Details</span>
+                    <span id="bc-title-desktop" class="text-white font-black">Asset Details</span>
                 </p>
             </nav>
         </div>
