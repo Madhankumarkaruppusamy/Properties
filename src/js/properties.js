@@ -58,7 +58,7 @@ const UI_PROPS = {
     },
 
     renderAll() {
-        const grid = document.getElementById('all-listings-grid');
+        const grid = document.getElementById('listings-grid');
         if (!grid || typeof PROPERTIES === 'undefined') return;
 
         // Use ALL properties for this page

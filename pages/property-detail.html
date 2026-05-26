@@ -52,6 +52,48 @@
             @apply bg-primary;
         }
     </style>
+    <!-- Browser-native overrides for Mobile Slider -->
+    <style>
+        @media (max-width: 767px) {
+            .mobile-slider {
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                scroll-behavior: smooth !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: thin !important;
+                scrollbar-color: #C9A96A rgba(0, 0, 0, 0.05) !important;
+                padding-top: 1.25rem !important;
+                padding-bottom: 2.25rem !important;
+                gap: 1.5rem !important;
+                margin-left: -1.5rem !important;
+                margin-right: -1.5rem !important;
+                padding-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                padding-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar {
+                height: 4px !important;
+                display: block !important;
+            }
+            .mobile-slider::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.06) !important;
+                border-radius: 10px !important;
+                margin-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                margin-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar-thumb {
+                background: #C9A96A !important;
+                border-radius: 10px !important;
+            }
+            .mobile-slider > * {
+                scroll-snap-align: center !important;
+                flex-shrink: 0 !important;
+                width: 82vw !important;
+                max-width: 320px !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="bg-white antialiased selection:bg-accent selection:text-primary">
@@ -64,14 +106,10 @@
                     class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-10" id="nav-menu">
-                <a href="../index.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Home</a>
-                <a href="properties.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Properties</a>
-                <a href="about.html" class="nav-link opacity-0"
-                    data-animate="nav-link">About</a>
-                <a href="contact.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Contact</a>
+                <a href="../index.html" class="nav-link opacity-0" data-animate="nav-link">Home</a>
+                <a href="properties.html" class="nav-link opacity-0" data-animate="nav-link">Properties</a>
+                <a href="about.html" class="nav-link opacity-0" data-animate="nav-link">About</a>
+                <a href="contact.html" class="nav-link opacity-0" data-animate="nav-link">Contact</a>
             </nav>
             <button id="hamburger"
                 class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto group"
@@ -96,43 +134,52 @@
         </div>
     </header>
 
-    <!-- PAGE HERO (Standardized) -->
-    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-white overflow-hidden border-b border-primary/5 transition-all duration-500"
-        id="hero" style="background: url('../assets/images/properties_banner.webp') center/cover no-repeat;">
-        <div class="absolute inset-0 bg-black/45"></div>
-        <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
+    <!-- PAGE HERO -->
+    <section class="relative min-h-screen flex flex-col" id="hero">
+        <!-- Background (with parallax effect) -->
+        <div class="absolute inset-0 z-0" aria-hidden="true">
+            <div class="sticky top-0 w-full h-screen overflow-hidden">
+                <img src="../assets/images/properties_banner.webp" class="absolute inset-0 w-full h-full object-cover"
+                    alt="" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/25 to-black/60"></div>
+            </div>
         </div>
-        <div class="container-premium relative z-10">
-            <!-- Mobile Breadcrumb -->
-            <nav class="md:hidden mb-4 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">
-                    <a href="../index.html" class="hover:text-accent">Home</a> /
-                    <a href="properties.html" class="hover:text-accent">Portfolio</a> /
-                    <span id="bc-title-mobile" class="text-white font-black">Property</span>
+        <!-- Content -->
+        <div
+            class="relative z-10 flex items-center justify-center container-premium w-full pt-36 pb-24 min-h-screen text-center">
+            <div class="flex flex-col gap-6 max-w-4xl w-full text-center mx-auto">
+                <!-- Mobile Breadcrumb -->
+                <nav class="md:hidden mb-2 opacity-0" data-animate="hero-subtitle">
+                    <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">
+                        <a href="../index.html" class="hover:text-accent">Home</a> /
+                        <a href="properties.html" class="hover:text-accent">Portfolio</a> /
+                        <span id="bc-title-mobile" class="text-white font-black">Property</span>
+                    </p>
+                </nav>
+                <h1 id="hero-title"
+                    class="font-display text-5xl md:text-7xl font-bold text-white tracking-tight opacity-0"
+                    data-animate="hero-title"
+                    style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow:0 10px 30px rgba(0,0,0,0.3)">
+                    Advanta <span class="text-accent">Asset</span>
+                </h1>
+                <p id="hero-subtitle"
+                    class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
+                    data-animate="hero-subtitle">
+                    Comprehensive details for this exclusive architectural masterpiece.
                 </p>
-            </nav>
-            <h1 id="hero-title"
-                class="font-display text-4xl md:text-7xl font-bold mb-6 md:mb-8 text-white tracking-tight opacity-0"
-                data-animate="hero-title">
-                Advanta <span class="text-accent">Asset</span>
-            </h1>
-            <p id="hero-subtitle"
-                class="text-white/80 text-sm md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
-                data-animate="hero-subtitle">
-                Comprehensive details for this exclusive architectural masterpiece.
-            </p>
-            <!-- Desktop Breadcrumb (Subtle) -->
-            <nav class="hidden md:block mt-8 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.65rem] font-bold tracking-[0.2em] uppercase text-white/60">
-                    <a href="../index.html" class="hover:text-accent transition-colors">Home</a> <span
-                        class="mx-4">/</span>
-                    <a href="properties.html" class="hover:text-accent transition-colors">Portfolio</a> <span
-                        class="mx-4">/</span>
-                    <span id="bc-title-desktop" class="text-white font-black">Asset Details</span>
-                </p>
-            </nav>
+                <!-- Desktop Breadcrumb (Subtle) -->
+                <nav class="hidden md:block mt-4 opacity-0" data-animate="hero-subtitle">
+                    <p class="text-[0.65rem] font-bold tracking-[0.2em] uppercase text-white/60">
+                        <a href="../index.html" class="hover:text-accent transition-colors">Home</a> <span
+                            class="mx-4">/</span>
+                        <a href="properties.html" class="hover:text-accent transition-colors">Portfolio</a> <span
+                            class="mx-4">/</span>
+                        <span id="bc-title-desktop" class="text-white font-black">Asset Details</span>
+                    </p>
+                </nav>
+            </div>
         </div>
-    </div>
+    </section>
 
     <!-- DETAIL SECTION -->
     <section class="">
@@ -157,12 +204,12 @@
     <!-- FOOTER -->
     <div id="footer-root" data-base="../"></div>
 
-    <script src="../src/data/properties.js"></script>
-    <script src="../src/js/utils.js"></script>
-    <script src="../src/js/cta.js"></script>
-    <script src="../src/js/footer.js"></script>
-    <script src="../src/js/main.js"></script>
-    <script src="../src/js/property-detail.js"></script>
+    <script src="../src/data/properties.js?v=2.1"></script>
+    <script src="../src/js/utils.js?v=2.1"></script>
+    <script src="../src/js/cta.js?v=2.1"></script>
+    <script src="../src/js/footer.js?v=2.1"></script>
+    <script src="../src/js/main.js?v=2.1"></script>
+    <script src="../src/js/property-detail.js?v=2.1"></script>
 </body>
 
 </html>

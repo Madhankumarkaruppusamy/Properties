@@ -50,7 +50,52 @@
             @apply text-white font-black;
         }
         .hamburger-bar {
-            @apply block w-6 h-0.5 bg-primary rounded transition-all duration-300;
+            @apply block w-6 h-0.5 bg-white rounded transition-all duration-300;
+        }
+        #main-nav.scrolled .hamburger-bar {
+            @apply bg-primary;
+        }
+    </style>
+    <!-- Browser-native overrides for Mobile Slider -->
+    <style>
+        @media (max-width: 767px) {
+            .mobile-slider {
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                scroll-behavior: smooth !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: thin !important;
+                scrollbar-color: #C9A96A rgba(0, 0, 0, 0.05) !important;
+                padding-top: 1.25rem !important;
+                padding-bottom: 2.25rem !important;
+                gap: 1.5rem !important;
+                margin-left: -1.5rem !important;
+                margin-right: -1.5rem !important;
+                padding-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                padding-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar {
+                height: 4px !important;
+                display: block !important;
+            }
+            .mobile-slider::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.06) !important;
+                border-radius: 10px !important;
+                margin-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                margin-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar-thumb {
+                background: #C9A96A !important;
+                border-radius: 10px !important;
+            }
+            .mobile-slider > * {
+                scroll-snap-align: center !important;
+                flex-shrink: 0 !important;
+                width: 82vw !important;
+                max-width: 320px !important;
+            }
         }
     </style>
 </head>
@@ -66,21 +111,17 @@
                     class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-10" id="nav-menu">
-                <a href="../index.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Home</a>
-                <a href="properties.html" class="nav-link active opacity-0"
-                    data-animate="nav-link">Properties</a>
-                <a href="about.html" class="nav-link opacity-0"
-                    data-animate="nav-link">About</a>
-                <a href="contact.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Contact</a>
+                <a href="../index.html" class="nav-link opacity-0" data-animate="nav-link">Home</a>
+                <a href="properties.html" class="nav-link active opacity-0" data-animate="nav-link">Properties</a>
+                <a href="about.html" class="nav-link opacity-0" data-animate="nav-link">About</a>
+                <a href="contact.html" class="nav-link opacity-0" data-animate="nav-link">Contact</a>
             </nav>
             <button id="hamburger"
                 class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto group"
                 aria-label="Open navigation menu" aria-expanded="false">
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
             </button>
         </div>
         <!-- Mobile Nav -->
@@ -99,25 +140,34 @@
     </header>
 
     <!-- PAGE HERO -->
-    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-white overflow-hidden border-b border-primary/5 transition-all duration-500"
-        id="hero" style="background: url('../assets/images/portfolio_banner.webp') center/cover no-repeat;">
-        <div class="absolute inset-0 bg-black/30"></div>
-        <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
+    <section class="relative min-h-screen flex flex-col" id="hero">
+        <!-- Background (with parallax effect) -->
+        <div class="absolute inset-0 z-0" aria-hidden="true">
+            <div class="sticky top-0 w-full h-screen overflow-hidden">
+                <img src="../assets/images/portfolio_banner.webp" class="absolute inset-0 w-full h-full object-cover"
+                    alt="" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/25 to-black/60"></div>
+            </div>
         </div>
-        <div class="container-premium relative z-10">
-            <nav class="md:hidden mb-4 opacity-0 translate-y-5" data-animate="hero-subtitle">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">Home / Portfolio</p>
-            </nav>
-            <h1 class="font-display text-4xl md:text-7xl font-bold mb-6 md:mb-8 text-white tracking-tight opacity-0 translate-y-10"
-                data-animate="hero-title">
-                Exclusive <span class="text-accent">Portfolio</span>
-            </h1>
-            <p class="text-white/80 text-lg font-medium tracking-wide max-w-2xl mx-auto opacity-0 translate-y-5"
-                data-animate="hero-subtitle">
-                Curated architectural landmarks. Uncompromising standards of luxury and legal security.
-            </p>
+        <!-- Content -->
+        <div
+            class="relative z-10 flex items-center justify-center container-premium w-full pt-36 pb-24 min-h-screen text-center">
+            <div class="flex flex-col gap-6 max-w-4xl w-full text-center mx-auto">
+                <nav class="md:hidden mt-6 opacity-0" data-animate="hero-subtitle">
+                    <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60"></p>
+                </nav>
+                <h1 class="font-display text-5xl md:text-7xl font-bold text-white tracking-tight opacity-0"
+                    data-animate="hero-title"
+                    style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow:0 10px 30px rgba(0,0,0,0.3)">
+                    Exclusive <span class="text-accent">Portfolio</span>
+                </h1>
+                <p class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
+                    data-animate="hero-subtitle">
+                    Curated architectural landmarks. Uncompromising standards of luxury and legal security.
+                </p>
+            </div>
         </div>
-    </div>
+    </section>
 
 
 
@@ -127,7 +177,7 @@
             <div class="text-center mb-16">
                 <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-4">Featured Properties</h2>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="listings-grid"
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mobile-slider" id="listings-grid"
                 data-animate-scroll="stagger-cards">
 
             </div>
@@ -141,12 +191,12 @@
     <div id="footer-root" data-base="../"></div>
 
     <!-- Scripts: data → utilities → nav → page logic -->
-    <script src="../src/data/properties.js"></script>
-    <script src="../src/js/utils.js"></script>
-    <script src="../src/js/cta.js"></script>
-    <script src="../src/js/footer.js"></script>
-    <script src="../src/js/main.js"></script>
-    <script src="../src/js/properties.js"></script>
+    <script src="../src/data/properties.js?v=2.1"></script>
+    <script src="../src/js/utils.js?v=2.1"></script>
+    <script src="../src/js/cta.js?v=2.1"></script>
+    <script src="../src/js/footer.js?v=2.1"></script>
+    <script src="../src/js/main.js?v=2.1"></script>
+    <script src="../src/js/properties.js?v=2.1"></script>
 </body>
 
 </html>

@@ -45,6 +45,12 @@
         #main-nav:not(.scrolled) .nav-link.active {
             @apply text-white font-black;
         }
+        .hamburger-bar {
+            @apply block w-6 h-0.5 bg-white rounded transition-all duration-300;
+        }
+        #main-nav.scrolled .hamburger-bar {
+            @apply bg-primary;
+        }
     </style>
 </head>
 
@@ -70,9 +76,9 @@
             <button id="hamburger"
                 class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto group"
                 aria-label="Open navigation menu" aria-expanded="false">
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
             </button>
         </div>
         <!-- Mobile Nav -->
@@ -91,22 +97,29 @@
     </header>
 
     <!-- PAGE HERO -->
-    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-white overflow-hidden border-b border-primary/5 transition-all duration-500"
-        id="hero" style="background: url('../assets/images/contact_banner.webp') center/cover no-repeat;">
-        <div class="absolute inset-0 bg-black/20"></div>
-        <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
+    <section class="relative min-h-screen flex flex-col" id="hero">
+        <!-- Background (with parallax effect) -->
+        <div class="absolute inset-0 z-0" aria-hidden="true">
+            <div class="sticky top-0 w-full h-screen overflow-hidden">
+                <img src="../assets/images/contact_banner.webp" class="absolute inset-0 w-full h-full object-cover" alt="" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/25 to-black/60"></div>
+            </div>
         </div>
-        <div class="container-premium relative z-10">
-            <nav class="md:hidden mb-4 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">Home / Advisory</p>
-            </nav>
-            <h1 class="font-display text-5xl md:text-7xl font-bold mb-8 text-white tracking-tight opacity-0"
-                data-animate="hero-title">Contact <span class="text-accent">Advisory</span></h1>
-            <p class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
-                data-animate="hero-subtitle">Bespoke acquisition assistance for the world's most significant
-                architectural assets.</p>
+        <!-- Content -->
+        <div class="relative z-10 flex items-center justify-center container-premium w-full pt-36 pb-24 min-h-screen text-center">
+            <div class="flex flex-col gap-6 max-w-4xl w-full text-center mx-auto">
+                <h1 class="font-display text-5xl md:text-7xl font-bold text-white tracking-tight opacity-0"
+                    data-animate="hero-title"
+                    style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow:0 10px 30px rgba(0,0,0,0.3)">
+                    Contact <span class="text-accent">Advisory</span>
+                </h1>
+                <p class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
+                    data-animate="hero-subtitle">
+                    Bespoke acquisition assistance for the world's most significant architectural assets.
+                </p>
+            </div>
         </div>
-    </div>
+    </section>
 
     <!-- CONTACT SECTION -->
     <section class="py-28 bg-white text-primary transition-all duration-500" id="contact">
@@ -139,7 +152,7 @@
                             </div>
                             <div>
                                 <p class="font-display font-bold text-primary text-xl mb-2">Direct Line</p>
-                                <p class="text-primary/50 font-medium tracking-wide">+91 987 654 3210</p>
+                                <p class="text-primary/50 font-medium tracking-wide">+91 98765 43210</p>
                             </div>
                         </div>
                         <div class="flex flex-col items-center group">

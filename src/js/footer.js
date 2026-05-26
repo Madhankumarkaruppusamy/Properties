@@ -61,18 +61,18 @@
       <!-- Social Media -->
       <div>
         <h4 class="text-accent text-[0.6rem] font-black mb-6 uppercase tracking-[0.3em]">Social Media</h4>
-        <div class="flex gap-4 items-center">
-          <a href="#" aria-label="Instagram" class="hover:opacity-80 hover:-translate-y-1 transition-all duration-300">
-            <img src="${b}assets/icons/social-instagram.svg" alt="Instagram" class="w-10 h-10" loading="lazy" />
+        <div class="flex gap-3 lg:gap-3">
+          <a href="https://www.linkedin.com/company/110529373/admin/dashboard/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+            <img src="${b}assets/icons/social-linkedin.svg" alt="LinkedIn" class="w-full h-full" loading="lazy" />
           </a>
-          <a href="#" aria-label="Facebook" class="hover:opacity-80 hover:-translate-y-1 transition-all duration-300">
-            <img src="${b}assets/icons/social-facebook.svg" alt="Facebook" class="w-10 h-10" loading="lazy" />
+          <a href="https://www.youtube.com/@AdvantaVentures" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+            <img src="${b}assets/icons/social-youtube.svg" alt="Youtube" class="w-full h-full" loading="lazy" />
           </a>
-          <a href="#" aria-label="LinkedIn" class="hover:opacity-80 hover:-translate-y-1 transition-all duration-300">
-            <img src="${b}assets/icons/social-linkedin.svg" alt="LinkedIn" class="w-10 h-10" loading="lazy" />
+          <a href="https://www.instagram.com/advanta_properties/" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+            <img src="${b}assets/icons/social-instagram.svg" alt="Instagram" class="w-full h-full" loading="lazy" />
           </a>
-          <a href="#" aria-label="YouTube" class="hover:opacity-80 hover:-translate-y-1 transition-all duration-300">
-            <img src="${b}assets/icons/social-youtube.svg" alt="YouTube" class="w-10 h-10" loading="lazy" />
+          <a href="https://www.facebook.com/advantaproperty" target="_blank" class="w-10 h-10 flex items-center justify-center lg:transition-transform lg:hover:-translate-y-1">
+            <img src="${b}assets/icons/social-facebook.svg" alt="Facebook" class="w-full h-full" loading="lazy" />
           </a>
         </div>
       </div>

@@ -48,6 +48,135 @@
         #main-nav:not(.scrolled) .nav-link.active {
             @apply text-white font-black;
         }
+        .hamburger-bar {
+            @apply block w-6 h-0.5 bg-white rounded transition-all duration-300;
+        }
+        #main-nav.scrolled .hamburger-bar {
+            @apply bg-primary;
+        }
+
+        /* TIMELINE SYSTEM */
+        .timeline-container {
+            @apply relative w-full max-w-5xl mx-auto py-16 px-4 md:px-0 overflow-hidden;
+        }
+        .timeline-track {
+            @apply absolute top-0 bottom-0 w-[2px] bg-primary/10 rounded;
+            left: 20px;
+        }
+        @screen md {
+            .timeline-track {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        .timeline-fill {
+            @apply absolute top-0 w-full bg-accent origin-top scale-y-0 transition-transform ease-out duration-100;
+            height: 100%;
+        }
+        .timeline-item {
+            @apply relative flex flex-col md:flex-row md:justify-between items-start md:items-center w-full mb-24 last:mb-0;
+        }
+        @screen md {
+            .timeline-item:nth-child(odd) {
+                @apply flex-row-reverse;
+            }
+        }
+        .timeline-marker {
+            @apply absolute z-20 w-4 h-4 rounded-full bg-white border-2 border-primary/20 transition-all duration-700 ease-out;
+            left: 20px;
+            transform: translate(-50%, 0);
+            top: 14px;
+        }
+        .timeline-item.is-active .timeline-marker {
+            @apply bg-accent border-accent shadow-[0_0_15px_rgba(201,169,106,0.8)] ring-4 ring-accent/20;
+            transform: translate(-50%, 0) scale(1.5);
+        }
+        @screen md {
+            .timeline-marker {
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+            .timeline-item.is-active .timeline-marker {
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+        .timeline-year-container {
+            @apply mb-4 md:mb-0 text-xl font-bold tracking-wider text-primary/30 transition-all duration-700 ease-out font-display;
+            padding-left: 50px;
+        }
+        .timeline-item.is-active .timeline-year-container {
+            @apply text-accent font-black scale-110;
+        }
+        @screen md {
+            .timeline-year-container {
+                @apply w-[45%] text-left font-display text-4xl mb-0;
+                padding-left: 0;
+            }
+            .timeline-item:nth-child(even) .timeline-year-container {
+                @apply text-right;
+            }
+        }
+        .timeline-card {
+            @apply w-full bg-white border border-primary/5 rounded-2xl p-8 shadow-premium transition-all duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] opacity-0;
+            margin-left: 50px;
+            transform: translateY(30px);
+        }
+        @screen md {
+            .timeline-card {
+                @apply w-[45%] mx-0;
+                transform: translateX(50px);
+            }
+            .timeline-item:nth-child(odd) .timeline-card {
+                transform: translateX(-50px);
+            }
+        }
+        .timeline-item.is-active .timeline-card {
+            @apply opacity-100;
+            transform: translate(0) !important;
+        }
+    </style>
+    <!-- Browser-native overrides for Mobile Slider -->
+    <style>
+        @media (max-width: 767px) {
+            .mobile-slider {
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                scroll-behavior: smooth !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: thin !important;
+                scrollbar-color: #C9A96A rgba(0, 0, 0, 0.05) !important;
+                padding-top: 1.25rem !important;
+                padding-bottom: 2.25rem !important;
+                gap: 1.5rem !important;
+                margin-left: -1.5rem !important;
+                margin-right: -1.5rem !important;
+                padding-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                padding-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar {
+                height: 4px !important;
+                display: block !important;
+            }
+            .mobile-slider::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.06) !important;
+                border-radius: 10px !important;
+                margin-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                margin-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar-thumb {
+                background: #C9A96A !important;
+                border-radius: 10px !important;
+            }
+            .mobile-slider > * {
+                scroll-snap-align: center !important;
+                flex-shrink: 0 !important;
+                width: 82vw !important;
+                max-width: 320px !important;
+            }
+        }
     </style>
 </head>
 
@@ -62,21 +191,17 @@
                     class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-10" id="nav-menu">
-                <a href="../index.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Home</a>
-                <a href="properties.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Properties</a>
-                <a href="about.html" class="nav-link active opacity-0"
-                    data-animate="nav-link">About</a>
-                <a href="contact.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Contact</a>
+                <a href="../index.html" class="nav-link opacity-0" data-animate="nav-link">Home</a>
+                <a href="properties.html" class="nav-link opacity-0" data-animate="nav-link">Properties</a>
+                <a href="about.html" class="nav-link active opacity-0" data-animate="nav-link">About</a>
+                <a href="contact.html" class="nav-link opacity-0" data-animate="nav-link">Contact</a>
             </nav>
             <button id="hamburger"
                 class="md:hidden flex flex-col gap-1.5 cursor-pointer p-1 border-0 bg-transparent ml-auto group"
                 aria-label="Open navigation menu" aria-expanded="false">
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
-                <span class="hamburger-bar block w-6 h-0.5 bg-primary rounded transition-all duration-300"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
             </button>
         </div>
         <!-- Mobile Nav -->
@@ -95,68 +220,158 @@
     </header>
 
     <!-- PAGE HERO -->
-    <div class="relative pt-28 pb-12 md:pt-64 md:pb-44 text-center text-white overflow-hidden border-b border-primary/5 transition-all duration-500"
-        id="hero" style="background: url('../assets/images/heritage_banner.jpg') center/cover no-repeat;">
-        <div class="absolute inset-0 bg-black/30"></div>
-        <div class="absolute inset-0 bg-accent/5 blur-[120px] rounded-full pointer-events-none w-1/2 left-1/4 -top-1/2">
+    <section class="relative min-h-screen flex flex-col" id="hero">
+        <!-- Background (with parallax effect) -->
+        <div class="absolute inset-0 z-0" aria-hidden="true">
+            <div class="sticky top-0 w-full h-screen overflow-hidden">
+                <img src="../assets/images/heritage_banner.jpg" class="absolute inset-0 w-full h-full object-cover"
+                    alt="" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/25 to-black/60"></div>
+            </div>
         </div>
-        <div class="container-premium relative z-10">
-            <nav class="md:hidden mb-4 opacity-0" data-animate="hero-subtitle">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-white/60">Home / Our Story</p>
-            </nav>
-            <h1 class="font-display text-5xl md:text-7xl font-bold mb-8 text-white tracking-tight opacity-0"
-                data-animate="hero-title">Our <span class="text-accent">Heritage</span></h1>
-            <p class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
-                data-animate="hero-subtitle">Cultivating architectural brilliance and elite real estate portfolios with
-                absolute discretion since 2014.</p>
+        <!-- Content -->
+        <div
+            class="relative z-10 flex items-center justify-center container-premium w-full pt-36 pb-24 min-h-screen text-center">
+            <div class="flex flex-col gap-6 max-w-4xl w-full text-center mx-auto">
+                <h1 class="font-display text-5xl md:text-7xl font-bold text-white tracking-tight opacity-0"
+                    data-animate="hero-title"
+                    style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow:0 10px 30px rgba(0,0,0,0.3)">
+                    Our <span class="text-accent">Heritage</span>
+                </h1>
+                <p class="text-white/80 text-lg md:text-xl font-medium tracking-wide max-w-3xl mx-auto leading-relaxed opacity-0"
+                    data-animate="hero-subtitle">
+                    Cultivating architectural brilliance and elite real estate portfolios with absolute discretion since
+                    2014.
+                </p>
+            </div>
         </div>
-    </div>
+    </section>
 
     <!-- STORY & TIMELINE -->
-    <section class="py-28 bg-white text-primary relative border-b border-primary/5 transition-all duration-500"
+    <section
+        class="py-28 bg-white text-primary relative border-b border-primary/5 transition-all duration-500 overflow-hidden"
         id="story">
-        <div class="container-premium grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
-            <div data-animate-scroll="fade-up">
-                <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-accent mb-6">The Advanta Legacy</p>
-                <h2 class="font-display text-4xl md:text-5xl font-bold mb-10 leading-tight">Built on Discretion, Trust &
-                    Excellence</h2>
-                <div class="space-y-8 text-primary/60 font-medium text-lg leading-relaxed">
-                    <p>Since our inception, Advanta Properties has redefined the luxury real estate landscape. We
-                        operate at the intersection of architectural brilliance and elite investment strategy,
-                        delivering uncompromised value to our global stakeholders.</p>
-                    <p>Our private advisory panel ensures every acquisition is handled with absolute confidentiality,
-                        utilizing deep domain data to secure the finest unlisted opportunities.</p>
-                </div>
+        <div class="container-premium text-center mb-24" data-animate-scroll="fade-up">
+            <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-accent mb-6">The Advanta Legacy</p>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-10 leading-tight max-w-4xl mx-auto">Built on
+                Discretion, Trust & Excellence</h2>
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-12 text-primary/60 font-medium text-lg leading-relaxed text-left max-w-4xl mx-auto">
+                <p>Since our inception, Advanta Properties has redefined the luxury real estate landscape. We operate at
+                    the intersection of architectural brilliance and elite investment strategy, delivering uncompromised
+                    value to our global stakeholders.</p>
+                <p>Our private advisory panel ensures every acquisition is handled with absolute confidentiality,
+                    utilizing deep domain data to secure the finest unlisted opportunities.</p>
+            </div>
+        </div>
+
+        <!-- Center interactive timeline -->
+        <div class="timeline-container relative">
+            <div class="timeline-track">
+                <div class="timeline-fill"></div>
             </div>
 
-            <!-- Timeline Journey -->
-            <div class="relative border-l border-primary/10 pl-10 md:pl-12 space-y-16"
-                data-animate-scroll="stagger-cards">
-                <div class="relative">
-                    <span
-                        class="absolute -left-[51px] md:-left-[53px] top-1.5 w-3 h-3 rounded-full bg-accent ring-8 ring-white shadow-luxury"></span>
-                    <h3 class="text-2xl font-bold text-primary mb-2 font-display">2014</h3>
-                    <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black mb-4">Foundation</p>
+            <!-- Milestone 1: 2014 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-year-container">2014</div>
+                <div class="timeline-card group hover:shadow-luxury hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-accent/10 border border-accent/20 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-primary transition-all duration-500">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black">Foundation</p>
+                            <h4 class="font-display font-bold text-primary text-xl leading-tight">Genesis</h4>
+                        </div>
+                    </div>
                     <p class="text-primary/60 font-medium leading-relaxed text-sm">Advanta founded as a specialized
                         architectural consultancy and boutique land advisory in Coimbatore.</p>
                 </div>
-                <div class="relative">
-                    <span
-                        class="absolute -left-[51px] md:-left-[53px] top-1.5 w-3 h-3 rounded-full bg-accent ring-8 ring-white shadow-luxury"></span>
-                    <h3 class="text-2xl font-bold text-primary mb-2 font-display">2019</h3>
-                    <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black mb-4">Market Leadership
-                    </p>
+            </div>
+
+            <!-- Milestone 2: 2017 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-year-container">2017</div>
+                <div class="timeline-card group hover:shadow-luxury hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-accent/10 border border-accent/20 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-primary transition-all duration-500">
+                            <i data-lucide="shield" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black">Pioneered Model
+                            </p>
+                            <h4 class="font-display font-bold text-primary text-xl leading-tight">Gated Integrity</h4>
+                        </div>
+                    </div>
                     <p class="text-primary/60 font-medium leading-relaxed text-sm">Pioneered the 'Gated Integrity'
                         model, securing exclusive rights to premium residential corridors.</p>
                 </div>
-                <div class="relative">
-                    <span
-                        class="absolute -left-[51px] md:-left-[53px] top-1.5 w-3 h-3 rounded-full bg-accent ring-8 ring-white shadow-luxury"></span>
-                    <h3 class="text-2xl font-bold text-primary mb-2 font-display">2026</h3>
-                    <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black mb-4">Digital
-                        Transformation</p>
+            </div>
+
+            <!-- Milestone 3: 2020 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-year-container">2020</div>
+                <div class="timeline-card group hover:shadow-luxury hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-accent/10 border border-accent/20 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-primary transition-all duration-500">
+                            <i data-lucide="building" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black">Expansion</p>
+                            <h4 class="font-display font-bold text-primary text-xl leading-tight">Commercial Ventures
+                            </h4>
+                        </div>
+                    </div>
+                    <p class="text-primary/60 font-medium leading-relaxed text-sm">Expanded into high-value commercial
+                        portfolios, establishing trust with institutional and private equity investors.</p>
+                </div>
+            </div>
+
+            <!-- Milestone 4: 2023 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-year-container">2023</div>
+                <div class="timeline-card group hover:shadow-luxury hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-accent/10 border border-accent/20 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-primary transition-all duration-500">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black">Discretion</p>
+                            <h4 class="font-display font-bold text-primary text-xl leading-tight">Elite Private Board
+                            </h4>
+                        </div>
+                    </div>
+                    <p class="text-primary/60 font-medium leading-relaxed text-sm">Formed the Elite Private Advisory
+                        Board, providing uncompromised off-market wealth management to global HNWIs.</p>
+                </div>
+            </div>
+
+            <!-- Milestone 5: 2026 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-year-container">2026</div>
+                <div class="timeline-card group hover:shadow-luxury hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-accent/10 border border-accent/20 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-primary transition-all duration-500">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-accent text-[0.6rem] tracking-[0.2em] uppercase font-black">Transformation
+                            </p>
+                            <h4 class="font-display font-bold text-primary text-xl leading-tight">Predictive Yields</h4>
+                        </div>
+                    </div>
                     <p class="text-primary/60 font-medium leading-relaxed text-sm">Launched the Master Portfolio engine,
-                        integrating predictive analytics for high-yield property investment.</p>
+                        integrating predictive AI and machine learning for unmatched property yields.</p>
                 </div>
             </div>
         </div>
@@ -169,9 +384,9 @@
                 <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-accent mb-4">Our Standards</p>
                 <h2 class="font-display text-4xl md:text-5xl font-bold text-primary">The Advanta Philosophy</h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" data-animate-scroll="stagger-cards">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mobile-slider" data-animate-scroll="stagger-cards">
                 <div
-                    class="bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
+                    class="value-card opacity-0 bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
                     <div
                         class="w-16 h-16 mx-auto bg-accent/10 border border-accent/20 rounded-full grid place-items-center mb-8 group-hover:bg-accent group-hover:text-primary transition-colors duration-500">
                         <i data-lucide="shield" class="w-6 h-6 text-accent group-hover:text-primary"></i>
@@ -181,7 +396,7 @@
                         counsel in every multi-million dollar transaction.</p>
                 </div>
                 <div
-                    class="bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
+                    class="value-card opacity-0 bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
                     <div
                         class="w-16 h-16 mx-auto bg-accent/10 border border-accent/20 rounded-full grid place-items-center mb-8 group-hover:bg-accent group-hover:text-primary transition-colors duration-500">
                         <i data-lucide="award" class="w-6 h-6 text-accent group-hover:text-primary"></i>
@@ -191,7 +406,7 @@
                         properties and architectural provenance.</p>
                 </div>
                 <div
-                    class="bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
+                    class="value-card opacity-0 bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
                     <div
                         class="w-16 h-16 mx-auto bg-accent/10 border border-accent/20 rounded-full grid place-items-center mb-8 group-hover:bg-accent group-hover:text-primary transition-colors duration-500">
                         <i data-lucide="diamond" class="w-6 h-6 text-accent group-hover:text-primary"></i>
@@ -201,7 +416,7 @@
                         reserved only for our private clientele.</p>
                 </div>
                 <div
-                    class="bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
+                    class="value-card opacity-0 bg-white border border-primary/5 rounded-2xl p-10 text-center shadow-premium hover:shadow-luxury transition-all duration-500 group">
                     <div
                         class="w-16 h-16 mx-auto bg-accent/10 border border-accent/20 rounded-full grid place-items-center mb-8 group-hover:bg-accent group-hover:text-primary transition-colors duration-500">
                         <i data-lucide="crown" class="w-6 h-6 text-accent group-hover:text-primary"></i>
@@ -221,7 +436,7 @@
                 <p class="text-[0.6rem] font-bold tracking-[0.3em] uppercase text-accent mb-4">The Advisors</p>
                 <h2 class="font-display text-4xl md:text-5xl font-bold text-primary">Mastery in Every Discipline</h2>
             </div>
-            <div id="agents-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+            <div id="agents-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mobile-slider"
                 data-animate-scroll="stagger-cards">
                 <!-- Injected via scripts -->
             </div>
@@ -234,30 +449,30 @@
     <!-- FOOTER -->
     <div id="footer-root" data-base="../"></div>
 
-    <script src="../src/js/utils.js"></script>
-    <script src="../src/js/cta.js"></script>
-    <script src="../src/js/footer.js"></script>
-    <script src="../src/js/main.js"></script>
+    <script src="../src/js/utils.js?v=2.1"></script>
+    <script src="../src/js/cta.js?v=2.1"></script>
+    <script src="../src/js/footer.js?v=2.1"></script>
+    <script src="../src/js/main.js?v=2.1"></script>
     <script>
         const agentsGrid = document.getElementById('agents-grid');
         const AGENTS = [
-            { initials: 'MV', name: 'Marcus Vane', role: 'Founding Partner', phone: '+254 700 000 000' },
-            { initials: 'ER', name: 'Elena Rossi', role: 'Director of Acquisitions', phone: '+254 711 000 000' },
-            { initials: 'JC', name: 'Julian Chen', role: 'Portfolio Manager', phone: '+254 722 000 000' },
-            { initials: 'SM', name: 'Sarah Miller', role: 'Concierge Lead', phone: '+254 733 000 000' }
+            { initials: 'MV', name: 'Marcus Vane', role: 'Founding Partner', phone: '+91 98765 98765' },
+            { initials: 'ER', name: 'Elena Rossi', role: 'Director of Acquisitions', phone: '+91 98765 98765' },
+            { initials: 'JC', name: 'Julian Chen', role: 'Portfolio Manager', phone: '+91 98765 98765' },
+            { initials: 'SM', name: 'Sarah Miller', role: 'Concierge Lead', phone: '+91 98765 98765' }
         ];
 
         if (agentsGrid) {
             agentsGrid.innerHTML = AGENTS.map(a => `
-                <div class="group bg-white border border-primary/5 rounded-2xl overflow-hidden shadow-premium hover:shadow-luxury transition-all duration-500">
+                <div class="team-card opacity-0 group bg-white border border-primary/5 rounded-2xl overflow-hidden shadow-premium hover:shadow-luxury transition-all duration-500">
                     <div class="w-full bg-primary/5 aspect-square grid place-items-center text-5xl font-display font-black text-accent/30 group-hover:text-accent transition-colors duration-500 border-b border-primary/5">
                         ${a.initials}
                     </div>
                     <div class="p-8 text-center">
                         <p class="font-display font-bold text-primary text-xl mb-1">${a.name}</p>
                         <p class="text-[0.6rem] text-accent tracking-[0.2em] uppercase font-black mb-6">${a.role}</p>
-                        <a href="tel:${a.phone}" class="btn-secondary w-full justify-center !py-3 !text-[0.6rem] shadow-none">
-                            <i data-lucide="phone" class="w-3.5 h-3.5 mr-2"></i> ${a.phone}
+                        <a href="tel:${a.phone}" class="flex items-center justify-center gap-2 text-[0.7rem] font-bold tracking-[0.15em] text-primary/70 hover:text-accent transition-colors duration-300">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i> ${a.phone}
                         </a>
                     </div>
                 </div>`).join('');

@@ -75,7 +75,7 @@ const TESTIMONIALS = [
         color: "#ffe088"
     },
     {
-        name: "Priya R.",
+        name: "Priya Raman",
         role: "PROPERTY OWNER",
         text: "Documentation was smooth and transparent. Being a first-time buyer, I was worried about the legalities, but they handled everything.",
         initials: "PR",

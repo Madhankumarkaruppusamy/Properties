@@ -63,7 +63,7 @@
     let locationHTML = '';
     if (prop.locationAdvantage) {
         const { mapHub, hubLocation, primary, secondary } = prop.locationAdvantage;
-        
+
         const primaryItems = (primary || []).map(item => `
             <div class="bg-light-premium p-6 rounded-xl border border-primary/5 flex items-center justify-between group transition-all duration-300 hover:shadow-soft">
                 <div class="flex items-center gap-4">
@@ -186,7 +186,7 @@
         ${videoHTML}
 
         <!-- Testimonials Section -->
-        <div class="pt-2 pb-20">
+        <div class="pt-10 pb-24 overflow-hidden">
             <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-10">
                 <div class="text-center">
                     <h2 class="font-display text-4xl md:text-[36px] font-bold text-[#001610] mb-4">Voices of the Enclave</h2>
@@ -196,9 +196,9 @@
                 </div>
                 
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mobile-slider" data-animate-scroll="stagger-cards">
                 ${(typeof TESTIMONIALS !== 'undefined') ? TESTIMONIALS.map(t => `
-                    <article class="bg-[#e6e8e8] p-10 rounded-[8px] relative overflow-hidden flex flex-col justify-between transition-all duration-500 hover:shadow-luxury group">
+                    <article class="testimonial-card opacity-0 bg-[#e6e8e8] p-10 rounded-[8px] relative overflow-hidden flex flex-col justify-between transition-all duration-500">
                         <!-- Decorative Quote -->
                         <div class="absolute -top-4 -left-2 text-[96px] font-display text-[#001610] opacity-5 pointer-events-none select-none">
                             “

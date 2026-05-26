@@ -55,6 +55,48 @@
             @apply bg-primary;
         }
     </style>
+    <!-- Browser-native overrides for Mobile Slider -->
+    <style>
+        @media (max-width: 767px) {
+            .mobile-slider {
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                scroll-behavior: smooth !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: thin !important;
+                scrollbar-color: #C9A96A rgba(0, 0, 0, 0.05) !important;
+                padding-top: 1.25rem !important;
+                padding-bottom: 2.25rem !important;
+                gap: 1.5rem !important;
+                margin-left: -1.5rem !important;
+                margin-right: -1.5rem !important;
+                padding-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                padding-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar {
+                height: 4px !important;
+                display: block !important;
+            }
+            .mobile-slider::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.06) !important;
+                border-radius: 10px !important;
+                margin-left: calc((100vw - min(82vw, 320px)) / 2) !important;
+                margin-right: calc((100vw - min(82vw, 320px)) / 2) !important;
+            }
+            .mobile-slider::-webkit-scrollbar-thumb {
+                background: #C9A96A !important;
+                border-radius: 10px !important;
+            }
+            .mobile-slider > * {
+                scroll-snap-align: center !important;
+                flex-shrink: 0 !important;
+                width: 82vw !important;
+                max-width: 320px !important;
+            }
+        }
+    </style>
 </head>
 
 <body
@@ -68,14 +110,10 @@
                     class="h-6 w-auto transition-all duration-500" id="navbar-logo" loading="lazy" />
             </a>
             <nav class="hidden md:flex items-center gap-10" id="nav-menu">
-                <a href="index.html" class="nav-link active opacity-0"
-                    data-animate="nav-link">Home</a>
-                <a href="pages/properties.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Properties</a>
-                <a href="pages/about.html" class="nav-link opacity-0"
-                    data-animate="nav-link">About</a>
-                <a href="pages/contact.html" class="nav-link opacity-0"
-                    data-animate="nav-link">Contact</a>
+                <a href="index.html" class="nav-link active opacity-0" data-animate="nav-link">Home</a>
+                <a href="pages/properties.html" class="nav-link opacity-0" data-animate="nav-link">Properties</a>
+                <a href="pages/about.html" class="nav-link opacity-0" data-animate="nav-link">About</a>
+                <a href="pages/contact.html" class="nav-link opacity-0" data-animate="nav-link">Contact</a>
             </nav>
 
             <button id="hamburger"
@@ -149,88 +187,37 @@
 
     <!-- ===== STATS ===== -->
     <section class="py-24 bg-[#FAFAFA] relative border-t border-primary/5 transition-all duration-500" id="stats">
-        <div class="container-premium grid grid-cols-2 md:grid-cols-4 gap-10 relative z-10"
+        <div class="container-premium mobile-slider grid grid-cols-2 md:grid-cols-4 gap-10 relative z-10"
             data-animate-scroll="stagger-cards">
             <div
-                class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
+                class="stat-card opacity-0 text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
                 <span class="stat-card__number inline-block text-3xl font-bold text-primary"
                     data-target="500">0</span><span class="text-3xl font-bold text-accent">+</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Premium
                     Properties</p>
             </div>
             <div
-                class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
+                class="stat-card opacity-0 text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
                 <span class="stat-card__number inline-block text-3xl font-bold text-primary"
                     data-target="1200">0</span><span class="text-3xl font-bold text-accent">+</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Elite Clients
                 </p>
             </div>
             <div
-                class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
+                class="stat-card opacity-0 text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
                 <span class="stat-card__number inline-block text-3xl font-bold text-primary"
                     data-target="15">0</span><span class="text-3xl font-bold text-accent">+</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Private Projects
                 </p>
             </div>
             <div
-                class="stat-card text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
+                class="stat-card opacity-0 text-center p-10 bg-white border border-primary/5 rounded-2xl shadow-premium hover:shadow-luxury transition-shadow duration-500 cursor-pointer">
                 <span class="stat-card__number inline-block text-3xl font-bold text-primary"
                     data-target="98">0</span><span class="text-3xl font-bold text-accent">%</span>
                 <p class="text-[0.6rem] text-primary/60 mt-3 font-extrabold tracking-[0.2em] uppercase">Satisfaction</p>
             </div>
         </div>
     </section>
-
-    <!-- ===== SCROLLABLE STORY SECTION ===== -->
-    <!-- <section class="relative bg-white text-dark transition-colors duration-500" id="story-section">
-        <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-            <div class="absolute inset-0 bg-black/40 xl:w-1/2"></div>
-            <div class="absolute inset-0 story-bg opacity-100 transition-opacity duration-1000 ease-in-out rounded-2xl object-cover"
-                id="story-img-1"
-                style="background: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat border-box">
-            </div>
-            <div class="absolute inset-0 story-bg opacity-0 transition-opacity duration-1000 ease-in-out rounded-2xl object-cover"
-                id="story-img-2"
-                style="background: url('https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat border-box">
-            </div>
-            <div class="absolute inset-0 story-bg opacity-0 transition-opacity duration-1000 ease-in-out rounded-2xl object-cover"
-                id="story-img-3"
-                style="background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat border-box">
-            </div>
-            <div class="absolute inset-0 bg-black/50 xl:hidden"></div>
-            <div class="absolute inset-0 bg-white/20 transition-colors duration-500"></div>
-        </div>
-
-        <div class="relative z-10 w-full container-premium -mt-[100vh] pb-32">
-            <div class="h-screen flex items-center justify-start story-step" data-step="1">
-                <div class="max-w-xl bg-white p-12 md:p-16 rounded-2xl shadow-premium border border-primary/5 opacity-0 translate-y-10 story-content">
-                    <p class="text-accent font-bold tracking-[0.3em] uppercase text-[0.6rem] mb-6">Regional Excellence</p>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-8 text-primary leading-tight">Magizh Enclave</h2>
-                    <p class="text-sm text-primary/60 leading-relaxed font-medium">
-                        Strategically positioned near Coimbatore Sathy Road, this enclave represents the pinnacle of accessible luxury. DTCP and RERA approved, ensuring security and lasting value.
-                    </p>
-                </div>
-            </div>
-            <div class="h-screen flex items-center justify-end story-step" data-step="2">
-                <div class="max-w-xl bg-white p-12 md:p-16 rounded-2xl shadow-premium border border-primary/5 opacity-0 translate-y-10 story-content">
-                    <p class="text-accent font-bold tracking-[0.3em] uppercase text-[0.6rem] mb-6">Unrivaled Access</p>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-8 text-primary leading-tight">Avina Enclave</h2>
-                    <p class="text-sm text-primary/60 leading-relaxed font-medium">
-                        Located near Avinashi Road, Avina Enclave offers a masterfully planned lifestyle close to premium healthcare and elite educational institutions.
-                    </p>
-                </div>
-            </div>
-            <div class="h-screen flex items-center justify-start story-step" data-step="3">
-                <div class="max-w-xl bg-white p-12 md:p-16 rounded-2xl shadow-premium border border-primary/5 opacity-0 translate-y-10 story-content">
-                    <p class="text-accent font-bold tracking-[0.3em] uppercase text-[0.6rem] mb-6">Investment Heritage</p>
-                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-8 text-primary leading-tight">Seyon Enclave</h2>
-                    <p class="text-sm text-primary/60 leading-relaxed font-medium">
-                        A signature development in Somanur designed for long-term growth and refined serenity, continuing the Advanta legacy of excellence.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
     <!-- ===== FEATURED LISTINGS ===== -->
     <section class="py-28 bg-white relative z-20 border-t border-gray-200 transition-colors duration-500" id="listings">
@@ -241,7 +228,7 @@
                 <p class="text-gray-600 max-w-xl mx-auto text-lg font-light">Explore our curated selection of exclusive
                     real estate opportunities.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="listings-grid"
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mobile-slider" id="listings-grid"
                 data-animate-scroll="stagger-cards">
 
             </div>
@@ -343,9 +330,9 @@
                                 PROJECTS COMPLETED</p>
                         </div>
                         <div>
-                            <p class="font-display text-5xl font-bold text-accent mb-2">2X</p>
+                            <p class="font-display text-5xl font-bold text-accent mb-2">2X-5Y</p>
                             <p class="font-sans text-[0.6rem] font-black uppercase tracking-[0.2em] text-white/40">
-                                GROWTH IN 5 YEARS</p>
+                               <span style="color: #C9A96A;">2X</span> GROWTH IN <span style="color: #C9A96A;">5</span> YEARS</p>
                         </div>
                     </div>
                 </div>
@@ -365,7 +352,7 @@
                     </p>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10" id="testimonials-grid"
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mobile-slider" id="testimonials-grid"
                 data-animate-scroll="stagger-cards">
                 <!-- Populated by main.js -->
             </div>
@@ -401,11 +388,11 @@
     <!-- ===== FOOTER ===== -->
     <div id="footer-root" data-base=""></div>
 
-    <script src="src/data/properties.js"></script>
-    <script src="src/js/utils.js"></script>
-    <script src="src/js/cta.js"></script>
-    <script src="src/js/footer.js"></script>
-    <script src="src/js/main.js"></script>
+    <script src="src/data/properties.js?v=2.1"></script>
+    <script src="src/js/utils.js?v=2.1"></script>
+    <script src="src/js/cta.js?v=2.1"></script>
+    <script src="src/js/footer.js?v=2.1"></script>
+    <script src="src/js/main.js?v=2.1"></script>
 </body>
 
 </html>
