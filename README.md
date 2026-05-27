@@ -21,11 +21,12 @@ advanta-properties/
 │   │   └── utils.js            # Shared helper functions
 │   └── data/
 │       └── properties.js       # Mock property & agent data (replace with API later)
-├── public/
-│   ├── images/
-│   │   ├── properties/         # Property listing images
-│   │   ├── team/               # Agent / team photos
-│   │   └── icons/              # SVG icons, favicons
+├── assets/
+│   ├── images/                 # Large property & feature images
+│   ├── logo/                   # Brand logos
+│   ├── icons/                  # Social & UI icons
+│   ├── why-choose-us/          # Icons for the investigation section
+│   ├── video/                  # Background videos
 │   └── fonts/                  # Self-hosted fonts (optional)
 └── docs/                       # Project documentation
 ```

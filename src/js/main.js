@@ -1,231 +1,499 @@
 /**
- * Advanta Properties — Main JS
- * Handles navbar scroll, mobile menu, listings render, testimonials, stats counters.
+ * Advanta Properties — Main JS (Master Portfolio)
+ * Orchestrates: Kinetic Bloom, Scroll Reveals, Dynamic Listings, and Premium Interactions.
  */
 
 /* =============================================
-   CONSTANTS
+   MASTER ANIMATOR CLASS
    ============================================= */
-const SCROLL_THRESHOLD_PX = 40;
-const COUNTER_DURATION_MS = 1800;
-const HOMEPAGE_LISTING_LIMIT = 6;
-const INTERSECTION_THRESHOLD = 0.5;
-const SCROLL_DEBOUNCE_MS = 50;
+class MasterAnimator {
+  constructor() {
+    this.hasBloomRun = false;
+    this.deferredElements = new Set();
+    this.scrollListenerActive = false;
+    this.handleFirstScroll = this.handleFirstScroll.bind(this);
+    this.observerOptions = {
+      root: null,
+      threshold: 0.02,
+      rootMargin: '0px 0px 150px 0px' // extremely eager trigger (150px before entering viewport) to prevent scrolling delays
+    };
+    this.init();
+  }
 
-/* =============================================
-   NAVBAR — scroll + mobile toggle
-   ============================================= */
-const navbar = document.getElementById('navbar');
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobile-nav');
+  handleFirstScroll() {
+    if (window.scrollY > 20) {
+      this.deferredElements.forEach(el => {
+        if (!el.classList.contains('is-revealed')) {
+          this.scrollObserver.observe(el);
+        }
+      });
+      this.deferredElements.clear();
+      window.removeEventListener('scroll', this.handleFirstScroll);
+      this.scrollListenerActive = false;
+    }
+  }
 
-window.addEventListener('scroll', debounce(() => {
-  navbar.classList.toggle('scrolled', window.scrollY > SCROLL_THRESHOLD_PX);
-}, SCROLL_DEBOUNCE_MS));
+  init() {
+    // Initial Bloom Sequence (immediately instead of waiting for full load)
+    setTimeout(() => this.bloom(), 50);
 
-function openMobileNav() {
-  mobileNav.classList.remove('hidden');
-  mobileNav.classList.add('flex');
-  hamburger.setAttribute('aria-expanded', 'true');
-}
+    // Scroll Observer for sections and cards
+    this.scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const rect = entry.target.getBoundingClientRect();
+          // Premature load check: Element is below fold, but user is still at page top
+          if (window.scrollY < 20 && rect.top > window.innerHeight - 100) {
+            this.deferredElements.add(entry.target);
+            this.scrollObserver.unobserve(entry.target);
 
-function closeMobileNav() {
-  mobileNav.classList.add('hidden');
-  mobileNav.classList.remove('flex');
-  hamburger.setAttribute('aria-expanded', 'false');
-}
+            if (!this.scrollListenerActive) {
+              window.addEventListener('scroll', this.handleFirstScroll, { passive: true });
+              this.scrollListenerActive = true;
+            }
+            return;
+          }
 
-if (hamburger && mobileNav) {
-  hamburger.setAttribute('aria-expanded', 'false');
-  hamburger.addEventListener('click', () => {
-    const isOpen = !mobileNav.classList.contains('hidden');
-    isOpen ? closeMobileNav() : openMobileNav();
-  });
-}
+          this.reveal(entry.target);
+          this.scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, this.observerOptions);
 
-/* Close mobile nav when a link inside it is clicked */
-document.querySelectorAll('#mobile-nav a').forEach(link => {
-  link.addEventListener('click', closeMobileNav);
-});
+    this.refreshObservers();
+    this.initTimeline();
+  }
 
-/* =============================================
-   STATS — animated counters
-   ============================================= */
-const statNumbers = document.querySelectorAll('.stat-card__number');
+  initTimeline() {
+    const container = document.querySelector('.timeline-container');
+    const fill = document.querySelector('.timeline-fill');
+    const items = document.querySelectorAll('.timeline-item');
+    if (!container || !fill) return;
 
-if (statNumbers.length > 0) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        animateCounter(el, target, COUNTER_DURATION_MS);
-        observer.unobserve(el);
+    const updateTimeline = () => {
+      const rect = container.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+
+      // Calculate scroll progress based on trigger line passing through the viewport
+      const triggerPoint = viewportHeight * 0.6;
+      const start = rect.top;
+      const height = rect.height;
+
+      let progress = (triggerPoint - start) / height;
+      progress = Math.max(0, Math.min(1, progress));
+
+      // Hardware-accelerated transformation scaleY
+      fill.style.transform = `scaleY(${progress})`;
+
+      // Active milestone evaluation
+      items.forEach(item => {
+        const itemRect = item.getBoundingClientRect();
+        // Item is active when its top is above the trigger line
+        if (itemRect.top < triggerPoint) {
+          item.classList.add('is-active');
+        } else {
+          item.classList.remove('is-active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', updateTimeline, { passive: true });
+    window.addEventListener('resize', updateTimeline, { passive: true });
+    updateTimeline();
+  }
+
+  refreshObservers() {
+    document.querySelectorAll('[data-animate-scroll]').forEach(el => {
+      // Don't observe stagger-grids that are currently empty (waiting for dynamic content)
+      if (el.dataset.animateScroll === 'stagger-cards' && el.children.length === 0) return;
+
+      this.scrollObserver.observe(el);
+
+      if (el.dataset.animateScroll === 'stagger-cards') {
+        // Pre-emptively calculate and stack cards immediately to prevent visual flash before viewport scroll
+        requestAnimationFrame(() => {
+          this.prepareStaggerCards(el);
+        });
       }
     });
-  }, { threshold: INTERSECTION_THRESHOLD });
+  }
 
-  statNumbers.forEach(el => observer.observe(el));
+  prepareStaggerCards(element) {
+    if (!window.anime || element.classList.contains('is-revealed')) return;
+    const cards = element.querySelectorAll('.prop-card, .stat-card, .value-card, .team-card, .testimonial-card');
+    if (cards.length === 0) return;
+
+    if (window.innerWidth < 768) {
+      // Clean mobile pre-reveal state: hidden but in natural layout position
+      cards.forEach(c => {
+        anime.set(c, {
+          opacity: 0,
+          translateX: 0,
+          translateY: 15,
+          rotateZ: 0,
+          scale: 1
+        });
+        c.classList.remove('opacity-0');
+        c.style.opacity = '0';
+      });
+      return;
+    }
+
+    // Fast check if already prepared to avoid redundant calculations
+    let alreadyPrepared = true;
+    cards.forEach(c => {
+      if (c._deckStartX === undefined) {
+        alreadyPrepared = false;
+      }
+    });
+
+    if (alreadyPrepared) return;
+
+    // Temporarily clear transforms/opacities to read default grid column layout positions
+    const originalTransforms = [];
+    const originalOpacities = [];
+    cards.forEach(c => {
+      originalTransforms.push(c.style.transform);
+      originalOpacities.push(c.style.opacity);
+      c.style.transform = '';
+      c.style.opacity = '';
+    });
+
+    const gridRect = element.getBoundingClientRect();
+    const gridCenterX = gridRect.left + gridRect.width / 2;
+
+    // Stack target center: horizontal middle of grid container and 50% vertical offset
+    const deckX = gridCenterX;
+    const deckY = gridRect.top + gridRect.height * 0.5;
+
+    // Compute and persist original translation vectors
+    cards.forEach((c, i) => {
+      const cardRect = c.getBoundingClientRect();
+      const cardCenterX = cardRect.left + cardRect.width / 2;
+      const cardCenterY = cardRect.top + cardRect.height / 2;
+
+      c._deckStartX = deckX - cardCenterX;
+      c._deckStartY = deckY - cardCenterY;
+      c._deckStartRotate = (i % 2 === 0 ? 1 : -1) * (4 + (i * 3) % 7);
+    });
+
+    // Instantly translate cards to center pile, hide them, and remove conflicting tailwind visibility classes
+    cards.forEach(c => {
+      anime.set(c, {
+        opacity: 0,
+        translateX: c._deckStartX,
+        translateY: c._deckStartY,
+        rotateZ: c._deckStartRotate,
+        scale: 0.82
+      });
+      c.classList.remove('opacity-0');
+      c.style.opacity = '0';
+    });
+  }
+
+  bloom() {
+    if (this.hasBloomRun || !window.anime) return;
+    this.hasBloomRun = true;
+
+    const timeline = anime.timeline({
+      easing: 'easeOutQuart'
+    });
+
+    timeline
+      .add({
+        targets: '#main-nav [data-animate]',
+        opacity: [0, 1],
+        translateX: [-20, 0],
+        translateY: [-10, 0],
+        delay: anime.stagger(100),
+        duration: 800
+      })
+      .add({
+        targets: '#hero [data-animate="hero-title"]',
+        opacity: [0, 1],
+        translateY: [40, 0],
+        duration: 1000
+      }, '-=400')
+      .add({
+        targets: '#hero [data-animate="hero-subtitle"]',
+        opacity: [0, 1],
+        translateY: [20, 0],
+        duration: 800
+      }, '-=700')
+      .add({
+        targets: '#hero [data-animate="hero-buttons"]',
+        opacity: [0, 1],
+        translateY: [20, 0],
+        duration: 800
+      }, '-=600');
+  }
+
+  reveal(element) {
+    if (!window.anime || element.classList.contains('is-revealed')) return;
+    const type = element.dataset.animateScroll;
+    element.classList.add('is-revealed');
+
+    if (type === 'fade-up') {
+      anime({
+        targets: element,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 1000,
+        easing: 'easeOutQuart',
+        begin: () => { element.style.willChange = 'opacity, transform'; },
+        complete: () => { element.style.willChange = 'auto'; }
+      });
+    } else if (type === 'stagger-cards') {
+      const cards = element.querySelectorAll('.prop-card, .stat-card, .value-card, .team-card, .testimonial-card');
+      if (cards.length === 0) return;
+
+      if (window.innerWidth < 768) {
+        // Mobile-friendly simple stagger fade-in & slide-up to natural spot
+        anime({
+          targets: cards,
+          opacity: [0, 1],
+          translateY: [15, 0],
+          delay: anime.stagger(50),
+          duration: 600,
+          easing: 'easeOutQuart',
+          begin: () => {
+            cards.forEach(c => {
+              c.classList.remove('opacity-0');
+              c.style.willChange = 'opacity, transform';
+            });
+          },
+          complete: () => {
+            cards.forEach(c => {
+              c.style.willChange = 'auto';
+              c.style.transform = '';
+            });
+          }
+        });
+        return;
+      }
+
+      // Force instant preparation if not already prepared
+      this.prepareStaggerCards(element);
+
+      // Deal them out staggered like cards in a card game!
+      anime({
+        targets: cards,
+        opacity: [0, 1],
+        translateX: (el) => [el._deckStartX !== undefined ? el._deckStartX : 0, 0],
+        translateY: (el) => [el._deckStartY !== undefined ? el._deckStartY : 0, 0],
+        rotateZ: (el) => [el._deckStartRotate !== undefined ? el._deckStartRotate : 0, 0],
+        scale: [0.82, 1],
+        delay: anime.stagger(50), // ultra-snappy dealing stagger (50ms)
+        duration: 650, // snappy, high-velocity glide (650ms)
+        easing: 'cubicBezier(0.19, 1, 0.22, 1)', // high-performance glide curves
+        begin: () => {
+          element.style.perspective = '1500px';
+          element.style.transformStyle = 'preserve-3d';
+          cards.forEach(c => {
+            c.style.willChange = 'opacity, transform';
+            c.classList.remove('opacity-0');
+          });
+        },
+        complete: () => {
+          cards.forEach(c => {
+            c.style.willChange = 'auto';
+            c.style.transform = ''; // clear transform to preserve clean grid hover states
+          });
+        }
+      });
+    }
+  }
 }
 
 /* =============================================
-   PROPERTY CARD — Tailwind-class builder
-   All user-supplied fields are passed through sanitize() to prevent XSS.
+   UI CONTROLLER
+   ============================================= */
+const UI = {
+  SCROLL_THRESHOLD: 50,
+
+  init() {
+    this.initNavbar();
+    this.initCounters();
+    this.initMobileMenu();
+    this.renderInitialContent();
+    window.masterAnimator = new MasterAnimator();
+
+    // Auto-init Lucide icons
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  },
+
+  initNavbar() {
+    const nav = document.getElementById('main-nav');
+    if (!nav) return;
+
+    window.addEventListener('scroll', debounce(() => {
+      nav.classList.toggle('scrolled', window.scrollY > this.SCROLL_THRESHOLD);
+    }, 20));
+  },
+
+  initMobileMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const closeBtn = document.getElementById('close-mobile-nav');
+
+    const toggle = (open) => {
+      if (open) {
+        mobileNav.classList.remove('hidden');
+        setTimeout(() => mobileNav.classList.replace('scale-y-0', 'scale-y-100'), 10);
+      } else {
+        mobileNav.classList.replace('scale-y-100', 'scale-y-0');
+        setTimeout(() => mobileNav.classList.add('hidden'), 500);
+      }
+    };
+
+    if (hamburger) hamburger.addEventListener('click', () => toggle(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggle(false));
+
+    document.querySelectorAll('#mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => toggle(false));
+    });
+  },
+
+  initCounters() {
+    const stats = document.querySelectorAll('.stat-card__number');
+    if (stats.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.dataset.target || 0);
+          // Wait briefly for the fade-in before firing the counter
+          setTimeout(() => animateCounter(entry.target, target, 2500), 300);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.15 });
+
+    stats.forEach(s => observer.observe(s));
+  },
+
+  renderInitialContent() {
+    const listingsGrid = document.getElementById('listings-grid');
+    const testimonialsGrid = document.getElementById('testimonials-grid');
+
+    if (listingsGrid) renderListings('all');
+    if (testimonialsGrid) renderTestimonials();
+  }
+};
+
+/* =============================================
+   PROPERTY COMPONENTS (SHARED)
    ============================================= */
 function buildPropertyCard(prop) {
-  const { main, suffix } = formatPropertyPrice(prop.price, prop.type);
-
-  const typeBadgeCls = prop.type === 'buy' ? 'bg-primary text-white' : 'bg-blue-600 text-white';
-  const typeBadgeText = prop.type === 'buy' ? 'For Sale' : 'For Rent';
-
-  const catBadgeCls = prop.category === 'land' ? 'bg-violet-600 text-white'
-    : prop.category === 'commercial' ? 'bg-cyan-600 text-white' : '';
-  const catText = sanitize(prop.category.charAt(0).toUpperCase() + prop.category.slice(1));
-
-  const badgeCls = 'inline-block px-2.5 py-0.5 rounded-full text-[0.7rem] font-bold tracking-wider uppercase';
-
-  const featuresHTML = prop.beds > 0
-    ? `<span class="text-xs text-gray-400">🛏 ${sanitize(prop.beds)} Beds</span>
-           <span class="text-xs text-gray-400">🚿 ${sanitize(prop.baths)} Baths</span>
-           <span class="text-xs text-gray-400">📐 ${sanitize(prop.area)} m²</span>`
-    : `<span class="text-xs text-gray-400">📐 ${sanitize(prop.area.toLocaleString())} m²</span>`;
-
+  const safeId = parseInt(prop.id, 10);
+  const safeSlug = sanitize(prop.slug || prop.id.toString());
   const safeImg = sanitize(prop.image);
   const safeTitle = sanitize(prop.title);
-  const safeLocation = sanitize(prop.location);
-  const safeId = parseInt(prop.id, 10);
+  const safeLoc = sanitize(prop.location);
 
-  const imgHTML = prop.image
-    ? `<img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover" loading="lazy" />`
-    : `<div class="w-full h-full bg-gradient-to-br from-primary-light to-[#c8e6d6] grid place-items-center text-5xl">🏠</div>`;
+  // Pathing adjustment for inner pages vs home
+  const isInnerPage = window.location.pathname.includes('/pages/');
+  const detailPath = isInnerPage ? `property-detail.html?property=${safeSlug}` : `pages/property-detail.html?property=${safeSlug}`;
+  const contactPath = isInnerPage ? `contact.html?property=${safeSlug}` : `pages/contact.html?property=${safeSlug}`;
+
+  const features = prop.beds > 0
+    ? `<div class="flex items-center gap-4 text-[0.6rem] text-primary/60 font-medium tracking-widest uppercase">
+         <span class="flex items-center gap-1.5"><i data-lucide="bed" class="w-3.5 h-3.5 text-accent"></i> ${prop.beds}</span>
+         <span class="flex items-center gap-1.5"><i data-lucide="bath" class="w-3.5 h-3.5 text-accent"></i> ${prop.baths}</span>
+         <span class="flex items-center gap-1.5"><i data-lucide="maximize" class="w-3.5 h-3.5 text-accent"></i> ${prop.area}m²</span>
+       </div>`
+    : `<div class="flex items-center gap-1.5 text-[0.6rem] text-primary/60 font-medium tracking-widest uppercase">
+         <i data-lucide="maximize" class="w-3.5 h-3.5 text-accent"></i> ${prop.area}m²
+       </div>`;
 
   return `
-  <article class="prop-card bg-white rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl shadow-card">
-    <div class="prop-image-wrap relative overflow-hidden bg-gray-50" style="aspect-ratio:4/3">
-      ${imgHTML}
-      <div class="absolute top-3 left-3 flex gap-1.5 flex-wrap">
-        <span class="${badgeCls} ${typeBadgeCls}">${typeBadgeText}</span>
-        ${prop.featured ? `<span class="${badgeCls} bg-accent text-dark">Featured</span>` : ''}
-        ${catBadgeCls ? `<span class="${badgeCls} ${catBadgeCls}">${catText}</span>` : ''}
-      </div>
-      <button class="prop-fav absolute top-3 right-3 w-9 h-9 bg-white/90 rounded-full grid place-items-center text-base cursor-pointer border-0 transition-all duration-200 hover:bg-red-50 hover:scale-110" aria-label="Save property">♡</button>
+  <article class="prop-card opacity-0 flex flex-col bg-white rounded-2xl overflow-hidden border border-primary/5 shadow-premium transition-all duration-500 hover:shadow-luxury hover:-translate-y-2 group">
+    <div class="relative overflow-hidden aspect-[4/3] bg-primary/5 rounded-t-2xl isolation-isolate">
+      <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 will-change-transform" />
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
     </div>
-    <div class="p-5 flex-1 flex flex-col gap-2">
-      <div class="font-display text-xl font-bold text-primary">
-        ${main}<span class="text-xs font-normal text-gray-400 font-sans ml-1">${suffix}</span>
+    
+    <div class="p-8 flex flex-col gap-6 flex-1">
+      <div class="flex flex-col gap-2">
+        <h3 class="text-lg font-display font-bold text-primary hover:text-accent transition-colors duration-300">${safeTitle}</h3>
+        <p class="flex items-center gap-1.5 text-[0.65rem] text-primary/50 font-medium tracking-wide">
+          <i data-lucide="map-pin" class="w-3 h-3 text-accent"></i> ${safeLoc}
+        </p>
       </div>
-      <h3 class="text-sm font-semibold text-dark leading-snug">${safeTitle}</h3>
-      <p class="text-xs text-gray-400">📍 ${safeLocation}</p>
-      <div class="flex gap-4 mt-auto pt-3 border-t border-gray-100">${featuresHTML}</div>
-    </div>
-    <div class="px-5 py-3 border-t border-gray-100 flex gap-2">
-      <a href="pages/property-detail.html?id=${safeId}"
-        class="flex-1 text-center py-2 text-xs font-semibold bg-primary text-white rounded-full hover:bg-primary-dark transition-colors duration-200">
-        View Details
-      </a>
-      <a href="pages/contact.html"
-        class="flex-1 text-center py-2 text-xs font-semibold border-2 border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-all duration-200">
-        Enquire
-      </a>
+      
+      ${features}
+      
+      <div class="flex gap-4 mt-auto">
+        <a href="${detailPath}" class="btn-primary w-full shadow-none !px-4 justify-center">
+          VIEW DETAILS
+        </a>
+        <a href="${contactPath}" class="btn-secondary w-full shadow-none !px-4 justify-center">
+          CONTACT
+        </a>
+      </div>
     </div>
   </article>`;
 }
 
-/* =============================================
-   LISTINGS — render + tab filter
-   ============================================= */
-const listingsGrid = document.getElementById('listings-grid');
-const tabBtns = document.querySelectorAll('.tab-btn');
-
 function renderListings(filter = 'all') {
-  if (!listingsGrid) return;
+  const grid = document.getElementById('listings-grid');
+  if (!grid || typeof PROPERTIES === 'undefined') return;
+
   const filtered = filter === 'all'
-    ? PROPERTIES.slice(0, HOMEPAGE_LISTING_LIMIT)
-    : PROPERTIES.filter(p => p.type === filter).slice(0, HOMEPAGE_LISTING_LIMIT);
+    ? PROPERTIES.slice(0, 6)
+    : PROPERTIES.filter(p => p.type === filter).slice(0, 6);
 
-  if (filtered.length === 0) {
-    listingsGrid.innerHTML = `
-      <div class="col-span-full text-center py-16">
-        <div class="text-6xl mb-4">🏘️</div>
-        <p class="text-lg font-semibold text-dark mb-1">No properties found</p>
-        <p class="text-sm text-gray-400">Try a different filter.</p>
-      </div>`;
-    return;
-  }
+  grid.innerHTML = filtered.map(buildPropertyCard).join('');
 
-  listingsGrid.innerHTML = filtered.map(buildPropertyCard).join('');
-  attachFavListeners();
+  // Re-init lucide for new elements
+  if (window.lucide) window.lucide.createIcons();
+
+  // Re-run animator observers for new elements
+  if (window.masterAnimator) window.masterAnimator.refreshObservers();
 }
 
+const tabBtns = document.querySelectorAll('.tab-btn');
 tabBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    tabBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    tabBtns.forEach(b => b.classList.remove('active', 'bg-primary', 'text-white'));
+    btn.classList.add('active', 'bg-primary', 'text-white');
     renderListings(btn.dataset.filter);
   });
 });
 
-/* =============================================
-   FAVOURITE TOGGLE
-   ============================================= */
-function attachFavListeners() {
-  document.querySelectorAll('.prop-fav').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const isActive = btn.classList.toggle('active');
-      btn.textContent = isActive ? '♥' : '♡';
-    });
-  });
-}
-
-/* =============================================
-   TESTIMONIALS — Tailwind template
-   All fields sanitized before injection.
-   ============================================= */
 function renderTestimonials() {
   const grid = document.getElementById('testimonials-grid');
   if (!grid || typeof TESTIMONIALS === 'undefined') return;
 
   grid.innerHTML = TESTIMONIALS.map(t => `
-    <div class="rounded-xl p-6 flex flex-col gap-4 border transition-colors duration-200"
-      style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.12)">
-      <div class="text-accent tracking-widest">${'★'.repeat(Math.min(t.rating, 5))}</div>
-      <p class="text-sm leading-relaxed italic" style="color:rgba(255,255,255,0.82)">"${sanitize(t.text)}"</p>
-      <div class="flex items-center gap-3 mt-auto">
-        <div class="w-11 h-11 rounded-full bg-primary text-white grid place-items-center font-bold text-sm flex-shrink-0">${sanitize(t.initials)}</div>
-        <div>
-          <p class="font-semibold text-white text-sm">${sanitize(t.name)}</p>
-          <p class="text-xs" style="color:rgba(255,255,255,0.5)">${sanitize(t.role)}</p>
+    <article class="testimonial-card opacity-0 bg-[#e6e8e8] p-10 rounded-[8px] relative overflow-hidden flex flex-col justify-between transition-all duration-500 hover:shadow-luxury group">
+      <!-- Decorative Quote -->
+      <div class="absolute -top-4 -left-2 text-[96px] font-display text-[#001610] opacity-5 pointer-events-none select-none">
+        “
+      </div>
+      
+      <p class="font-sans text-[16px] leading-[26px] text-[#001610] mb-8 relative z-10">
+        "${sanitize(t.text)}"
+      </p>
+      
+      <div class="flex items-center gap-4 relative z-10">
+        <div class="w-10 h-10 rounded-[12px] flex items-center justify-center font-sans font-extrabold text-[#001610] text-[16px]" style="background-color: ${t.color}">
+          ${sanitize(t.initials)}
+        </div>
+        <div class="flex flex-col">
+          <h4 class="font-sans font-bold text-[16px] text-[#001610]">${sanitize(t.name)}</h4>
+          <p class="font-sans text-[12px] text-[#4e6073] uppercase tracking-[1.2px]">${sanitize(t.role)}</p>
         </div>
       </div>
-    </div>
+    </article>
   `).join('');
-}
 
-/* =============================================
-   HERO SEARCH
-   ============================================= */
-const searchBtn = document.getElementById('search-btn');
-if (searchBtn) {
-  searchBtn.addEventListener('click', () => {
-    const type = document.getElementById('search-type').value;
-    const category = document.getElementById('search-category').value;
-    const location = document.getElementById('search-location').value;
-    const price = document.getElementById('search-price').value;
-
-    const params = new URLSearchParams();
-    if (type) params.set('type', type);
-    if (category) params.set('category', category);
-    if (location) params.set('location', location);
-    if (price) params.set('maxPrice', price);
-
-    window.location.href = `pages/properties.html?${params.toString()}`;
-  });
+  if (window.lucide) window.lucide.createIcons();
 }
 
 /* =============================================
    INIT
    ============================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  renderListings('all');
-  renderTestimonials();
-});
+document.addEventListener('DOMContentLoaded', () => UI.init());
